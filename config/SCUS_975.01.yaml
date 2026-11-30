@@ -1,5 +1,5 @@
-# splat configuration for Ape Escape 3 (NTSC-U). STARTING POINT, NOT YET RUN: the layout below is read from the
-# executable's ELF headers; segment types will be refined once splat runs and the compiler is known.
+# splat configuration for Ape Escape 3 (NTSC-U). Starting point: the layout is read from the executable's ELF headers
+# and splits cleanly with splat 0.50.1; .text is still one file, to be divided once the compiler is known.
 name: Ape Escape 3 (NTSC-U)
 sha1: 475f5225b1be4890e114063ece0578baa3dce89d
 options:
