@@ -20,7 +20,14 @@ fails on Windows drives), and need `-B<lib/gcc-lib/ee/VERSION/> -B<ee/bin/>` to 
 | `func_00103FE4` | C++ method: call with `this`, then virtual call at vtable offset 0x34 | identical with `-O1` (both builds); `-O2` picks a different temporary register |
 | `func_00102C68` | C wrapper passing a one-word stack buffer | identical with `-O2` (both builds); `-O1` schedules differently |
 
-So EE GCC 3.2 reproduces retail code exactly; the two builds give the same output so far, and the two functions
+| `func_0021AFB8` | loop over 0x70-byte records, tail call turned into a jump | `-O1` keeps a real call; `-O2` reduces the multiply; **`-Os` identical** |
+
+**`-Os` reproduces all three exactly** (both builds): the C++ method, the wrapper and the loop, including register
+choice (temporaries counted down from `$t7`), delay-slot filling and the multiply kept inside the loop. Working
+assumption: the game was compiled with `-Os`. Still open: which of the two builds (identical output so far), the `-G`
+small-data threshold (none of these functions touch globals), and a byte-level comparison.
+
+Earlier reading, kept for the record: EE GCC 3.2 reproduces retail code exactly; the two builds give the same output so far, and the two functions
 match at different optimisation levels (different source files with different flags, or a slightly different source;
 low addresses may be SDK library code). More, larger functions are needed.
 
