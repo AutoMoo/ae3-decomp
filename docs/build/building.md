@@ -14,4 +14,5 @@ Status: the baserom check, the split and per-function comparison work. Linking a
    `tools/compare_obj.py` on each object: every function named `func_XXXXXXXX` is compared byte for byte with
    retail at that address. Fields the linker fills in later (call targets, address halves, `$gp` offsets) are masked
    and counted in the report. Sources are staged in a Linux temporary directory because the 32-bit compiler cannot
-   read files on Windows drives.
+   read files on Windows drives. Functions reported OK are listed in `build/matched.txt`, and the run ends with
+   `tools/progress.py`: matched functions and code bytes out of everything splat found.

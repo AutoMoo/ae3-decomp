@@ -17,6 +17,7 @@ mkdir -p "$ROOT/build/obj"
 STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
 cp -r "$ROOT/include" "$STAGE/include"
 status=0; count=0
+: > "$ROOT/build/matched.txt"   # functions reported OK, for tools/progress.py
 while IFS= read -r -d '' file; do
   obj="$ROOT/build/obj/$(basename "${file%.*}").o"
   staged="$STAGE/$(basename "$file")"
@@ -25,8 +26,11 @@ while IFS= read -r -d '' file; do
     echo "compile failed: $file"; status=1; continue
   fi
   cp "$staged.o" "$obj"
-  python3 "$ROOT/tools/compare_obj.py" "$obj" || status=1
+  report="$(python3 "$ROOT/tools/compare_obj.py" "$obj")" || status=1
+  echo "$report"
+  echo "$report" | sed -n 's/^\(func_[0-9A-F]\{8\}\): .*: OK (matches)$/\1/p' >> "$ROOT/build/matched.txt"
   count=$((count + 1))
 done < <(find "$SRC" -type f \( -name '*.c' -o -name '*.cpp' \) -print0 | sort -z)
 echo "$count file(s) compiled; $([ $status -eq 0 ] && echo 'all functions match' || echo 'some functions differ or failed')"
+python3 "$ROOT/tools/progress.py"
 exit $status

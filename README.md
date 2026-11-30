@@ -8,8 +8,9 @@ as readable C that compiles to the same bytes as the retail executable. Part of 
 
 ## Status
 
-Just started. Nothing is matched yet, and the original compiler has not been identified. The first task is finding
-the compiler and flags (see [docs/build/toolchain.md](docs/build/toolchain.md)).
+Just started. The compiler is found: Sony EE GCC 3.2 with `-Os` reproduces retail code byte for byte (see
+[docs/build/toolchain.md](docs/build/toolchain.md)). splat finds 25,054 functions (5,396,696 bytes of code) in
+`.text`; `python3 tools/progress.py` counts how many are matched. No matched source is published yet.
 
 ## Supported version
 
