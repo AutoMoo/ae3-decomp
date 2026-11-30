@@ -25,7 +25,10 @@ fails on Windows drives), and need `-B<lib/gcc-lib/ee/VERSION/> -B<ee/bin/>` to 
 **`-Os` reproduces all three exactly** (both builds): the C++ method, the wrapper and the loop, including register
 choice (temporaries counted down from `$t7`), delay-slot filling and the multiply kept inside the loop. Working
 assumption: the game was compiled with `-Os`. Still open: which of the two builds (identical output so far), the `-G`
-small-data threshold (none of these functions touch globals), and a byte-level comparison.
+small-data threshold (none of these functions touch globals).
+
+**Byte check:** `func_0021AFB8` (no calls, no globals, so no relocations) compiled with `-Os -G0 -c` gives `.text`
+bytes identical to retail, all 92, with both builds.
 
 Earlier reading, kept for the record: EE GCC 3.2 reproduces retail code exactly; the two builds give the same output so far, and the two functions
 match at different optimisation levels (different source files with different flags, or a slightly different source;
