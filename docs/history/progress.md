@@ -8,3 +8,5 @@
 - 2026-11-30: tools/gen_trivial.py writes C for the simplest shapes (empty, return constant, one-field getters and
   setters, global reads): 2,770 functions, all reported OK by tools/build.sh (11.06 % of functions, 0.43 % of code
   bytes). Object-level comparison: relocated fields are masked until linking exists. Not yet in src/.
+- 2026-11-30: more shapes (vtable-pointer stores, pointer-plus-offset, `p->a->b != 0`, clearing several fields: the
+  compiler rotates the store order, which the generator undoes). 3,402 functions in `src/auto/`, all OK (13.58 %).

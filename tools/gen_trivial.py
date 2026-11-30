@@ -75,6 +75,38 @@ def generate(name, insns):
                     return f"void {name}(char *p) {{\n    *({t} *)(p + {m[0]}) = 0;\n}}\n"
                 # the value is passed as int: a char / short parameter would make the compiler narrow it first
                 return f"void {name}(char *p, int v) {{\n    *({t} *)(p + {m[0]}) = v;\n}}\n"
+    # clear several fields: sw $zero, A($a0); ...; jr $ra; sw $zero, Z($a0) (stores in the same order)
+    if len(ops) >= 3 and ops[-2] == ("jr", ["$ra"]):
+        stores = ops[:-2] + ops[-1:]
+        if all(op == "sw" and args[0] == "$zero" and mem(args[1]) and mem(args[1])[1] == "$a0" for op, args in stores):
+            # EE GCC 3.2 -Os emits source stores s1..sn as sn, s1..s(n-2), jr, s(n-1): undo that rotation
+            source_order = stores[1:] + stores[:1]
+            body = "".join(f"    *(int *)(p + {mem(args[1])[0]}) = 0;\n" for _, args in source_order)
+            return f"void {name}(char *p) {{\n{body}}}\n"
+    if len(ops) == 4 and ops[2] == ("jr", ["$ra"]):
+        (op0, a0), (op1, a1), (op3, a3) = ops[0], ops[1], ops[3]
+        # store a global's address in a field (typically a vtable pointer): lui/addiu $t7; jr; sw $t7, N($a0)
+        if (op0 == "lui" and a0[0] == "$t7" and op1 == "addiu" and a1[:2] == ["$t7", "$t7"] and op3 == "sw"
+                and a3[0] == "$t7"):
+            m = re.match(r"^%lo\((D_[0-9A-F]{8})\)$", a1[2])
+            target = mem(a3[1])
+            if m and a0[1] == f"%hi({m.group(1)})" and target and target[1] == "$a0":
+                return (f"extern char {m.group(1)}[];\nvoid {name}(char *p) {{\n"
+                        f"    *(void **)(p + {target[0]}) = {m.group(1)};\n}}\n")
+        # p->a->b != 0: lw $t7, N($a0); lw $v0, M($t7); jr; sltu $v0, $zero, $v0
+        if (op0 == "lw" and a0[0] == "$t7" and op1 == "lw" and a1[0] == "$v0" and op3 == "sltu"
+                and a3 == ["$v0", "$zero", "$v0"]):
+            m0, m1 = mem(a0[1]), mem(a1[1])
+            if m0 and m1 and m0[1] == "$a0" and m1[1] == "$t7":
+                return (f"int {name}(char *p) {{\n"
+                        f"    return *(int *)(*(char **)(p + {m0[0]}) + {m1[0]}) != 0;\n}}\n")
+    if len(ops) == 3 and ops[1] == ("jr", ["$ra"]):
+        (op0, a0), (op2, a2) = ops[0], ops[2]
+        # pointer field plus offset: lw $v0, N($a0); jr; addiu $v0, $v0, M
+        if op0 == "lw" and a0[0] == "$v0" and op2 == "addiu" and a2[:2] == ["$v0", "$v0"]:
+            m0 = mem(a0[1])
+            if m0 and m0[1] == "$a0":
+                return f"char *{name}(char *p) {{\n    return *(char **)(p + {m0[0]}) + {num(a2[2])};\n}}\n"
     if len(ops) == 3 and ops[1] == ("jr", ["$ra"]):
         (op0, a0), (op2, a2) = ops[0], ops[2]
         # read a global: lui $t7, %hi(D); jr $ra; lw $v0, %lo(D)($t7)
