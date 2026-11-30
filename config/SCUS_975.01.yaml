@@ -1,0 +1,37 @@
+# splat configuration for Ape Escape 3 (NTSC-U). STARTING POINT, NOT YET RUN: the layout below is read from the
+# executable's ELF headers; segment types will be refined once splat runs and the compiler is known.
+name: Ape Escape 3 (NTSC-U)
+sha1: 475f5225b1be4890e114063ece0578baa3dce89d
+options:
+  basename: SCUS_975.01
+  target_path: baserom/SCUS_975.01
+  base_path: ..
+  platform: ps2
+  compiler: EEGCC
+  build_path: build
+  asm_path: asm
+  src_path: src
+  asset_path: assets
+  ld_script_path: linker/SCUS_975.01.ld
+  symbol_addrs_path: [config/symbol_addrs.txt]
+  undefined_funcs_auto_path: config/undefined_funcs_auto.txt
+  undefined_syms_auto_path: config/undefined_syms_auto.txt
+  gp_value: 0x00734070          # from .reginfo
+  find_file_boundaries: True
+  section_order: [".text", ".vutext", ".ctors", ".dtors", ".data", ".rodata", ".sdata", ".sbss", ".bss"]
+
+segments:
+  - [0x0, databin, elf_header]
+  - name: main
+    type: code
+    start: 0x1000
+    vram: 0x00100000
+    bss_size: 0x46310           # .sbss + .bss (0x72C600 .. 0x772910)
+    subsegments:
+      - [0x1000, asm]           # .text      0x00100000, 0x528258 bytes
+      - [0x529260, bin, vutext] # .vutext    VU microcode, 0x6400 bytes
+      - [0x52F660, data]        # .ctors .dtors .data
+      - [0x5B9000, rodata]      # .rodata
+      - [0x62D080, data]        # .sdata
+  - [0x62D600, bin, elf_tail]   # .reginfo, VU overlays, section names
+  - [0x630054]
