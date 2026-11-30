@@ -10,7 +10,7 @@ as readable C that compiles to the same bytes as the retail executable. Part of 
 
 Just started. The compiler is found: Sony EE GCC 3.2 with `-Os` reproduces retail code byte for byte (see
 [docs/build/toolchain.md](docs/build/toolchain.md)). splat finds 25,054 functions (5,396,696 bytes of code) in
-`.text`. Matched so far: 3,402 functions (13.58 % of functions, 0.62 % of code bytes), all generated from the
+`.text`. Matched so far: 3,543 functions (14.14 % of functions, 0.67 % of code bytes), all generated from the
 simplest shapes (`src/auto/`, by `tools/gen_trivial.py`) and checked byte for byte by `tools/build.sh`;
 `python3 tools/progress.py` prints the current numbers.
 

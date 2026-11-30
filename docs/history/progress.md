@@ -10,3 +10,4 @@
   bytes). Object-level comparison: relocated fields are masked until linking exists. Not yet in src/.
 - 2026-11-30: more shapes (vtable-pointer stores, pointer-plus-offset, `p->a->b != 0`, clearing several fields: the
   compiler rotates the store order, which the generator undoes). 3,402 functions in `src/auto/`, all OK (13.58 %).
+- 2026-11-30: tail-call wrappers (GCC 3.2 -Os keeps an empty frame around the jump): +141, 3,543 functions (14.14 %).

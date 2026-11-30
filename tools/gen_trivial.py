@@ -75,6 +75,14 @@ def generate(name, insns):
                     return f"void {name}(char *p) {{\n    *({t} *)(p + {m[0]}) = 0;\n}}\n"
                 # the value is passed as int: a char / short parameter would make the compiler narrow it first
                 return f"void {name}(char *p, int v) {{\n    *({t} *)(p + {m[0]}) = v;\n}}\n"
+    # wrapper that only tail-calls another function (GCC 3.2 -Os keeps an empty frame around the jump):
+    # addiu $sp, $sp, -0x10; sd $ra, 0x0($sp); ld $ra, 0x0($sp); j func_X; addiu $sp, $sp, 0x10
+    if (len(ops) == 5 and ops[0] == ("addiu", ["$sp", "$sp", "-0x10"]) and ops[1] == ("sd", ["$ra", "0x0($sp)"])
+            and ops[2] == ("ld", ["$ra", "0x0($sp)"]) and ops[3][0] == "j" and ops[4] == ("addiu", ["$sp", "$sp", "0x10"])
+            and re.match(r"^func_[0-9A-F]{8}$", ops[3][1][0])):
+        target = ops[3][1][0]
+        # declared without a prototype, so any arguments are passed on unchanged in their registers
+        return ("wrapper", f"void {target}();\nvoid {name}() {{\n    {target}();\n}}\n")
     # clear several fields: sw $zero, A($a0); ...; jr $ra; sw $zero, Z($a0) (stores in the same order)
     if len(ops) >= 3 and ops[-2] == ("jr", ["$ra"]):
         stores = ops[:-2] + ops[-1:]
@@ -137,8 +145,12 @@ def main():
     for name, insns in parse_functions():
         code = generate(name, insns)
         if code:
-            # one file per 0x10000 bytes of address space keeps files small and in address order
-            groups.setdefault(name[5:9], []).append(code)
+            # one file per 0x10000 bytes of address space keeps files small and in address order; wrappers get
+            # their own files so the declarations of their targets cannot clash with definitions
+            kind = ""
+            if isinstance(code, tuple):
+                kind, code = code
+            groups.setdefault(name[5:9] + ("_" + kind if kind else ""), []).append(code)
             total += 1
     for block, codes in sorted(groups.items()):
         (out / f"auto_{block}.c").write_text(
