@@ -1,11 +1,17 @@
 # Building
 
-Status: the baserom check and the split work; building and comparing do not exist yet.
+Status: the baserom check, the split and per-function comparison work. Linking a whole executable does not exist yet.
 
 1. `python3 tools/check_baserom.py`
 2. Install splat (`python3 -m pip install "splat64[mips]"`, tested with 0.50.1) and split from the repository root:
    `python3 -m splat split config/SCUS_975.01.yaml` (about two minutes). It writes `asm/` and `linker/`, which are
    ignored by git. The first run found about 25,000 functions in `.text` and suggested about 200 file boundaries
    from jump tables in `.rodata`.
-3. Install the original compiler into `toolchain/` (once identified, see [toolchain.md](toolchain.md))
-4. Build and compare against the baserom (scripts to be added)
+3. Install the compiler (Linux or WSL), see [toolchain.md](toolchain.md): unpack EE GCC 3.2 to
+   `~/ee-toolchains/x040921` (or set `EE_GCC_DIR`). Under WSL on 64-bit Ubuntu it needs
+   `sudo dpkg --add-architecture i386 && sudo apt install libc6:i386 libstdc++6:i386 zlib1g:i386`.
+4. `bash tools/build.sh` compiles every C/C++ file under `src/` with `-Os -G0` (override with `CFLAGS`) and runs
+   `tools/compare_obj.py` on each object: every function named `func_XXXXXXXX` is compared byte for byte with
+   retail at that address. Fields the linker fills in later (call targets, address halves, `$gp` offsets) are masked
+   and counted in the report. Sources are staged in a Linux temporary directory because the 32-bit compiler cannot
+   read files on Windows drives.
