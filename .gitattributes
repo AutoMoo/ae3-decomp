@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# splat's assembler helper files are not BitBake recipes; keep them out of GitHub's language statistics
+*.inc linguist-vendored
