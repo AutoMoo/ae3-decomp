@@ -11,3 +11,5 @@
 - 2026-11-30: more shapes (vtable-pointer stores, pointer-plus-offset, `p->a->b != 0`, clearing several fields: the
   compiler rotates the store order, which the generator undoes). 3,402 functions in `src/auto/`, all OK (13.58 %).
 - 2026-11-30: tail-call wrappers (GCC 3.2 -Os keeps an empty frame around the jump): +141, 3,543 functions (14.14 %).
+- 2026-11-30: m2c (mipsee-gcc, --valid-syntax) drafted 9,669 of 9,727 unmatched ordinary functions of 4-30
+  instructions; 2,962 matched without edits (`src/m2c/`). Total 6,505 functions (25.96 %, 3.35 % of code bytes).
