@@ -51,3 +51,5 @@
 - 2026-12-01: Lua 5.0 core from its original source: 122 functions (all -O2), in one block at 0x3E56A8-0x3F4988;
   Lua's standard libraries did not match. zlib's gzopen was a false match (same bytes as Lua's expr, its only
   distinguishing field unresolved) and was removed. 8,561 functions (34.09 %, 5.78 % of code bytes).
+- 2026-12-01: decomp-permuter on the next 897 near misses (2-9 words off, drafts renamed to the SDK names first):
+  54 perfect scores, 47 confirmed. 8,608 functions (34.28 %, 5.82 % of code bytes).
