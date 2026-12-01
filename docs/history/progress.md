@@ -43,3 +43,5 @@
   shorter than splat's function: in every case splat had merged the next function (or alignment padding) into it,
   so the 48 function starts were added to config/symbol_addrs.txt and the executable re-split (25,114 functions).
   All 8,423 matches pass at full length (33.54 %, 5.33 % of code bytes).
+- 2026-12-01: src/auto regenerated from the new split (gen_trivial.py now also accepts wrappers that jump to a
+  named function): 3,555 generated functions, +11 overall. 8,434 functions (33.58 %, 5.33 % of code bytes).

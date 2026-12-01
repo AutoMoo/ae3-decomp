@@ -31,6 +31,14 @@ int func_00560D24(void) {
 void func_00560D2C(void) {
 }
 
+int func_00562F14(void) {
+    return 0;
+}
+
+int func_00565250(void) {
+    return 0;
+}
+
 int func_00565840(void) {
     return 0;
 }
@@ -157,6 +165,18 @@ void func_0056B3EC(void) {
 }
 
 void func_0056BAA8(void) {
+}
+
+int func_0056CCB4(void) {
+    return 0;
+}
+
+int func_0056CE14(void) {
+    return 0;
+}
+
+int func_0056D1B8(void) {
+    return 0;
 }
 
 int func_0056E02C(void) {

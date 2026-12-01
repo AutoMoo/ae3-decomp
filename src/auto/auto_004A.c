@@ -613,6 +613,9 @@ void func_004A1588(void) {
 void func_004A1590(void) {
 }
 
+void func_004A1598(void) {
+}
+
 extern char D_006A65E8[];
 void func_004A1644(char *p) {
     *(void **)(p + 0) = D_006A65E8;

@@ -16,6 +16,10 @@ int func_003D6CE0(void) {
     return 25;
 }
 
+int func_003D6D78(char *p) {
+    return *(int *)(p + 352);
+}
+
 int func_003D6D80(char *p) {
     return *(int *)(p + 376);
 }

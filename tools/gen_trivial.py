@@ -79,7 +79,7 @@ def generate(name, insns):
     # addiu $sp, $sp, -0x10; sd $ra, 0x0($sp); ld $ra, 0x0($sp); j func_X; addiu $sp, $sp, 0x10
     if (len(ops) == 5 and ops[0] == ("addiu", ["$sp", "$sp", "-0x10"]) and ops[1] == ("sd", ["$ra", "0x0($sp)"])
             and ops[2] == ("ld", ["$ra", "0x0($sp)"]) and ops[3][0] == "j" and ops[4] == ("addiu", ["$sp", "$sp", "0x10"])
-            and re.match(r"^func_[0-9A-F]{8}$", ops[3][1][0])):
+            and re.match(r"^[A-Za-z_]\w*$", ops[3][1][0])):  # func_XXXXXXXX or a real name (SDK functions)
         target = ops[3][1][0]
         # declared without a prototype, so any arguments are passed on unchanged in their registers
         return ("wrapper", f"void {target}();\nvoid {name}() {{\n    {target}();\n}}\n")

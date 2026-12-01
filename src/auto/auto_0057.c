@@ -5,11 +5,19 @@ void func_00570670(char *p) {
     *(void **)(p + 0) = D_006B0C40;
 }
 
+int func_00570784(void) {
+    return 0;
+}
+
 int func_0057097C(void) {
     return 0;
 }
 
 void func_00570984(void) {
+}
+
+int func_00570C44(void) {
+    return 0;
 }
 
 int func_00571374(void) {
@@ -105,6 +113,10 @@ int func_0057ACB8(void) {
 }
 
 void func_0057ACC0(void) {
+}
+
+int func_0057B8AC(void) {
+    return 0;
 }
 
 extern char D_006B0C40[];

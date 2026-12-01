@@ -54,6 +54,9 @@ void func_005F8050(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
+void func_005F90E4(void) {
+}
+
 extern char D_006A8A68[];
 void func_005FBFE8(char *p) {
     *(void **)(p + 0) = D_006A8A68;
