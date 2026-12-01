@@ -28,3 +28,5 @@
   (`**p(x)` -> `(**p)(x)`): +20. 8,237 functions (32.88 %, 5.13 % of code bytes).
 - 2026-11-30: decomp-permuter on the 100 closest near misses (1-2 words off), 40 s each: 37 perfect scores, 36
   confirmed by build.sh (one had a different global). 8,273 functions (33.02 %, 5.15 % of code bytes).
+- 2026-11-30: decomp-permuter on the next 500 near misses (2-3 words off), 3 runs in parallel: 72 perfect scores, 42
+  confirmed by build.sh (30 pointed at a different global). 8,315 functions (33.19 %, 5.18 % of code bytes).
