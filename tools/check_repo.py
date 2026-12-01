@@ -3,7 +3,7 @@
 usage: python3 tools/check_repo.py
 
 Fails on: game files (the executable, disc images), generated disassembly or extracted data, compiler binaries,
-binary files in general, files over 1 MB, and local paths or personal addresses in text files. Run it before every
+binary files in general (images in docs/images/ excepted), files over 1 MB, and local paths or personal addresses in text files. Run it before every
 push (tools/prepush.sh does, together with the build).
 """
 import pathlib
@@ -33,6 +33,8 @@ def main():
         data = path.read_bytes()
         if len(data) > MAX_SIZE:
             problems.append(f"{rel}: larger than 1 MB")
+        if re.match(r"^docs/images/[\w.-]+\.(png|jpg|jpeg|gif|svg|webp)$", rel, re.I):
+            continue  # the project's own images (logo): allowed, still subject to the size limit above
         if b"\0" in data[:8192]:
             problems.append(f"{rel}: binary file")
             continue

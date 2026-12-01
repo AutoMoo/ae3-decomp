@@ -1,4 +1,9 @@
+<p align="center"><img src="docs/images/open-ape-logo.png" alt="Open-Ape" width="160"></p>
+
 # ae3-decomp
+
+[![Code](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FOpen-Ape%2Fae3-decomp%2Fmain%2Fdocs%2Fprogress.json)](docs/history/progress.md)
+[![Repository check](https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml/badge.svg)](https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml)
 
 A matching decompilation of **Ape Escape 3** for PlayStation 2 (NTSC-U, `SCUS_975.01`): the game code, rebuilt
 as readable C that compiles to the same bytes as the retail executable. Part of [Open-Ape](https://github.com/Open-Ape).

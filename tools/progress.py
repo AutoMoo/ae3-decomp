@@ -1,11 +1,13 @@
 """Progress report: how much of the executable's code is matched.
 
-usage: python3 tools/progress.py [--markdown]
+usage: python3 tools/progress.py [--markdown] [--badge FILE]
 
 Counts the functions splat found in .text (asm/*.s, from `splat split`) and the matched ones: functions named
 func_XXXXXXXX that are defined in src/ and that `tools/build.sh` reported as OK (build/matched.txt). Prints counts
 and the share of code bytes. Run tools/build.sh first so build/matched.txt is current.
+--badge FILE also writes a shields.io "endpoint" JSON (the README's Code badge reads docs/progress.json).
 """
+import json
 import pathlib
 import re
 import sys
@@ -50,6 +52,11 @@ def main():
     done = matched() & set(sizes)
     total_bytes = sum(sizes.values())
     done_bytes = sum(sizes[name] for name in done)
+    if "--badge" in sys.argv:
+        badge = pathlib.Path(sys.argv[sys.argv.index("--badge") + 1])
+        share = 100.0 * len(done) / max(1, len(sizes))
+        badge.write_text(json.dumps({"schemaVersion": 1, "label": "Code", "message": f"{share:.2f}% of functions",
+                                     "color": "blue"}) + "\n", encoding="utf-8", newline="\n")
     if "--markdown" in sys.argv:
         print("| | Matched | Total | Share |")
         print("|---|---|---|---|")
