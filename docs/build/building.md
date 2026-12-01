@@ -15,6 +15,8 @@ Status: the baserom check, the split and per-function comparison work. Linking a
    retail at that address. Fields the linker fills in (call targets, `%hi`/`%lo` address halves, `$gp` offsets,
    branches to other functions) are computed the way the linker would, because every symbol is named after its
    retail address (`func_XXXXXXXX`, `D_XXXXXXXX`), and compared too; only references that cannot be placed (data in
-   the object's own sections) stay masked and are reported as "unresolved". Sources are staged in a Linux temporary directory because the 32-bit compiler cannot
+   the object's own sections) stay masked and are reported as "unresolved". A function also has to be exactly as
+   long as the original (alignment padding after it excepted): a shorter version that matches only the start of
+   the original is reported as `DIFFERS (size)`. Sources are staged in a Linux temporary directory because the 32-bit compiler cannot
    read files on Windows drives. Functions reported OK are listed in `build/matched.txt`, and the run ends with
    `tools/progress.py`: matched functions and code bytes out of everything splat found.

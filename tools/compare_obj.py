@@ -16,7 +16,7 @@ import struct
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from symbols import address_of  # noqa: E402
+from symbols import address_of, function_sizes  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASEROM = ROOT / "baserom" / "SCUS_975.01"
@@ -146,6 +146,15 @@ def main():
         if wanted and name not in wanted:
             continue
         vram = address_of(name)
+        retail_size = function_sizes().get(vram)
+        padding_only = (retail_size is not None and retail_size > size and
+                        not any(rom[vram - TEXT_VRAM + TEXT_OFFSET + size:vram - TEXT_VRAM + TEXT_OFFSET + retail_size]))
+        if retail_size is not None and retail_size != size and not padding_only:
+            # the whole function must match: a shorter or longer version is not a match, whatever its bytes (alignment
+            # padding after a function, all zero words, is not part of it)
+            all_ok = False
+            print(f"{name}: {size} bytes, retail function is {retail_size} bytes: DIFFERS (size)")
+            continue
         start = vram - TEXT_VRAM + TEXT_OFFSET
         retail = rom[start:start + size]
         relocated = sum(1 for o, _, _ in relocs if value <= o < value + size)

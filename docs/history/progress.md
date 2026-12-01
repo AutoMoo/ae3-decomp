@@ -39,3 +39,7 @@
   compiler treats memcpy/strcpy as built-ins), and the re-split found 11 more function starts (25,066 in total).
 - 2026-12-01: decomp-permuter on the next 900 near misses (3-6 words off): 69 perfect scores, 60 confirmed.
   8,423 functions (33.60 %, 5.37 % of code bytes).
+- 2026-12-01: compare_obj.py now also checks that a function is exactly as long as the original. 48 matches were
+  shorter than splat's function: in every case splat had merged the next function (or alignment padding) into it,
+  so the 48 function starts were added to config/symbol_addrs.txt and the executable re-split (25,114 functions).
+  All 8,423 matches pass at full length (33.54 %, 5.33 % of code bytes).

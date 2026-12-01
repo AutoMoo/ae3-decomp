@@ -3,6 +3,7 @@
 Names of the form func_XXXXXXXX, D_XXXXXXXX or jtbl_XXXXXXXX carry their address; every other name is looked up in
 config/symbol_addrs.txt (lines like `name = 0x00123456; // comment`).
 """
+import json
 import pathlib
 import re
 
@@ -33,3 +34,44 @@ def address_of(name):
     if m:
         return int(m.group(1), 16)
     return named_addresses().get(name)
+
+
+_sizes = None
+GLABEL = re.compile(r"^glabel ([A-Za-z_]\w*)\s*$")
+INSN = re.compile(r"^\s*/\* [0-9A-F]+ ([0-9A-F]{8}) [0-9A-F]{8} \*/")
+
+
+def function_sizes():
+    """{address: size in bytes} of every function in the split assembly (asm/*.s), or {} before the split."""
+    global _sizes
+    if _sizes is not None:
+        return _sizes
+    sources = sorted((ROOT / "asm").glob("*.s"))
+    stamp = [[p.name, p.stat().st_mtime_ns, p.stat().st_size] for p in sources]
+    cache = ROOT / "build" / "function_sizes.json"
+    if cache.exists():  # one read of the split per change of asm/, not one per compared object
+        data = json.loads(cache.read_text(encoding="utf-8"))
+        if data.get("stamp") == stamp:
+            _sizes = {int(k): v for k, v in data["sizes"].items()}
+            return _sizes
+    if _sizes is None:
+        _sizes = {}
+        for path in sources:
+            start, count, inside = None, 0, False
+            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                if GLABEL.match(line):
+                    start, count, inside = None, 0, True
+                    continue
+                m = INSN.match(line)
+                if inside and m:
+                    count += 1
+                    if start is None:
+                        start = int(m.group(1), 16)
+                if line.startswith("endlabel"):
+                    if start is not None:
+                        _sizes[start] = count * 4
+                    inside = False
+        if sources:
+            cache.parent.mkdir(exist_ok=True)
+            cache.write_text(json.dumps({"stamp": stamp, "sizes": _sizes}), encoding="utf-8")
+    return _sizes
