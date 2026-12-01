@@ -16,3 +16,5 @@
 - 2026-11-30: compare_obj.py now resolves relocations like a linker (symbols are named after retail addresses):
   8,370 relocated fields checked, 0 unresolved. It found one store-order mismatch the old masking hid
   (`func_00159E10`), fixed. Still 6,505 functions, all OK with relocations.
+- 2026-11-30: m2c_batch fills in parameters m2c leaves out (unused leading arguments kept the used ones in the
+  wrong registers): +784 matches. 7,289 functions (29.09 %, 3.96 % of code bytes); 8,991 relocated fields, 0 unresolved.

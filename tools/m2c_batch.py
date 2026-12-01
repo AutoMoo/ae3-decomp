@@ -55,6 +55,30 @@ def split_output(text):
     return decls, funcs
 
 
+PARAM_LIST = re.compile(r"^(?P<head>.*?\bfunc_[0-9A-F]{8})\((?P<params>.*)\) \{$")
+
+
+def fill_parameter_gaps(definition):
+    """m2c leaves out parameters a function never reads, so `void f(void **arg2)` would pass arg2 in the first
+    argument register. Insert `s32 argN` placeholders for the missing positions so every parameter stays in its
+    original register."""
+    first, _, rest = definition.partition("\n")
+    m = PARAM_LIST.match(first)
+    if not m or m.group("params") in ("", "void"):
+        return definition
+    params = [p.strip() for p in m.group("params").split(",")]
+    numbered = {}
+    for p in params:
+        n = re.search(r"\barg(\d+)\b", p)
+        if not n:
+            return definition  # unusual declarator: leave it alone
+        numbered[int(n.group(1))] = p
+    if sorted(numbered) == list(range(len(numbered))):
+        return definition
+    filled = [numbered.get(i, f"s32 arg{i}") for i in range(max(numbered) + 1)]
+    return f"{m.group('head')}({', '.join(filled)}) {{\n{rest}"
+
+
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -77,8 +101,8 @@ def main():
                 continue
             # keep the declarations, minus a prototype of the function itself (m2c may guess another signature)
             own = [d for d in decls if not re.search(rf"\b{name}\(", d)]
-            (out / f"{name}.c").write_text(HEADER + "\n".join(own) + "\n\n" + funcs[name], encoding="utf-8",
-                                          newline="\n")
+            (out / f"{name}.c").write_text(HEADER + "\n".join(own) + "\n\n" + fill_parameter_gaps(funcs[name]),
+                                          encoding="utf-8", newline="\n")
             written += 1
         print(f"{min(start + chunk, len(names))}/{len(names)}: {written} drafted, {failed} not decompiled", flush=True)
     (out / "_chunk.s").unlink(missing_ok=True)
