@@ -57,11 +57,13 @@ def main():
 
     symtab = next(s for s in secs if s["type"] == 2)
     strtab = secs[symtab["link"]]
-    symbols, functions, object_sizes = [], [], {}
+    symbols, functions, object_sizes, local_symbols = [], [], {}, set()
     for off in range(symtab["offset"], symtab["offset"] + symtab["size"], 16):
         name_off, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", obj, off)
         name = obj[strtab["offset"] + name_off:obj.index(b"\0", strtab["offset"] + name_off)].decode()
         symbols.append((name, value, info & 0xF, shndx))
+        if info >> 4 == 0:  # STB_LOCAL
+            local_symbols.add(len(symbols) - 1)
         object_sizes[len(symbols) - 1] = size
         if (info & 0xF) == 2 and shndx == text_index and address_of(name) is not None:
             functions.append((name, value, size))
@@ -69,6 +71,11 @@ def main():
         # e.g. a library file none of whose functions has been located in the game yet
         print(f"{pathlib.Path(sys.argv[1]).name}: no functions with a known address (nothing to compare)")
         sys.exit(0)
+
+    # $gp offsets to local symbols are stored relative to the object's own gp value (.reginfo ri_gp_value)
+    reginfo = next((x for x in secs if x["type"] == 0x70000006), None)
+    gp0 = struct.unpack_from("<i", obj, reginfo["offset"] + 20)[0] if reginfo else 0
+    gprel_offset = lambda sym, insn: sext16(insn) + (gp0 if sym in local_symbols else 0)
 
     def text_to_retail(offset):
         """Retail address of an offset in this object's .text (inside one of its func_XXXXXXXX), or None."""
@@ -213,6 +220,8 @@ def main():
             stored, = struct.unpack_from("<I", obj, secs[shndx]["offset"] + r_offset)
             starts.setdefault(target_shndx, set()).add(value + stored)
     for r_offset, rtype, sym in relocs:
+        if rtype == R_MIPS_GPREL16:
+            starts.setdefault(symbols[sym][3], set()).add(symbols[sym][1] + gprel_offset(sym, word(r_offset)))
         if rtype == R_MIPS_LO16:
             hi = hi_partner(r_offset, sym)
             addend = sext16(word(r_offset)) + (((word(hi) & 0xFFFF) << 16) if hi is not None else 0)
@@ -245,6 +254,13 @@ def main():
                 put(r_offset, rtype, target >> 2)
         elif rtype == R_MIPS_GPREL16:
             target = symbol_address(sym, sext16(insn))
+            if target is None and place is not None:
+                # into this object's own small data (e.g. expat's keyword strings with -G8): the address the
+                # game's instruction computes ($gp + offset), accepted only if the data there is the same
+                address = GP + sext16(retail_word(place))
+                name, value, kind, shndx = symbols[sym]
+                if same_data(shndx, value + gprel_offset(sym, insn), address):
+                    target = address
             if target is None:
                 unresolved[r_offset] = FIELD[rtype]
             else:

@@ -1100,3 +1100,82 @@ initScan = 0x003E4FF8; // type:func located-only
 doProlog = 0x003D9BE8; // type:func located-only
 // Located from the instructions of matched functions (tools/infer_callees.py).
 normal_updatePosition = 0x003E35D8; // type:func located-only
+cdataSectionProcessor = 0x003D9408; // type:func located-only
+prolog1 = 0x003DDE60; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+contentProcessor = 0x003D7878; // type:func located-only
+externalEntityContentProcessor = 0x003D7B98; // type:func located-only
+doCdataSection = 0x003D94C0; // type:func located-only
+prolog2 = 0x003DDF38; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+storeRawNames = 0x003D7780; // type:func located-only
+doContent = 0x003D7C08; // type:func located-only
+doctype0 = 0x003DDFB0; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+storeAtts = 0x003D8738; // type:func located-only
+epilogProcessor = 0x003DACF8; // type:func located-only
+processInternalEntity = 0x003DAE98; // type:func located-only
+reportProcessingInstruction = 0x003DB838; // type:func located-only
+reportComment = 0x003DB960; // type:func located-only
+getContext = 0x003DBFF0; // type:func located-only
+common = 0x003DF700; // type:func located-only
+internalEntityProcessor = 0x003DAFC8; // type:func located-only
+doctype1 = 0x003DE010; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+setElementTypePrefix = 0x003DBC50; // type:func located-only
+getAttributeId = 0x003DBD78; // type:func located-only
+errorProcessor = 0x003DB0E8; // type:func located-only
+doctype2 = 0x003DE138; // type:func located-only
+error = 0x003DF6F8; // type:func located-only
+doctype3 = 0x003DE180; // type:func located-only
+doctype4 = 0x003DE1C8; // type:func located-only
+doctype5 = 0x003DE238; // type:func located-only
+
+internalSubset = 0x003DE280; // type:func located-only
+
+entity0 = 0x003DE428; // type:func located-only
+entity1 = 0x003DE498; // type:func located-only
+entity2 = 0x003DE4E0; // type:func located-only
+entity3 = 0x003DE5F8; // type:func located-only
+entity4 = 0x003DE640; // type:func located-only
+entity5 = 0x003DE688; // type:func located-only
+entity6 = 0x003DE740; // type:func located-only
+entity7 = 0x003DE790; // type:func located-only
+entity8 = 0x003DE8A8; // type:func located-only
+entity9 = 0x003DE8F0; // type:func located-only
+entity10 = 0x003DE938; // type:func located-only
+notation0 = 0x003DE980; // type:func located-only
+notation1 = 0x003DE9C8; // type:func located-only
+
+notation2 = 0x003DEAB0; // type:func located-only
+notation3 = 0x003DEAF8; // type:func located-only
+notation4 = 0x003DEB48; // type:func located-only
+attlist0 = 0x003DEBB8; // type:func located-only
+attlist1 = 0x003DEC18; // type:func located-only
+attlist2 = 0x003DEC90; // type:func located-only
+attlist3 = 0x003DEDD8; // type:func located-only
+attlist4 = 0x003DEE40; // type:func located-only
+attlist5 = 0x003DEEA8; // type:func located-only
+attlist6 = 0x003DEEE8; // type:func located-only
+attlist7 = 0x003DEF30; // type:func located-only
+attlist8 = 0x003DEF98; // type:func located-only
+attlist9 = 0x003DF0C8; // type:func located-only
+element0 = 0x003DF110; // type:func located-only
+element1 = 0x003DF170; // type:func located-only
+element2 = 0x003DF2A0; // type:func located-only
+element3 = 0x003DF390; // type:func located-only
+element4 = 0x003DF430; // type:func located-only
+element5 = 0x003DF490; // type:func located-only
+element6 = 0x003DF508; // type:func located-only
+element7 = 0x003DF598; // type:func located-only
+declClose = 0x003DF6B0; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+processXmlDecl = 0x003D9790; // type:func located-only
+storeEntityValue = 0x003DB598; // type:func located-only
+normalizePublicId = 0x003DC5C0; // type:func located-only
+poolAppendString = 0x003DD6C8; // type:func located-only
+nextScaffoldPart = 0x003DD9A0; // type:func located-only
+build_model = 0x003DDC28; // type:func located-only
+getElementType = 0x003DDCC0; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+build_node = 0x003DDAD8; // type:func located-only

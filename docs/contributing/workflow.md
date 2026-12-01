@@ -54,6 +54,9 @@ Unresolved fields can often be checked after all:
   bytes, or after a string's terminating zero (the linker may order a file's strings differently). A pointer stored
   in the data (a switch jump table, a table of strings) is checked by where it points: to a known name, to the code
   position here, or to data that is compared the same way.
+- A `$gp`-relative load into the object's own small data (expat's keyword strings with `-G8`) is checked the same
+  way, at the address the game's instruction computes (`$gp` + offset; for a local symbol the offset in our object
+  is relative to the object's own gp value in `.reginfo`).
 - `%hi` and `%lo` are paired by their instructions (the register the `lui` sets and the `%lo` instruction reads),
   not by the order of the relocation entries, which the assembler sometimes writes the other way round; several
   `%hi` loads may share one `%lo`.
@@ -69,11 +72,15 @@ Unresolved fields can often be checked after all:
   `jtbl_label_XXXXXXXX = 0xXXXXXXXX; // type:jtbl_label` in `config/symbol_addrs.txt`; `tools/symbols.py` then counts
   it as part of the function before it. (Tables of function pointers, as in expat, also show as `jlabel func_`; those
   are real functions.)
+- When the split merged a run of small functions (expat's `xmlrole.c` state handlers: `doctype0`, `entity0`, ...),
+  their game addresses can be guessed from the layout of our object: within one file the functions keep their
+  order and, where the code matches, their spacing. Each guess is added as `located-only` and kept only if the
+  function then matches; a guess that does not match is removed again.
 - The same tool locates data defined in another file (for example Lua's `luaT_typenames`, used from `lapi.c`) from
   the game's `%hi`/`%lo` instructions. When the file that defines a named table is built, `tools/compare_obj.py`
   compares the whole table with the game ("data, N bytes: same as retail"), so a located table is checked too.
 
-As of 2026-12-01 this located 216 library functions and 4 data tables. Every field of every matched function is
+As of 2026-12-01 this located 286 library functions and 4 data tables. Every field of every matched function is
 checked except 8, in 4 expat functions: `parserCreate` calls the same encoding getter (`0x003E5258`, the non-namespace
 one) on both its namespace and non-namespace paths, unlike the release, so neither name can be placed there; and
 `initUpdatePosition`, `initScanProlog` and `initScanContent` point into expat's encoding structures, which hold

@@ -97,3 +97,8 @@
   starts split off. tools/symbols.py counts expat's table functions (jlabel in the split) as functions, and
   tools/progress.py now uses that same table. 8 fields in 4 expat functions stay unresolved (see
   docs/contributing/workflow.md). 8,902 / 25,138 functions (35.41 %, 7.04 % of code bytes).
+- 2026-12-01: expat was built with -G8 (the game reads its keyword arrays through $gp); compare_obj.py checks $gp
+  loads into the object's own small data by their contents (with the object's gp0 for local symbols). The split
+  had merged expat's xmlrole.c state handlers into a few large blocks: their addresses were guessed from the
+  object's layout and each kept only if it then matched (38 kept). 574 library functions match. 8,973 / 25,184
+  functions (35.63 %, 7.47 % of code bytes).
