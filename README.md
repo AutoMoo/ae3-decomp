@@ -34,16 +34,20 @@ Expected SHA-1 of the executable:
 475f5225b1be4890e114063ece0578baa3dce89d
 ```
 
-## Setup (so far)
+## Setup
 
 ```
 git clone https://github.com/Open-Ape/ae3-decomp.git && cd ae3-decomp
-cp /path/to/SCUS_975.01 baserom/          # the executable from your own disc
-python3 tools/check_baserom.py            # checks the SHA-1
+cp /path/to/SCUS_975.01 baserom/                   # the executable from your own disc
+python3 tools/check_baserom.py                     # checks the SHA-1
+python3 -m pip install "splat64[mips]"
+python3 -m splat split config/SCUS_975.01.yaml     # disassembly into asm/ (not committed)
+bash tools/build.sh                                # Linux / WSL: compiles src/ and compares every function
 ```
 
-Splitting, building and comparing will be added here as they start to work. Details:
-[docs/build/building.md](docs/build/building.md).
+`tools/build.sh` needs Sony's EE GCC 3.2, a 32-bit Linux program (on Windows it runs in WSL). Where to get it, the
+packages it needs and every step in detail: [docs/build/building.md](docs/build/building.md). Linking a complete
+executable is not set up yet; functions are compared one by one, including their relocations.
 
 ## Contributing
 
