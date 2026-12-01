@@ -1,0 +1,27 @@
+# Memory map of the executable
+
+`SCUS_975.01` is one ELF loaded at `0x00100000`. Its code section `.text` runs from `0x00100000` to `0x00628258`
+(5.2 MB). The other sections (`.vutext` VU microcode, `.ctors` / `.dtors`, `.data`, `.rodata`, `.sdata`, `.sbss`,
+`.bss`) follow; their addresses are in `config/SCUS_975.01.yaml`.
+
+## Regions of `.text`
+
+Measured from the split (25,114 functions) and the 466 Sony SDK functions identified by their code
+(`tools/name_sdk_functions.py`). Numbers are as of 2026-12-01.
+
+| Range | Functions | Code | What it is |
+|---|---|---|---|
+| `0x00100000`-`0x003C4A78` | 12,066 | 2.8 MB | Game code (first part); also some small helpers copied from SDK headers |
+| `0x003C4A78`-`0x003C6D9C` | 49 | 9 KB | Sony SDK: `libscf` (system settings), `libcdvd` (disc access) |
+| `0x003C6D9C`-`0x00403C10` | 1,032 | 239 KB | Not identified yet. Contains the only 96 functions that use small data (`$gp`, `0x003D9BE8`-`0x00403BA8`), so it was compiled separately from the game, most likely middleware or a library outside the symbol database |
+| `0x00403C10`-`0x00441ED0` | 1,243 | 246 KB | Sony SDK libraries, in link order: `libgraph`, `libpad2`, `libvib`, `libvu0`, `libdbc`, `libspu2m`, `libmpeg`, `libipu`, `libdma`, `libmc`, `libm`, `libgcc`, `libc`, `libkernl` |
+| `0x00441ED0`-`0x00628258` | 10,724 | 1.9 MB | More code after the libraries; not SDK. Most likely the rest of the game, linked as a second group |
+
+The range ends above are where identified functions end; a region boundary may move as more of the unidentified
+code is understood.
+
+## How the names were found
+
+- Sony SDK and C library functions: code hash against PS2Recomp's symbol database; ambiguous names and matches under
+  64 bytes are not used (see `docs/contributing/style.md`).
+- Everything else keeps its address name (`func_XXXXXXXX`) until someone works out what it does.
