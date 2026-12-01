@@ -1,0 +1,50 @@
+"""Checks that nothing which must stay out of the public repository is tracked or staged.
+
+usage: python3 tools/check_repo.py
+
+Fails on: game files (the executable, disc images), generated disassembly or extracted data, compiler binaries,
+binary files in general, files over 1 MB, and local paths or personal addresses in text files. Run it before every
+push (tools/prepush.sh does, together with the build).
+"""
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+FORBIDDEN_PATH = re.compile(r"^(asm/|assets/|build/|linker/|baserom/(?!README\.md$)|toolchain/(?!README\.md$))|"
+                            r"(^|/)SCUS_\d{3}\.\d{2}$|\.(iso|bin|elf|o|a|exe|dll|s|S)$", re.I)
+LOCAL_TEXT = re.compile(r"[A-Za-z]:[\\/](Users|Recomps)|/mnt/[a-z]/|/home/[a-z]+/|@(gmail|icloud|outlook|hotmail)\.",
+                        re.I)
+MAX_SIZE = 1 << 20
+
+
+def main():
+    files = subprocess.run(["git", "ls-files", "--cached"], cwd=ROOT, capture_output=True, text=True,
+                           check=True).stdout.splitlines()
+    problems = []
+    for rel in files:
+        path = ROOT / rel
+        if FORBIDDEN_PATH.search(rel):
+            problems.append(f"{rel}: must not be committed (game file, generated output or binary)")
+            continue
+        if not path.exists():
+            continue
+        data = path.read_bytes()
+        if len(data) > MAX_SIZE:
+            problems.append(f"{rel}: larger than 1 MB")
+        if b"\0" in data[:8192]:
+            problems.append(f"{rel}: binary file")
+            continue
+        for number, line in enumerate(data.decode("utf-8", "replace").splitlines(), 1):
+            if LOCAL_TEXT.search(line):
+                problems.append(f"{rel}:{number}: local path or personal address")
+                break
+    for problem in problems:
+        print(problem)
+    print(f"{len(files)} tracked files checked: {'OK' if not problems else str(len(problems)) + ' problem(s)'}")
+    sys.exit(1 if problems else 0)
+
+
+if __name__ == "__main__":
+    main()
