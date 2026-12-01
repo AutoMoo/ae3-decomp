@@ -57,11 +57,12 @@ def main():
 
     symtab = next(s for s in secs if s["type"] == 2)
     strtab = secs[symtab["link"]]
-    symbols, functions = [], []
+    symbols, functions, object_sizes = [], [], {}
     for off in range(symtab["offset"], symtab["offset"] + symtab["size"], 16):
         name_off, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", obj, off)
         name = obj[strtab["offset"] + name_off:obj.index(b"\0", strtab["offset"] + name_off)].decode()
         symbols.append((name, value, info & 0xF, shndx))
+        object_sizes[len(symbols) - 1] = size
         if (info & 0xF) == 2 and shndx == text_index and address_of(name) is not None:
             functions.append((name, value, size))
     if not functions:
@@ -89,26 +90,78 @@ def main():
     def retail_word(address):
         return struct.unpack_from("<I", rom, address - TEXT_VRAM + TEXT_OFFSET)[0]
 
+    data_relocs = {}  # section index -> {offset in that section: symbol index} for its R_MIPS_32 pointers
+    for s in secs:
+        if s["type"] == 9 and s["info"] != text_index:
+            table = data_relocs.setdefault(s["info"], {})
+            for off in range(s["offset"], s["offset"] + s["size"], 8):
+                r_offset, r_info = struct.unpack_from("<II", obj, off)
+                if r_info & 0xFF == R_MIPS_32:
+                    table[r_offset] = r_info >> 8
+
+    def same_data(shndx, start, address, depth=0, length=None):
+        """True if the retail bytes at `address` equal this object's bytes at `start` in section `shndx` (`length`
+        bytes for a named object; otherwise one item, see below). A pointer stored in that data (an R_MIPS_32
+        relocation) cannot be compared as a number, since the retail value is a final address; instead it must
+        equal the address of a named symbol or of a code position here, or the retail pointer is followed and the
+        data it points to is compared the same way (one level deep)."""
+        if shndx == 0 or shndx >= len(secs) or secs[shndx]["type"] != 1:  # PROGBITS only: .bss has no bytes
+            return False
+        section = secs[shndx]
+        if length is None:
+            # The compared item ends where the next item that something refers to begins (the linker may place
+            # the items of a section in another order), at 16 bytes, or after a string's terminating zero
+            # (alignment padding after a string is not part of it).
+            later = [b for b in item_starts(shndx) if b > start]
+            length = min(16, section["size"] - start, (min(later) - start) if later else 16)
+            nul = obj.find(b"\0", section["offset"] + start, section["offset"] + start + length)
+            text = obj[section["offset"] + start:nul] if nul >= 0 else b""
+            holds_pointer = any(start <= o < start + length for o in data_relocs.get(shndx, {}))
+            if text and not holds_pointer and all(32 <= c < 127 or c in (9, 10, 13) for c in text):
+                length = len(text) + 1
+        file_offset = address - DATA_VRAM_TO_FILE
+        if length <= 0 or start < 0 or not (0 <= file_offset and file_offset + length <= len(rom)):
+            return False
+        ours = obj[section["offset"] + start:section["offset"] + start + length]
+        theirs = rom[file_offset:file_offset + length]
+        pointers = data_relocs.get(shndx, {})
+        i = 0
+        while i < length:
+            here = start + i
+            if here in pointers:
+                if depth > 0 or i + 4 > length:
+                    return False
+                retail_pointer, = struct.unpack_from("<I", theirs, i)
+                addend, = struct.unpack_from("<I", ours, i)
+                p_name, p_value, _, p_shndx = symbols[pointers[here]]
+                known = address_of(p_name)
+                if p_shndx == text_index and known is None and text_to_retail(p_value + addend) is not None:
+                    # e.g. a switch jump table: a code position inside a function whose address is known
+                    if text_to_retail(p_value + addend) != retail_pointer:
+                        return False
+                elif known is not None:
+                    if known + addend != retail_pointer:
+                        return False
+                elif not same_data(p_shndx, p_value + addend, retail_pointer, depth + 1):
+                    return False
+                i += 4
+                continue
+            if ours[i] != theirs[i]:
+                return False
+            i += 1
+        return True
+
     def data_target(sym, addend, his, lo_offset):
         """For a %hi/%lo pair that points into this object's own data (a library's static table or string), take
         the address the retail instructions point to and accept it only if the retail bytes there equal this
-        object's bytes at the same offset (up to 16 bytes, or the rest of the section). Returns that address, or
-        None. The data, not the address, is what is checked here; the address itself is the retail one."""
+        object's bytes at the same offset (see same_data). Returns that address, or None. The data, not the
+        address, is what is checked here; the address itself is the retail one."""
         name, value, kind, shndx = symbols[sym]
-        if shndx == 0 or shndx >= len(secs) or secs[shndx]["type"] != 1:  # PROGBITS only: .bss has no bytes
-            return None
         hi_place, lo_place = text_to_retail(his[-1]), text_to_retail(lo_offset)
         if hi_place is None or lo_place is None:
             return None
         address = ((retail_word(hi_place) & 0xFFFF) << 16) + sext16(retail_word(lo_place))
-        section = secs[shndx]
-        start = value + addend
-        length = min(16, section["size"] - start)
-        file_offset = address - DATA_VRAM_TO_FILE
-        if length <= 0 or start < 0 or not (0 <= file_offset and file_offset + length <= len(rom)):
-            return None
-        ours = obj[section["offset"] + start:section["offset"] + start + length]
-        return address if rom[file_offset:file_offset + length] == ours else None
+        return address if same_data(shndx, value + addend, address) else None
 
     # Fill in every relocated field the way the linker would; unresolved ones are remembered and masked.
     unresolved = {}
@@ -120,28 +173,65 @@ def main():
                 relocs.append((r_offset, r_info & 0xFF, r_info >> 8))
     word = lambda o: struct.unpack_from("<I", code, o)[0]
     put = lambda o, f, v: struct.pack_into("<I", code, o, (word(o) & ~FIELD[f]) | (v & FIELD[f]))
-    pending_hi = []
+    # Pair %hi and %lo by the instructions themselves: the %hi `lui` sets the register that the %lo instruction uses
+    # as its base. A %lo's partner is the nearest such `lui` before it (same symbol); a %hi's partners are the %lo
+    # entries that chose it, and also the nearest such %lo after it (several branches may each load the %hi and then
+    # share one %lo). The order of the relocation entries is not used: the assembler sometimes writes a %hi entry
+    # after its %lo. Pairs are worked out before any field is filled in.
+    all_hi = [(o, s) for o, t, s in relocs if t == R_MIPS_HI16]
+    all_lo = [(o, s) for o, t, s in relocs if t == R_MIPS_LO16]
+    base_of = lambda o: (word(o) >> 21) & 0x1F
+    rt_of = lambda o: (word(o) >> 16) & 0x1F
+
+    def nearest(offset, candidates):
+        before = [o for o in candidates if o < offset]
+        if before:
+            return max(before)
+        return min(candidates, key=lambda o: abs(o - offset)) if candidates else None
+
+    lo_hi = {lo: nearest(lo, [o for o, s in all_hi if s == sym and rt_of(o) == base_of(lo)]) for lo, sym in all_lo}
+    hi_los = {hi: {lo for lo, h in lo_hi.items() if h == hi} for hi, _ in all_hi}
+    for hi, sym in all_hi:
+        same = [o for o, s in all_lo if s == sym and base_of(o) == rt_of(hi)]
+        after = [o for o in same if o > hi]
+        if after:
+            hi_los[hi].add(min(after))
+        elif same and not hi_los[hi]:  # the shared %lo is before it (a branch back to it)
+            hi_los[hi].add(max(same))
+    hi_partner = lambda lo_offset, sym: lo_hi.get(lo_offset)
+    lo_targets = {}
+
+    # Where referenced items begin in each data section (named objects, pointers stored in data, %hi/%lo pairs in
+    # the code), so that a data comparison covers one item only; computed before the code is filled in below.
+    starts = {}
+    for name, value, kind, shndx in symbols:
+        if kind == 1:
+            starts.setdefault(shndx, set()).add(value)
+    for shndx, table in data_relocs.items():
+        for r_offset, sym in table.items():
+            _, value, _, target_shndx = symbols[sym]
+            stored, = struct.unpack_from("<I", obj, secs[shndx]["offset"] + r_offset)
+            starts.setdefault(target_shndx, set()).add(value + stored)
+    for r_offset, rtype, sym in relocs:
+        if rtype == R_MIPS_LO16:
+            hi = hi_partner(r_offset, sym)
+            addend = sext16(word(r_offset)) + (((word(hi) & 0xFFFF) << 16) if hi is not None else 0)
+            starts.setdefault(symbols[sym][3], set()).add(symbols[sym][1] + addend)
+    item_starts = lambda shndx: starts.get(shndx, set())
+
     for r_offset, rtype, sym in relocs:
         insn = word(r_offset)
         place = text_to_retail(r_offset)
         if rtype == R_MIPS_HI16:
-            pending_hi.append((r_offset, sym))
-            continue
+            continue  # filled in below, from the %lo entries paired with it
         if rtype == R_MIPS_LO16:
             lo_addend = sext16(insn)
-            ahl = None
-            his = [o for o, s in pending_hi if s == sym]
-            if his:
-                ahl = ((word(his[-1]) & 0xFFFF) << 16) + lo_addend
+            hi = hi_partner(r_offset, sym)
+            ahl = ((word(hi) & 0xFFFF) << 16) + lo_addend if hi is not None else None
             target = symbol_address(sym, ahl if ahl is not None else lo_addend)
-            if target is None and his:
-                target = data_target(sym, ahl, his, r_offset)
-            for hi_offset in his:
-                if target is None:
-                    unresolved[hi_offset] = FIELD[R_MIPS_HI16]
-                else:
-                    put(hi_offset, R_MIPS_HI16, (target + 0x8000) >> 16)
-            pending_hi = [(o, s) for o, s in pending_hi if s != sym]
+            if target is None and hi is not None:
+                target = data_target(sym, ahl, [hi], r_offset)
+            lo_targets[r_offset] = target
             if target is None:
                 unresolved[r_offset] = FIELD[R_MIPS_LO16]
             else:
@@ -167,8 +257,14 @@ def main():
                 put(r_offset, rtype, (target - (place + 4)) >> 2)
         else:
             unresolved[r_offset] = FIELD.get(rtype, 0xFFFFFFFF)
-    for hi_offset, _ in pending_hi:  # %hi without a matching %lo
-        unresolved[hi_offset] = FIELD[R_MIPS_HI16]
+    for hi_offset, los in hi_los.items():
+        # a %hi is filled in only if it has %lo partners and they all agree on its value
+        targets = [lo_targets.get(lo) for lo in los]
+        values = {(t + 0x8000) >> 16 for t in targets if t is not None}
+        if targets and None not in targets and len(values) == 1:
+            put(hi_offset, R_MIPS_HI16, values.pop())
+        else:
+            unresolved[hi_offset] = FIELD[R_MIPS_HI16]
 
     LOCATED_ONLY = located_only()
     all_ok = True
@@ -209,6 +305,15 @@ def main():
         detail = f"first difference at +0x{diffs[0]:X}" if diffs else "matches"
         print(f"{name}: {size} bytes, {relocated} relocated fields, {open_fields} unresolved: "
               f"{'OK' if ok else 'DIFFERS'} ({detail})")
+    # Named data defined in this object (config/symbol_addrs.txt gives its address, e.g. zlib's z_errmsg) must have
+    # the retail contents, all of it; pointers stored in it are checked as in the %hi/%lo data check.
+    for index, (name, value, kind, shndx) in enumerate(symbols):
+        address = address_of(name) if kind == 1 and not wanted and not ADDRESS_NAME.match(name) else None
+        if address is None or not 0 < shndx < len(secs) or secs[shndx]["type"] != 1:
+            continue
+        ok = same_data(shndx, value, address, length=object_sizes[index])
+        all_ok &= ok
+        print(f"{name}: data, {object_sizes[index]} bytes: {'same as retail' if ok else 'DIFFERS (data)'}")
     sys.exit(0 if all_ok else 1)
 
 

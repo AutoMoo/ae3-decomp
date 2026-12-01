@@ -47,15 +47,26 @@ Unresolved fields can often be checked after all:
 
 - `tools/compare_obj.py` checks a `%hi`/`%lo` pair that points into the object's own data (a library table or string)
   by its data: it takes the address the game's instructions point to and accepts it only if the game's bytes there
-  equal the object's bytes at the same offset.
+  equal the object's bytes for that item. An item ends where the next item something refers to begins, after 16
+  bytes, or after a string's terminating zero (the linker may order a file's strings differently). A pointer stored
+  in the data (a switch jump table, a table of strings) is checked by where it points: to a known name, to the code
+  position here, or to data that is compared the same way.
+- `%hi` and `%lo` are paired by their instructions (the register the `lui` sets and the `%lo` instruction reads),
+  not by the order of the relocation entries, which the assembler sometimes writes the other way round; several
+  `%hi` loads may share one `%lo`.
 - `python3 tools/infer_callees.py build/obj/<library objects>.o --write` locates functions that matched code calls:
   the game's own `jal` (or tail-call `j`) at that place gives the callee's address. A callee is accepted only if all
   its call sites agree and the address is a function start. It is added to `config/symbol_addrs.txt` marked
   `located-only`: its address is known, but its code does not have to match; `tools/build.sh` reports such a
   function as "not matched yet (located only)" and counts it only if it matches. Run it again after each build until
-  it locates nothing new.
+  it locates nothing new. If it reports "not a function start" for an address that starts with a function prologue,
+  the split merged that function into the one before it: add the name there by hand and re-split.
+- The same tool locates data defined in another file (for example Lua's `luaT_typenames`, used from `lapi.c`) from
+  the game's `%hi`/`%lo` instructions. When the file that defines a named table is built, `tools/compare_obj.py`
+  compares the whole table with the game ("data, N bytes: same as retail"), so a located table is checked too.
 
-As of 2026-12-01 this located 100 library functions and left 49 unresolved fields in 18 matched functions.
+As of 2026-12-01 this located 102 library functions and 2 data tables, and every field of every matched library
+function is checked.
 
 A match of a very small library function whose only distinguishing field is unresolved (for example a 24-byte
 function that just calls a static helper) can be a coincidence: zlib's `gzopen` matched Lua's `expr` that way and was

@@ -61,3 +61,8 @@
 - 2026-12-01: unresolved fields in library matches: checked by their data where they point into the library's own
   tables, and 100 called library functions located from the game's call instructions (tools/infer_callees.py,
   marked located-only). From about 300 unresolved fields in 98 functions to 49 in 18. 8,640 functions.
+- 2026-12-01: the last 49 unresolved fields checked: pointer tables and switch jump tables compared by where their
+  pointers go, strings compared up to their terminating zero, %hi/%lo paired by register, two data tables
+  (luaT_typenames, z_errmsg) located and compared in full, and two functions the split had merged
+  (luaC_callGCTM, copy_block) split off (25,116 functions). No matched function has an unchecked field. 8,640
+  functions (34.40 %, 5.88 % of code bytes).

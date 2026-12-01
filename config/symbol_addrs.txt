@@ -843,3 +843,8 @@ freestate = 0x003EE5F8; // type:func located-only
 luaV_gettable = 0x003F1050; // type:func located-only
 luaK_fixjump = 0x003F2FD8; // type:func located-only
 luaX_errorline = 0x003F4900; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+z_errmsg = 0x00723858; // data table, located by tools/infer_callees.py
+luaT_typenames = 0x00726DD8; // data table, located by tools/infer_callees.py
+luaC_callGCTM = 0x003EAB58; // type:func located-only
+copy_block = 0x003D5968; // type:func located-only
