@@ -73,8 +73,8 @@ s32 func_003F0AE0();              /* extern */
 s32 func_003F0BC8();                   /* extern */
 s32 func_003F1798();               /* extern */
 s64 func_004233F8();                    /* extern */
-M2C_UNK func_0042B16C();               /* extern */
-M2C_UNK func_0042B320();    /* extern */
+M2C_UNK memcpy();               /* extern */
+M2C_UNK memset();    /* extern */
 s32 func_003D7970(); /* static */
 s32 func_003D7A68(); /* static */
 void func_003DBA18(); /* static */

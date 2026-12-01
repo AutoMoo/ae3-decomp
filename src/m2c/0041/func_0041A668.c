@@ -18,8 +18,8 @@
 /* Warning: missing "jr $ra" in last block of func_00419358 (.L00419388). */
 void D_00416180(M2C_UNK **arg0);                    /* extern */
 M2C_UNK func_001015D0();                            /* extern */
-s32 func_004137B0(M2C_UNK);                         /* extern */
-M2C_UNK func_00413DF0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+s32 sceMcOpen(M2C_UNK);                         /* extern */
+M2C_UNK sceMcSync(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_00414D20(u8);                          /* extern */
 M2C_UNK func_00414F90(s32);                         /* extern */
 M2C_UNK func_004155F8(s32, M2C_UNK);                /* extern */
@@ -45,13 +45,13 @@ M2C_UNK func_0041D260(s32 *, M2C_UNK *);            /* extern */
 M2C_UNK func_0041D268(void *);                      /* extern */
 M2C_UNK func_00426670(s64);                         /* extern */
 s32 func_0042A520(M2C_UNK, s32);                    /* extern */
-M2C_UNK func_0042B16C(s32, s32);                    /* extern */
+M2C_UNK memcpy(s32, s32);                    /* extern */
 M2C_UNK func_0042C730(s32, s32, s32, M2C_UNK);      /* extern */
-M2C_UNK func_0042D300(void *, void *, M2C_UNK);     /* extern */
+M2C_UNK strncpy(void *, void *, M2C_UNK);     /* extern */
 M2C_UNK func_00435AF0(s32);                         /* extern */
 M2C_UNK func_00435B10(s32, s32 *);                  /* extern */
 M2C_UNK func_004387C8(M2C_UNK *);                   /* extern */
-s32 func_00439A28(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
+s32 sceSifCallRpc(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 void func_00619F78(M2C_UNK **arg0);                 /* extern */
 void func_00619FA0(M2C_UNK **arg0);                 /* extern */
 M2C_UNK func_00626D48(s32, M2C_UNK *);              /* extern */

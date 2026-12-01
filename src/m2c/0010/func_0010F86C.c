@@ -68,8 +68,8 @@ s32 func_0037052C(s32);                             /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
 M2C_UNK **func_0041B800(M2C_UNK);                   /* extern */
 M2C_UNK func_00428C70(s32, s32);                    /* extern */
-M2C_UNK func_0042C190(void *, s32);                 /* extern */
-M2C_UNK func_0042C5A8(void *, s32);                 /* extern */
+M2C_UNK strcat(void *, s32);                 /* extern */
+M2C_UNK strcpy(void *, s32);                 /* extern */
 M2C_UNK func_0044D2AC(M2C_UNK **);                  /* extern */
 M2C_UNK *func_0044E280(M2C_UNK);                    /* extern */
 M2C_UNK func_0044E2D8(M2C_UNK **, void *, M2C_UNK **); /* extern */

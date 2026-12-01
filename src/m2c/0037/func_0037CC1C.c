@@ -20,7 +20,7 @@ M2C_UNK func_0037D820();                 /* extern */
 M2C_UNK func_0037DFD8();                 /* extern */
 M2C_UNK func_0041A3B0();                      /* extern */
 void **func_0041B800();                      /* extern */
-M2C_UNK func_0042B21C();           /* extern */
+M2C_UNK memmove();           /* extern */
 void *func_0044E280();                       /* extern */
 M2C_UNK *func_0044E420();                    /* extern */
 M2C_UNK func_0049C150();                      /* extern */

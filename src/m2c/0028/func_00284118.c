@@ -31,11 +31,11 @@ s32 func_0037052C(s32);                             /* extern */
 s32 func_003713F8(s32, void *);                     /* extern */
 void *func_003AFDD8(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK func_003B3C48(s32, M2C_UNK *, s32);         /* extern */
-M2C_UNK func_00404230(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK sceGsSyncPath(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
 M2C_UNK **func_0041B800(M2C_UNK);                   /* extern */
-M2C_UNK func_0042B16C(s32, M2C_UNK **, M2C_UNK);    /* extern */
-s32 func_0043FBA0();                                /* extern */
+M2C_UNK memcpy(s32, M2C_UNK **, M2C_UNK);    /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0();                            /* extern */
 M2C_UNK func_0051E198(M2C_UNK **);                  /* extern */
 M2C_UNK func_0051E4EC(M2C_UNK **);                  /* extern */

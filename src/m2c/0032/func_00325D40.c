@@ -74,7 +74,7 @@ M2C_UNK func_0035AB88();           /* extern */
 M2C_UNK func_0041A3B0();                  /* extern */
 void *func_0041B800();                       /* extern */
 void *func_0041B8B0();                       /* extern */
-M2C_UNK func_0042BE90();      /* extern */
+M2C_UNK sprintf();      /* extern */
 s32 func_00580204();          /* extern */
 M2C_UNK func_00580280();           /* extern */
 M2C_UNK func_005802B4();                    /* extern */

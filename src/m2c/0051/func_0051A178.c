@@ -21,10 +21,10 @@ M2C_UNK func_0036EDE8(M2C_UNK (***)(M2C_UNK));      /* extern */
 M2C_UNK func_0036F150(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_0036F178();                            /* extern */
 M2C_UNK func_0037132C();                            /* extern */
-M2C_UNK func_004056A8(s32);                         /* extern */
+M2C_UNK scePad2DeleteSocket(s32);                         /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
 M2C_UNK func_0041A3D8(s32);                         /* extern */
-M2C_UNK func_0042B21C(void *, s32, s32);            /* extern */
+M2C_UNK memmove(void *, s32, s32);            /* extern */
 void *func_0044E280(s32);                           /* extern */
 M2C_UNK func_0050FCD8(s32, s32);                    /* extern */
 M2C_UNK func_005113B8(s32, s32);                    /* extern */
@@ -126,6 +126,6 @@ void *func_0051A178(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     } else {
         var_s0 = NULL;
     }
-    func_0042B21C(var_s0, arg2, arg3 - arg2);
+    memmove(var_s0, arg2, arg3 - arg2);
     return var_s0;
 }

@@ -3,12 +3,12 @@
 
 M2C_UNK func_00101584(s32, s32);                    /* extern */
 M2C_UNK func_001015D0(s32);                         /* extern */
-s32 func_003C4AE8();                                /* extern */
-M2C_UNK func_003C4ED0(void *, void *);              /* extern */
-M2C_UNK func_003C4F88();                            /* extern */
-M2C_UNK func_003C5088(s32, s32);                    /* extern */
-M2C_UNK func_003C5770(M2C_UNK);                     /* extern */
-s32 func_003C5C80(M2C_UNK);                         /* extern */
+s32 IsT10K();                                /* extern */
+M2C_UNK adddate(void *, void *);              /* extern */
+M2C_UNK subdate();                            /* extern */
+M2C_UNK AdjustTime(s32, s32);                    /* extern */
+M2C_UNK sceCdLayerSearchFile(M2C_UNK);                     /* extern */
+s32 sceCdSync(M2C_UNK);                         /* extern */
 M2C_UNK func_003C71B8(M2C_UNK);                     /* extern */
 M2C_UNK func_003CAC98(M2C_UNK);                     /* extern */
 M2C_UNK func_003CC2E0(M2C_UNK);                     /* extern */
@@ -36,13 +36,13 @@ s32 func_003FCA28();                                /* extern */
 M2C_UNK func_003FCAF0(s32, s32, s32, M2C_UNK);      /* extern */
 M2C_UNK func_00435B90(void *);                      /* extern */
 M2C_UNK func_00435DF0(u8 *, M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK func_00436B58(M2C_UNK);                     /* extern */
+M2C_UNK DelayThread(M2C_UNK);                     /* extern */
 M2C_UNK func_004387C8(M2C_UNK *);                   /* extern */
-M2C_UNK func_00438C28(M2C_UNK, void (*)(), M2C_UNK); /* extern */
+M2C_UNK sceSifAddCmdHandler(M2C_UNK, void (*)(), M2C_UNK); /* extern */
 s32 func_00439C28(M2C_UNK *);                       /* extern */
-s32 func_0043FBA0();                                /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0(s32 *);                       /* extern */
-M2C_UNK func_00440210(M2C_UNK *, s32, void *);      /* extern */
+M2C_UNK LoadExecPS2(M2C_UNK *, s32, void *);      /* extern */
 void *func_003D6330(M2C_UNK, void *, s8);           /* static */
 extern M2C_UNK D_003DF6F8;
 extern s16 D_0069A4C8;

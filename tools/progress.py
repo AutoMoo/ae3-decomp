@@ -13,29 +13,37 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GLABEL = re.compile(r"^glabel (func_[0-9A-F]{8})\s*$")
-ENDLABEL = re.compile(r"^endlabel (func_[0-9A-F]{8})\s*$")
-INSN = re.compile(r"^\s*/\* [0-9A-F]+ [0-9A-F]{8} [0-9A-F]{8} \*/")
+sys.path.insert(0, str(ROOT / "tools"))
+from symbols import address_of  # noqa: E402
+
+GLABEL = re.compile(r"^glabel ([A-Za-z_]\w*)\s*$")
+ENDLABEL = re.compile(r"^endlabel ([A-Za-z_]\w*)\s*$")
+INSN = re.compile(r"^\s*/\* [0-9A-F]+ ([0-9A-F]{8}) [0-9A-F]{8} \*/")
 
 
 def functions():
-    """name -> size in bytes, from the split assembly."""
+    """address -> size in bytes, from the split assembly (functions are counted by address, so a function counts
+    once whether it is called func_XXXXXXXX or has a real name)."""
     sizes = {}
     asm = ROOT / "asm"
     if not asm.exists():
         sys.exit("asm/ not found: run `python3 -m splat split config/SCUS_975.01.yaml` first")
     for path in sorted(asm.glob("*.s")):
-        current, count = None, 0
+        current, count, start = None, 0, None
         for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
             m = GLABEL.match(line)
             if m:
-                current, count = m.group(1), 0
+                current, count, start = m.group(1), 0, None
                 continue
-            if current and INSN.match(line):
+            m = INSN.match(line)
+            if current and m:
                 count += 1
+                if start is None:
+                    start = int(m.group(1), 16)
             m = ENDLABEL.match(line)
             if m and current:
-                sizes[current] = count * 4
+                if start is not None:
+                    sizes[start] = count * 4
                 current = None
     return sizes
 
@@ -44,14 +52,15 @@ def matched():
     path = ROOT / "build" / "matched.txt"
     if not path.exists():
         return set()
-    return {line.strip() for line in path.read_text().splitlines() if line.strip()}
+    names = {line.strip() for line in path.read_text().splitlines() if line.strip()}
+    return {address_of(name) for name in names} - {None}
 
 
 def main():
     sizes = functions()
     done = matched() & set(sizes)
     total_bytes = sum(sizes.values())
-    done_bytes = sum(sizes[name] for name in done)
+    done_bytes = sum(sizes[address] for address in done)
     if "--badge" in sys.argv:
         badge = pathlib.Path(sys.argv[sys.argv.index("--badge") + 1])
         share = 100.0 * len(done) / max(1, len(sizes))

@@ -71,7 +71,7 @@ s32 func_003705AC();                                /* extern */
 M2C_UNK func_003D6B78(s32);                         /* extern */
 M2C_UNK func_003FC3B0(s32, s32, s32, s32);          /* extern */
 M2C_UNK func_00400530(M2C_UNK, void *);             /* extern */
-M2C_UNK func_00404198(M2C_UNK);                     /* extern */
+M2C_UNK sceGsSyncV(M2C_UNK);                     /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
 M2C_UNK **func_0041B800(M2C_UNK);                   /* extern */
 M2C_UNK func_004C599C(M2C_UNK **);                  /* extern */

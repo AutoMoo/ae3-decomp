@@ -5,17 +5,17 @@ void func_003B8F60() {
     func_003B8FE0();
 }
 
-void func_00406390();
+void sceVu0RotMatrixX();
 void func_003BE148() {
-    func_00406390();
+    sceVu0RotMatrixX();
 }
 
-void func_00406438();
+void sceVu0RotMatrixY();
 void func_003BE160() {
-    func_00406438();
+    sceVu0RotMatrixY();
 }
 
-void func_004062E8();
+void sceVu0RotMatrixZ();
 void func_003BE178() {
-    func_004062E8();
+    sceVu0RotMatrixZ();
 }

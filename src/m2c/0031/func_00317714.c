@@ -35,8 +35,8 @@ M2C_UNK func_0036EDE8(s32);                         /* extern */
 M2C_UNK func_00370718(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_00370810(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_003F75E8(s32);                         /* extern */
-M2C_UNK func_00408D70(s32);                         /* extern */
-M2C_UNK func_00408DB8(s32);                         /* extern */
+M2C_UNK sceMpegGetPicture(s32);                         /* extern */
+M2C_UNK sceMpegGetPictureRAW8(s32);                         /* extern */
 M2C_UNK func_0041A3B0(s32 *);                       /* extern */
 M2C_UNK func_0041A3D8(s32);                         /* extern */
 void *func_0041B800(M2C_UNK);                       /* extern */

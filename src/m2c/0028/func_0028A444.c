@@ -44,8 +44,8 @@ s32 func_0038EBA0();                        /* extern */
 M2C_UNK func_003B3C48();         /* extern */
 M2C_UNK func_0041A3B0();                  /* extern */
 M2C_UNK **func_0041B800();                   /* extern */
-M2C_UNK func_0042BE90(); /* extern */
-s32 func_0042C44C();                       /* extern */
+M2C_UNK sprintf(); /* extern */
+s32 strcmp();                       /* extern */
 M2C_UNK *func_0044E280();                    /* extern */
 M2C_UNK func_004D998C();         /* extern */
 M2C_UNK func_005210E0();                  /* extern */

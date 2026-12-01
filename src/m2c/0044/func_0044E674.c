@@ -24,11 +24,11 @@ M2C_UNK func_002762BC();                /* extern */
 M2C_UNK func_0035AB88();           /* extern */
 M2C_UNK func_0041A3B0();                  /* extern */
 void *func_0041B800();                       /* extern */
-s32 func_00423E20();                    /* extern */
-s32 func_00424228();                         /* extern */
-M2C_UNK func_0042BE90();   /* extern */
-M2C_UNK func_0042C5A8();              /* extern */
-s32 func_00441DD0();                        /* extern */
+s32 dpsub();                    /* extern */
+s32 dpcmp();                         /* extern */
+M2C_UNK sprintf();   /* extern */
+M2C_UNK strcpy();              /* extern */
+s32 __fixunsdfdi();                        /* extern */
 void *func_0044E280();                           /* extern */
 void func_0044E4E8();                 /* static */
 void func_0044F140();                 /* static */

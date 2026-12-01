@@ -15,6 +15,9 @@ import re
 import struct
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from symbols import address_of  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASEROM = ROOT / "baserom" / "SCUS_975.01"
 TEXT_VRAM, TEXT_OFFSET = 0x00100000, 0x1000
@@ -58,24 +61,24 @@ def main():
         name_off, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", obj, off)
         name = obj[strtab["offset"] + name_off:obj.index(b"\0", strtab["offset"] + name_off)].decode()
         symbols.append((name, value, info & 0xF, shndx))
-        if (info & 0xF) == 2 and shndx == text_index and name.startswith("func_"):
+        if (info & 0xF) == 2 and shndx == text_index and address_of(name) is not None:
             functions.append((name, value, size))
     if not functions:
-        sys.exit("no func_XXXXXXXX functions found in .text")
+        sys.exit("no functions with a known address found in .text")
 
     def text_to_retail(offset):
         """Retail address of an offset in this object's .text (inside one of its func_XXXXXXXX), or None."""
         for name, value, size in functions:
             if value <= offset < value + size:
-                return int(name[5:], 16) + offset - value
+                return address_of(name) + offset - value
         return None
 
     def symbol_address(index, addend):
         """Final address of symbol `index` plus `addend`, or None if it cannot be placed."""
         name, value, kind, shndx = symbols[index]
-        m = ADDRESS_NAME.match(name)
-        if m:
-            return int(m.group(1), 16) + addend
+        address = address_of(name)
+        if address is not None:
+            return address + addend
         if shndx == text_index:  # section symbol or local label in our own .text
             return text_to_retail(value + addend)
         return None
@@ -142,7 +145,7 @@ def main():
     for name, value, size in sorted(functions, key=lambda f: f[1]):
         if wanted and name not in wanted:
             continue
-        vram = int(name[5:], 16)
+        vram = address_of(name)
         start = vram - TEXT_VRAM + TEXT_OFFSET
         retail = rom[start:start + size]
         relocated = sum(1 for o, _, _ in relocs if value <= o < value + size)

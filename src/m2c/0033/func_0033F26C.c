@@ -161,20 +161,20 @@ s32 func_0036EDAC();       /* extern */
 M2C_UNK func_0036EDE8();                         /* extern */
 M2C_UNK func_003F7D58();                         /* extern */
 M2C_UNK func_00408D28();                      /* extern */
-M2C_UNK func_00408E10();                         /* extern */
+M2C_UNK sceMpegReset();                         /* extern */
 s32 func_00408E90();                        /* extern */
 M2C_UNK func_00408EE8(s32, M2C_UNK, s32 (*)(), M2C_UNK); /* extern */
-M2C_UNK func_0040D368(); /* extern */
+M2C_UNK sceMpegAddStrCallback(); /* extern */
 M2C_UNK func_0041A3B0();                  /* extern */
 M2C_UNK func_0041A3D8();                      /* extern */
 M2C_UNK **func_0041B800();                   /* extern */
 s32 *func_0041B8B0();                            /* extern */
-M2C_UNK func_0042B21C();           /* extern */
+M2C_UNK memmove();           /* extern */
 M2C_UNK func_0042BDA0(); /* extern */
-M2C_UNK func_0042BE90();      /* extern */
-M2C_UNK func_0042C5A8();                 /* extern */
-s32 func_0042CE60();                             /* extern */
-M2C_UNK func_0042D300();               /* extern */
+M2C_UNK sprintf();      /* extern */
+M2C_UNK strcpy();                 /* extern */
+s32 strlen();                             /* extern */
+M2C_UNK strncpy();               /* extern */
 M2C_UNK func_00436E30();                /* extern */
 M2C_UNK func_0044BEC8();                         /* extern */
 M2C_UNK func_0049A688();                   /* extern */

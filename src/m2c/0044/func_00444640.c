@@ -9,9 +9,9 @@ M2C_UNK func_0020B3F4(s32, s32);                    /* extern */
 s32 func_0020B470(s32);                             /* extern */
 M2C_UNK func_00275BC4(M2C_UNK **);                  /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
-s32 func_00423E20(M2C_UNK, s32);                    /* extern */
-s32 func_00424228(M2C_UNK);                         /* extern */
-M2C_UNK func_0042B320(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+s32 dpsub(M2C_UNK, s32);                    /* extern */
+s32 dpcmp(M2C_UNK);                         /* extern */
+M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_00435700(s32);                         /* extern */
 M2C_UNK func_00435720(s32, s32, s32);               /* extern */
 M2C_UNK func_00435730(s32, s32, s32, s32);          /* extern */
@@ -27,34 +27,34 @@ M2C_UNK func_00435F00(s32, s32);                    /* extern */
 s32 func_00435F40();                                /* extern */
 M2C_UNK func_00435F50();                            /* extern */
 M2C_UNK func_00435F60();                            /* extern */
-M2C_UNK func_004368B8();                            /* extern */
+M2C_UNK InitThread();                            /* extern */
 M2C_UNK func_00438BC0();                            /* extern */
-M2C_UNK func_00438CF0(M2C_UNK, s32, void *);        /* extern */
-s32 func_00439A28(M2C_UNK *, M2C_UNK, M2C_UNK, s32 *, s32); /* extern */
-M2C_UNK func_00439F50(void *);                      /* extern */
-M2C_UNK func_0043BF50(M2C_UNK);                     /* extern */
-M2C_UNK func_0043E4A8(void *);                      /* extern */
-M2C_UNK func_0043EAB8(void *);                      /* extern */
-M2C_UNK func_0043ED20(M2C_UNK *, s32, M2C_UNK);     /* extern */
-M2C_UNK func_0043F470();                            /* extern */
+M2C_UNK _sceSifSendCmd(M2C_UNK, s32, void *);        /* extern */
+s32 sceSifCallRpc(M2C_UNK *, M2C_UNK, M2C_UNK, s32 *, s32); /* extern */
+M2C_UNK sceSifExecRequest(void *);                      /* extern */
+M2C_UNK _sceCallCode(M2C_UNK);                     /* extern */
+M2C_UNK _sceSifLoadModuleBuffer(void *);                      /* extern */
+M2C_UNK _sceSifLoadModule(void *);                      /* extern */
+M2C_UNK _sceSifLoadElfPart(M2C_UNK *, s32, M2C_UNK);     /* extern */
+M2C_UNK InitTLBFunctions();                            /* extern */
 s32 func_0043F558();                                /* extern */
-M2C_UNK func_0043F638();                            /* extern */
-s32 func_0043FBA0();                                /* extern */
+M2C_UNK InitTLB32MB();                            /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0();                            /* extern */
 M2C_UNK func_0043FC78(void *, s32, M2C_UNK);        /* extern */
-M2C_UNK func_0043FD48();                            /* extern */
-M2C_UNK func_0043FF80();                            /* extern */
-s32 func_00440080(M2C_UNK *, s32, s32);             /* extern */
+M2C_UNK InitSystemCallTableAddress();                            /* extern */
+M2C_UNK InitExecPS2();                            /* extern */
+s32 SetArg(M2C_UNK *, s32, s32);             /* extern */
 M2C_UNK func_00440198();                            /* extern */
-M2C_UNK func_00440338();                            /* extern */
-M2C_UNK func_00440410(M2C_UNK, s32);                /* extern */
-M2C_UNK func_004404B0(M2C_UNK);                     /* extern */
-M2C_UNK func_004406F0();                            /* extern */
-s32 func_00440E80(s32);                             /* extern */
-s32 func_00441020(s32);                             /* extern */
-s32 func_00441120(s32);                             /* extern */
-M2C_UNK func_00441D28(M2C_UNK, M2C_UNK);            /* extern */
-s32 func_00441DD0(s32, s32);                        /* extern */
+M2C_UNK InitAlarm();                            /* extern */
+M2C_UNK SetT2(M2C_UNK, s32);                /* extern */
+M2C_UNK InitTimer(M2C_UNK);                     /* extern */
+M2C_UNK StartTimerSystemTime();                            /* extern */
+s32 iFreeTimerCounter(s32);                             /* extern */
+s32 iStartTimerCounter(s32);                             /* extern */
+s32 iStopTimerCounter(s32);                             /* extern */
+M2C_UNK sceSifExecNotifyHandler(M2C_UNK, M2C_UNK);            /* extern */
+s32 __fixunsdfdi(s32, s32);                        /* extern */
 M2C_UNK func_00444234(s32);                         /* extern */
 M2C_UNK func_00444444(s32);                         /* extern */
 M2C_UNK func_00444658(s32);                         /* extern */
@@ -100,7 +100,7 @@ extern M2C_UNK D_0076DBA8;
 extern M2C_UNK D_00770E80;
 extern M2C_UNK *D_00771280;
 extern M2C_UNK D_00771288;
-extern M2C_UNK func_0043F840;
+extern M2C_UNK _kTLBException;
 
 void func_00444640(s32 arg0) {
     func_00444444(arg0 - 0x10);

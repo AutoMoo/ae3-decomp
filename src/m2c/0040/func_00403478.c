@@ -24,11 +24,11 @@ s32 func_00403408();                                /* extern */
 M2C_UNK func_004037C0(s32);                         /* extern */
 s32 func_00403808(s32);                             /* extern */
 M2C_UNK func_00403930(s32);                         /* extern */
-s32 func_004056A8(s32);                             /* extern */
-M2C_UNK func_0042B320(s32 *, void *, M2C_UNK);      /* extern */
-M2C_UNK func_0042B528(M2C_UNK *);                   /* extern */
+s32 scePad2DeleteSocket(s32);                             /* extern */
+M2C_UNK memset(s32 *, void *, M2C_UNK);      /* extern */
+M2C_UNK printf(M2C_UNK *);                   /* extern */
 M2C_UNK func_0042B6C0(M2C_UNK *);                   /* extern */
-s32 func_0043FBA0();                                /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0();                            /* extern */
 s32 *func_00400920(s32);                            /* static */
 s32 func_00401348(s32 arg0);                        /* static */
@@ -83,7 +83,7 @@ void func_00403478(s32 arg0) {
     s32 temp_s0;
 
     func_004030E8();
-    temp_s0 = func_0043FBA0();
+    temp_s0 = DIntr();
     func_00403808(arg0);
     if (temp_s0 != 0) {
         func_0043FBF0();

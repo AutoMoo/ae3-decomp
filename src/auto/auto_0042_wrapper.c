@@ -10,7 +10,7 @@ void func_0042BD10() {
     func_004362B0();
 }
 
-void func_0042C44C();
+void strcmp();
 void func_0042C590() {
-    func_0042C44C();
+    strcmp();
 }

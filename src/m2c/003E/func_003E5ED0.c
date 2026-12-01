@@ -31,8 +31,8 @@ M2C_UNK func_003FC7B0();                         /* extern */
 M2C_UNK func_003FC860();                            /* extern */
 s32 func_003FCA28();                                /* extern */
 M2C_UNK func_003FCAF0();      /* extern */
-s32 func_0042CE60();                             /* extern */
-M2C_UNK func_00440210();      /* extern */
+s32 strlen();                             /* extern */
+M2C_UNK LoadExecPS2();      /* extern */
 void *func_003D6330();           /* static */
 u8 func_003E39E0();                           /* static */
 extern M2C_UNK D_0069DB90;

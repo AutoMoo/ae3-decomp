@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Compiles C/C++ sources with the original compiler settings and compares every func_XXXXXXXX with retail.
+# Compiles C/C++ sources with the original compiler settings and compares every function with a known address
+# (func_XXXXXXXX, or a name from config/symbol_addrs.txt) with retail.
 # Runs on Linux / WSL. usage: bash tools/build.sh [source dir, default src]
 #   EE_GCC_DIR  the EE GCC 3.2 installation (bin/, ee/bin/, lib/gcc-lib/ee/<version>/); default ~/ee-toolchains/x040921
 #   CFLAGS      default: -Os -G0 (see docs/build/toolchain.md)
@@ -28,7 +29,7 @@ while IFS= read -r -d '' file; do
   cp "$staged.o" "$obj"
   report="$(python3 "$ROOT/tools/compare_obj.py" "$obj")" || status=1
   echo "$report"
-  echo "$report" | sed -n 's/^\(func_[0-9A-F]\{8\}\): .*: OK (matches)$/\1/p' >> "$ROOT/build/matched.txt"
+  echo "$report" | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\): .*: OK (matches)$/\1/p' >> "$ROOT/build/matched.txt"
   count=$((count + 1))
 done < <(find "$SRC" -type f \( -name '*.c' -o -name '*.cpp' \) -print0 | sort -z)
 echo "$count file(s) compiled; $([ $status -eq 0 ] && echo 'all functions match' || echo 'some functions differ or failed')"

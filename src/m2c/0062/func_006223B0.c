@@ -26,7 +26,7 @@ s32 func_0041B8B0(s32);                             /* extern */
 M2C_UNK func_0041C880(s32, void *);                 /* extern */
 M2C_UNK func_0041D268(void *);                      /* extern */
 M2C_UNK func_00426670(s64);                         /* extern */
-M2C_UNK func_0042B320(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_0061FAE8(s64);                         /* extern */
 M2C_UNK func_0061FBD0(s64);                         /* extern */
 M2C_UNK func_0061FCB8(s64);                         /* extern */

@@ -16,11 +16,11 @@ M2C_UNK func_0036EDE8(M2C_UNK (***)(M2C_UNK));      /* extern */
 M2C_UNK func_0036F150(); /* extern */
 M2C_UNK func_0036F178();                            /* extern */
 M2C_UNK func_0037132C();                            /* extern */
-M2C_UNK func_004056A8();                         /* extern */
+M2C_UNK scePad2DeleteSocket();                         /* extern */
 M2C_UNK func_0041A3B0();                         /* extern */
-M2C_UNK func_0042B21C();               /* extern */
-M2C_UNK func_0042C44C();              /* extern */
-s32 func_0043FBA0();                                /* extern */
+M2C_UNK memmove();               /* extern */
+M2C_UNK strcmp();              /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0();                            /* extern */
 M2C_UNK func_00441F40();                         /* extern */
 void *func_0044E280();                       /* extern */
@@ -97,7 +97,7 @@ Cannot find branch target .L0051D130
 */
 
 s32 func_00519F2C(void *arg0, s32 arg1, s32 arg2) {
-    func_0042B21C(arg1, arg2, M2C_FIELD(arg0, s32 *, 4) - arg2);
+    memmove(arg1, arg2, M2C_FIELD(arg0, s32 *, 4) - arg2);
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) - (((s32) (arg2 - arg1) >> 2) * 4));
     return arg1;
 }

@@ -34,3 +34,8 @@
   the stack buffer. 8,324 functions (33.22 %, 5.26 % of code bytes).
 - 2026-12-01: re-drafted the 7,957 remaining functions of up to 100 instructions with six m2c option sets: 39 new
   matches (--no-andor 21, --reg-vars saved 15, --no-switches --no-andor 3). 8,363 functions (33.38 %, 5.33 %).
+- 2026-12-01: 466 SDK / C library functions named by code hash (tools/name_sdk_functions.py, PS2Recomp's symbol
+  database); the tools now look names up by address, src/ uses the names (2 files keep address names where the
+  compiler treats memcpy/strcpy as built-ins), and the re-split found 11 more function starts (25,066 in total).
+- 2026-12-01: decomp-permuter on the next 900 near misses (3-6 words off): 69 perfect scores, 60 confirmed.
+  8,423 functions (33.60 %, 5.37 % of code bytes).

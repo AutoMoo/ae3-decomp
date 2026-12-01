@@ -47,15 +47,15 @@ M2C_UNK func_004012E0(s32);                         /* extern */
 M2C_UNK func_004014F8(s32, s32, s32, s32);          /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
 s8 *func_0041B800(M2C_UNK);                         /* extern */
-M2C_UNK func_0042B16C(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_0042B528(M2C_UNK *, s32, s32, u8);     /* extern */
-s32 func_0042CE60(void *);                          /* extern */
+M2C_UNK memcpy(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK printf(M2C_UNK *, s32, s32, u8);     /* extern */
+s32 strlen(void *);                          /* extern */
 M2C_UNK func_00432630(void *, M2C_UNK, s32, s64 *); /* extern */
 M2C_UNK func_00435D60(M2C_UNK, s32, s32, s32, s32); /* extern */
 s32 func_00435E80(s32);                             /* extern */
 s32 func_00435EA0(void *, M2C_UNK);                 /* extern */
-s32 func_00436DC0(M2C_UNK, M2C_UNK *, M2C_UNK *);   /* extern */
-s32 func_00439580(void *, s32, s32, s32);           /* extern */
+s32 sceDeci2Open(M2C_UNK, M2C_UNK *, M2C_UNK *);   /* extern */
+s32 sceSifGetOtherData(void *, s32, s32, s32);           /* extern */
 M2C_UNK func_005B1B00(s8 *, s32, s32);              /* extern */
 M2C_UNK func_005B2FD4(s8 *);                        /* extern */
 M2C_UNK func_005B3060(M2C_UNK **);                  /* extern */
@@ -106,6 +106,6 @@ extern s32 D_00742CB4;
 extern void *D_00744CD0;
 
 void func_00362944(s32 arg0, s32 arg1) {
-    func_0042B16C(func_003629A4(), arg0, 0x1000);
-    func_0042B16C(func_00362998(), arg1, 0x299B);
+    memcpy(func_003629A4(), arg0, 0x1000);
+    memcpy(func_00362998(), arg1, 0x299B);
 }

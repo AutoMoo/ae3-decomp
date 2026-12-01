@@ -27,11 +27,11 @@ s32 func_0041B8B0();                             /* extern */
 M2C_UNK func_0041C880();                 /* extern */
 M2C_UNK func_0041D268();                      /* extern */
 M2C_UNK func_00426670();                         /* extern */
-s32 func_0042AFF8();                 /* extern */
-s32 func_0042B0D8();             /* extern */
-M2C_UNK func_0042B16C();                         /* extern */
-M2C_UNK func_0042B320();    /* extern */
-s32 func_0042CE60();                             /* extern */
+s32 memchr();                 /* extern */
+s32 memcmp();             /* extern */
+M2C_UNK memcpy();                         /* extern */
+M2C_UNK memset();    /* extern */
+s32 strlen();                             /* extern */
 void *func_004CDE24();        /* extern */
 M2C_UNK func_0061FAE8();                         /* extern */
 M2C_UNK func_0061FBD0();                         /* extern */

@@ -17,7 +17,7 @@ M2C_UNK func_00316174(void **, s32);                /* extern */
 M2C_UNK func_0036C1F8();                            /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
 M2C_UNK func_0041A3D8(M2C_UNK *);                   /* extern */
-s32 func_0042C44C(s32, M2C_UNK *);                  /* extern */
+s32 strcmp(s32, M2C_UNK *);                  /* extern */
 s32 func_00572928(s32, void *, s32, s32);           /* extern */
 M2C_UNK func_00573488(s32);                         /* extern */
 M2C_UNK func_005749E8(s32, s32, s32, s32);          /* extern */
@@ -68,7 +68,7 @@ Cannot find branch target .L00572E04
 */
 
 void func_0057310C(s32 arg0, s32 arg1) {
-    if (func_0042C44C(arg1, &D_007080D8) == 0) {
+    if (strcmp(arg1, &D_007080D8) == 0) {
         func_00573488(arg0);
     }
 }

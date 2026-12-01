@@ -5,9 +5,9 @@ void func_00416B28() {
     func_00416478();
 }
 
-void func_0041D6D0();
+void __ieee754_acosf();
 void func_0041D628() {
-    func_0041D6D0();
+    __ieee754_acosf();
 }
 
 void func_0041DAE0();
@@ -30,9 +30,9 @@ void func_0041D688() {
     func_0041E0A0();
 }
 
-void func_0041E358();
+void __ieee754_powf();
 void func_0041D6A0() {
-    func_0041E358();
+    __ieee754_powf();
 }
 
 void func_0041EFD0();

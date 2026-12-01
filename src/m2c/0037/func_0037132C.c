@@ -29,20 +29,20 @@ M2C_UNK func_003755E0();                         /* extern */
 M2C_UNK func_00376E70();                 /* extern */
 M2C_UNK func_0038D2DC();                 /* extern */
 M2C_UNK func_0038D610();             /* extern */
-M2C_UNK func_00404230();            /* extern */
+M2C_UNK sceGsSyncPath();            /* extern */
 M2C_UNK func_0041A3B0();                      /* extern */
 M2C_UNK func_0041A3D8();                         /* extern */
 void *func_0041B800();                       /* extern */
 s32 *func_0041B8B0();                            /* extern */
-M2C_UNK func_0042B16C();  /* extern */
-M2C_UNK func_0042B21C();         /* extern */
+M2C_UNK memcpy();  /* extern */
+M2C_UNK memmove();         /* extern */
 M2C_UNK func_0042BDA0();     /* extern */
-M2C_UNK func_0042C5A8();              /* extern */
-s32 func_0042CE60();                          /* extern */
+M2C_UNK strcpy();              /* extern */
+s32 strlen();                          /* extern */
 M2C_UNK func_00435D60();                     /* extern */
-s32 func_0043FBA0();                                /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0();                         /* extern */
-M2C_UNK func_00440210();        /* extern */
+M2C_UNK LoadExecPS2();        /* extern */
 void *func_0044E420();                       /* extern */
 M2C_UNK func_0054139C();              /* extern */
 M2C_UNK func_00541F74();                   /* extern */
@@ -140,7 +140,7 @@ extern M2C_UNK D_007450B0;
 extern M2C_UNK D_10000;
 extern M2C_UNK D_1FA0000;
 extern M2C_UNK D_77390F;
-extern M2C_UNK func_0043F5F8;
+extern M2C_UNK InitTLB;
 /*
 Decompilation failure in function func_00370C24:
 Cannot find branch target func_00370C24

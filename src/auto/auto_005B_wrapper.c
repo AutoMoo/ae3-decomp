@@ -5,7 +5,7 @@ void func_005B1AC8() {
     func_00353140();
 }
 
-void func_00407FB8();
+void sceSpu2MemQuit();
 void func_005B6BE4() {
-    func_00407FB8();
+    sceSpu2MemQuit();
 }

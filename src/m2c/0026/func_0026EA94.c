@@ -50,10 +50,10 @@ M2C_UNK func_0036D6F4(s32);                         /* extern */
 M2C_UNK func_0036D844(s32, void *, M2C_UNK *, s32); /* extern */
 M2C_UNK func_00371290(M2C_UNK *);                   /* extern */
 M2C_UNK func_0037132C(M2C_UNK *);                   /* extern */
-M2C_UNK func_004054F8(M2C_UNK);                     /* extern */
-M2C_UNK func_00405538();                            /* extern */
-s32 func_00406CC0();                                /* extern */
-M2C_UNK func_00406F60();                            /* extern */
+M2C_UNK scePad2Init(M2C_UNK);                     /* extern */
+M2C_UNK scePad2End();                            /* extern */
+s32 sceDbcInit();                                /* extern */
+M2C_UNK sceDbcEnd();                            /* extern */
 M2C_UNK func_0041A3B0(void *);                      /* extern */
 M2C_UNK func_0041A3D8(s32);                         /* extern */
 void *func_0041B800(M2C_UNK);                       /* extern */
@@ -102,8 +102,8 @@ extern s32 D_007726B0;
 void func_0026EA94(void) {
     void *temp_v0;
 
-    if (func_00406CC0() == 1) {
-        func_004054F8(0);
+    if (sceDbcInit() == 1) {
+        scePad2Init(0);
     }
     temp_v0 = func_0041B800(0x50);
     func_00517C1C(temp_v0);

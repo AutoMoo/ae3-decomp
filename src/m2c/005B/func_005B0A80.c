@@ -23,7 +23,7 @@ M2C_UNK func_00358388(M2C_UNK *, void *);           /* extern */
 M2C_UNK func_00381724();                            /* extern */
 M2C_UNK func_00381810(s32);                         /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
-M2C_UNK func_0042B21C(s32, s32, s32);               /* extern */
+M2C_UNK memmove(s32, s32, s32);               /* extern */
 M2C_UNK func_0049C148(void **);                     /* extern */
 M2C_UNK func_004A0410(void *);                      /* extern */
 M2C_UNK func_005ACCE0(M2C_UNK);                     /* extern */

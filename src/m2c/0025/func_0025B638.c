@@ -56,8 +56,8 @@ M2C_UNK func_0041A3B0();                  /* extern */
 M2C_UNK func_0041A3D8();                         /* extern */
 s32 *func_0041B800();                        /* extern */
 s32 func_0042BDA0();    /* extern */
-M2C_UNK func_0042BE90();      /* extern */
-s32 func_0042D300();         /* extern */
+M2C_UNK sprintf();      /* extern */
+s32 strncpy();         /* extern */
 M2C_UNK func_0050BC68();              /* extern */
 s32 *func_0050BDDC();                         /* extern */
 M2C_UNK func_0050C014();     /* extern */

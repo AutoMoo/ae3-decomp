@@ -76,15 +76,15 @@ M2C_UNK func_0036EDE8();                         /* extern */
 s32 func_0036F508();        /* extern */
 s32 func_003705AC();                                /* extern */
 M2C_UNK func_00402FF8();                         /* extern */
-M2C_UNK func_00407EB8(); /* extern */
+M2C_UNK sceSpu2MemInit(); /* extern */
 M2C_UNK func_0041A3B0();                  /* extern */
 M2C_UNK **func_0041B800();                   /* extern */
-M2C_UNK func_0042B21C(); /* extern */
-s32 func_0042C44C();                  /* extern */
+M2C_UNK memmove(); /* extern */
+s32 strcmp();                  /* extern */
 s32 func_004357C0();     /* extern */
 s32 func_004358E0(); /* extern */
 M2C_UNK func_00435970();                /* extern */
-M2C_UNK func_00436C20();                /* extern */
+M2C_UNK StartThread();                /* extern */
 M2C_UNK ***func_0044E280();                      /* extern */
 M2C_UNK ***func_0044E420();    /* extern */
 M2C_UNK func_0049C1E4();   /* extern */
@@ -208,19 +208,19 @@ extern M2C_UNK D_00772900;
 extern M2C_UNK func_0035F4A4;
 
 void func_00573004(s32 arg0, s32 arg1, s32 arg2) {
-    if (func_0042C44C(arg1, &D_007080D8) == 0) {
+    if (strcmp(arg1, &D_007080D8) == 0) {
         func_00573154(arg0, arg2);
         return;
     }
-    if (func_0042C44C(arg1, &D_007080E8) == 0) {
+    if (strcmp(arg1, &D_007080E8) == 0) {
         func_005731C8(arg0, arg2);
         return;
     }
-    if (func_0042C44C(arg1, &D_007080F0) == 0) {
+    if (strcmp(arg1, &D_007080F0) == 0) {
         func_005732DC(arg0, arg2);
         return;
     }
-    if (func_0042C44C(arg1, &D_00708100) == 0) {
+    if (strcmp(arg1, &D_00708100) == 0) {
         func_005733CC(arg0, arg2);
     }
 }

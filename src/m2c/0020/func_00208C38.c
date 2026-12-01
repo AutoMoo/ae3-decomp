@@ -99,11 +99,11 @@ M2C_UNK func_003CEF80(); /* extern */
 M2C_UNK func_0041A3B0();                      /* extern */
 M2C_UNK func_0041A3D8();                      /* extern */
 void *func_0041B800();                       /* extern */
-M2C_UNK func_0042B16C();               /* extern */
+M2C_UNK memcpy();               /* extern */
 M2C_UNK func_0042BDA0(); /* extern */
-M2C_UNK func_0042BE90();   /* extern */
-s32 func_0042C44C();                        /* extern */
-M2C_UNK func_00440210();               /* extern */
+M2C_UNK sprintf();   /* extern */
+s32 strcmp();                        /* extern */
+M2C_UNK LoadExecPS2();               /* extern */
 M2C_UNK func_0049C148();                     /* extern */
 M2C_UNK func_004C59CC();       /* extern */
 M2C_UNK func_004C5AFC();                /* extern */

@@ -97,8 +97,8 @@ M2C_UNK func_0038DA5C();             /* extern */
 s32 func_0038FCC4(); /* extern */
 M2C_UNK func_0041A3B0();                  /* extern */
 void *func_0041B800();                       /* extern */
-M2C_UNK func_0042B320();    /* extern */
-M2C_UNK func_0042BE90();      /* extern */
+M2C_UNK memset();    /* extern */
+M2C_UNK sprintf();      /* extern */
 M2C_UNK func_00441F40();                      /* extern */
 M2C_UNK func_0044BEC8();                         /* extern */
 M2C_UNK func_004D998C();             /* extern */

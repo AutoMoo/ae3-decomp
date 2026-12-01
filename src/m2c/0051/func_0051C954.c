@@ -15,13 +15,13 @@ M2C_UNK func_0036EDE8(M2C_UNK (***)(M2C_UNK));      /* extern */
 M2C_UNK func_0036F150(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_0036F178();                            /* extern */
 M2C_UNK func_0037132C();                            /* extern */
-M2C_UNK func_004056A8(s32);                         /* extern */
+M2C_UNK scePad2DeleteSocket(s32);                         /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
 M2C_UNK func_0041A3D8(s32);                         /* extern */
 M2C_UNK **func_0041B800(M2C_UNK);                   /* extern */
-M2C_UNK func_0042B21C(void *, s32, s32);            /* extern */
-M2C_UNK func_0042C44C(M2C_UNK *, s32);              /* extern */
-s32 func_0043FBA0();                                /* extern */
+M2C_UNK memmove(void *, s32, s32);            /* extern */
+M2C_UNK strcmp(M2C_UNK *, s32);              /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0();                            /* extern */
 M2C_UNK func_00441F40(s32);                         /* extern */
 void *func_0044E280(s32);                           /* extern */
@@ -107,7 +107,7 @@ void *func_0051C954(void *arg0, void *arg1) {
     temp_t7 = arg1 + 4;
     temp_t6 = M2C_FIELD(arg0, s32 *, 4);
     if (temp_t7 != temp_t6) {
-        func_0042B21C(arg1, temp_t7, temp_t6 - temp_t7);
+        memmove(arg1, temp_t7, temp_t6 - temp_t7);
     }
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) - 4);
     return arg1;

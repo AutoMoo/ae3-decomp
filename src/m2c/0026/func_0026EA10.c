@@ -47,7 +47,7 @@ s32 func_003A7590();                        /* extern */
 M2C_UNK func_0041A3B0();                       /* extern */
 void *func_0041B800();                       /* extern */
 M2C_UNK func_0042BDA0(); /* extern */
-s32 func_0042D148();      /* extern */
+s32 strncmp();      /* extern */
 M2C_UNK func_004E3D9C();           /* extern */
 M2C_UNK func_0050F5AC();                         /* extern */
 M2C_UNK func_005109E0();      /* extern */

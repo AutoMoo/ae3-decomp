@@ -155,14 +155,14 @@ M2C_UNK func_0041A3B0();                  /* extern */
 M2C_UNK func_0041A3D8();                         /* extern */
 M2C_UNK **func_0041B800();                   /* extern */
 M2C_UNK **func_0041B8B0();                       /* extern */
-M2C_UNK func_0042B16C();         /* extern */
-M2C_UNK func_0042B21C();            /* extern */
-M2C_UNK func_0042B320();    /* extern */
+M2C_UNK memcpy();         /* extern */
+M2C_UNK memmove();            /* extern */
+M2C_UNK memset();    /* extern */
 M2C_UNK func_0042BDA0(void *, M2C_UNK, M2C_UNK *, M2C_UNK (***)(M2C_UNK)); /* extern */
-M2C_UNK func_0042BE90();      /* extern */
-s32 func_0042C44C();                  /* extern */
-M2C_UNK func_0042CF98();  /* extern */
-M2C_UNK func_0042D300();        /* extern */
+M2C_UNK sprintf();      /* extern */
+s32 strcmp();                  /* extern */
+M2C_UNK strncat();  /* extern */
+M2C_UNK strncpy();        /* extern */
 M2C_UNK func_00435D60();                     /* extern */
 void *func_0044E280();                           /* extern */
 M2C_UNK func_0048561C();    /* extern */
@@ -340,15 +340,15 @@ void func_005210E0(s32 arg0) {
 
     temp_s2 = arg0 + 0x40;
     temp_s3 = func_00252E1C();
-    func_0042D300(sp, arg0, 0x80);
-    func_0042CF98(sp, &D_006EE620, 0x80);
-    func_0042CF98(sp, temp_s2, 0x80);
-    func_0042CF98(sp, &D_006EE688, 0x80);
+    strncpy(sp, arg0, 0x80);
+    strncat(sp, &D_006EE620, 0x80);
+    strncat(sp, temp_s2, 0x80);
+    strncat(sp, &D_006EE688, 0x80);
     func_00252B8C(temp_s3, sp);
     func_001E8380(temp_s2);
-    func_0042D300(sp, arg0, 0x80);
-    func_0042CF98(sp, &D_006EE620, 0x80);
-    func_0042CF98(sp, temp_s2, 0x80);
-    func_0042CF98(sp, &D_006EE628, 0x80);
+    strncpy(sp, arg0, 0x80);
+    strncat(sp, &D_006EE620, 0x80);
+    strncat(sp, temp_s2, 0x80);
+    strncat(sp, &D_006EE628, 0x80);
     func_00252B8C(temp_s3, sp);
 }

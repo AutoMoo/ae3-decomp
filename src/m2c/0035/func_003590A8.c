@@ -129,17 +129,17 @@ M2C_UNK func_00401C28();                     /* extern */
 M2C_UNK func_00403078();                     /* extern */
 s32 func_00403808();                             /* extern */
 M2C_UNK func_004039B8();                            /* extern */
-M2C_UNK func_00404198();                     /* extern */
+M2C_UNK sceGsSyncV();                     /* extern */
 M2C_UNK func_0041A3B0();                  /* extern */
 M2C_UNK *func_0041B800();             /* extern */
 s32 *func_0041B8B0();                            /* extern */
-s32 func_0042B0D8();          /* extern */
-M2C_UNK func_0042B16C();             /* extern */
-M2C_UNK func_0042B21C();         /* extern */
+s32 memcmp();          /* extern */
+M2C_UNK memcpy();             /* extern */
+M2C_UNK memmove();         /* extern */
 M2C_UNK func_0042BDA0(); /* extern */
-s32 func_0042CE60();                       /* extern */
+s32 strlen();                       /* extern */
 M2C_UNK func_00436628();                     /* extern */
-s32 func_0043FBA0();                                /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0();                            /* extern */
 M2C_UNK func_004621CC();           /* extern */
 s32 func_00462200();          /* extern */
@@ -373,6 +373,6 @@ void func_003590A8(void) {
     func_005B4AD8(temp_s1 + 0x10);
     temp_s2 = M2C_FIELD(temp_s1, void **, 4);
     temp_s0 = M2C_FIELD(temp_s1, void **, 8);
-    func_0042B21C(temp_s2, temp_s0, 0);
+    memmove(temp_s2, temp_s0, 0);
     M2C_FIELD(temp_s1, void **, 8) = (void *) (M2C_FIELD(temp_s1, void **, 8) - (((s32) (temp_s0 - temp_s2) >> 2) * 4));
 }

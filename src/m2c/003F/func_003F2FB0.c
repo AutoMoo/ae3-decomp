@@ -60,8 +60,8 @@ M2C_UNK func_003F48A0(); /* extern */
 M2C_UNK func_003F49A0();        /* extern */
 s32 func_003F4A28();                                /* extern */
 s32 func_003F59D8();                             /* extern */
-M2C_UNK func_00428CB8();                     /* extern */
-M2C_UNK func_0042B978();             /* extern */
+M2C_UNK exit();                     /* extern */
+M2C_UNK longjmp();             /* extern */
 void func_003E8030(); /* static */
 void func_003E9770(); /* static */
 M2C_UNK func_003E9C20();              /* static */

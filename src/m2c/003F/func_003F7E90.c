@@ -32,9 +32,9 @@ M2C_UNK func_004037C0(s32);                         /* extern */
 s32 func_00403808(s32);                             /* extern */
 M2C_UNK func_00403B00(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_00403BF0(void *, M2C_UNK);             /* extern */
-M2C_UNK func_0042B320(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK memset(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_00439C28(M2C_UNK *);                   /* extern */
-s32 func_0043FBA0();                                /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0();                            /* extern */
 s32 func_003F6B20();                                /* static */
 s32 func_003FD9A0();                                /* static */
@@ -83,7 +83,7 @@ s32 func_003F7E90(void) {
     s32 temp_s1;
     s32 temp_v0;
 
-    temp_s1 = func_0043FBA0();
+    temp_s1 = DIntr();
     temp_v0 = func_004034D0(0x9B4, &D_0072C480);
     temp_s0 = func_00403410(temp_v0);
     M2C_FIELD(temp_s0, s32 *, 4) = func_003FD9A0();

@@ -15,36 +15,36 @@ M2C_UNK func_00403930(s32);                         /* extern */
 M2C_UNK func_004061D0(s32, s32);                    /* extern */
 s32 func_004071A8();                                /* extern */
 s32 func_00407268();                                /* extern */
-M2C_UNK func_00408000(void *);                      /* extern */
-M2C_UNK func_00408308(s32, s32);                    /* extern */
-M2C_UNK func_004084D0(s32, void *, s32);            /* extern */
-M2C_UNK func_00408940(void *, void *);              /* extern */
-M2C_UNK func_00408AB0(void *, void *);              /* extern */
-M2C_UNK func_0040CF68(M2C_UNK);                     /* extern */
-M2C_UNK func_0040FAE0(M2C_UNK);                     /* extern */
+M2C_UNK _clearOnce(void *);                      /* extern */
+M2C_UNK _sendDataToIPU(s32, s32);                    /* extern */
+M2C_UNK _getpic(s32, void *, s32);            /* extern */
+M2C_UNK _decodeOrSkipFrame(void *, void *);              /* extern */
+M2C_UNK _decodeOrSkipField(void *, void *);              /* extern */
+M2C_UNK sceMpegDemuxPssRing(M2C_UNK);                     /* extern */
+M2C_UNK _sceMpegWaitIpuIdle(M2C_UNK);                     /* extern */
 M2C_UNK func_00412140(s32, s32);                    /* extern */
-M2C_UNK func_00412608(s32);                         /* extern */
-M2C_UNK func_004126F0(s32);                         /* extern */
-M2C_UNK func_00412BC8(s32);                         /* extern */
-M2C_UNK func_004132F0(s32 *);                       /* extern */
+M2C_UNK sceIpuStopDMA(s32);                         /* extern */
+M2C_UNK sceIpuRestartDMA(s32);                         /* extern */
+M2C_UNK WatchDma(s32);                         /* extern */
+M2C_UNK sceDmaPause(s32 *);                       /* extern */
 M2C_UNK func_00428C70(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_0042B320(s32 *, s32, M2C_UNK);         /* extern */
-M2C_UNK func_0042B528(M2C_UNK *);                   /* extern */
+M2C_UNK memset(s32 *, s32, M2C_UNK);         /* extern */
+M2C_UNK printf(M2C_UNK *);                   /* extern */
 M2C_UNK func_0042B6C0(M2C_UNK *);                   /* extern */
-M2C_UNK func_0042C5A8(u8 *);                        /* extern */
+M2C_UNK strcpy(u8 *);                        /* extern */
 M2C_UNK func_00435AF0(s32);                         /* extern */
 M2C_UNK func_004363D8(void *, s32);                 /* extern */
-M2C_UNK func_00438710(M2C_UNK *, M2C_UNK, s32, s32); /* extern */
+M2C_UNK sceSnprintf(M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_004387C8(M2C_UNK *, M2C_UNK *);        /* extern */
-s32 func_00439A28(M2C_UNK *, M2C_UNK, M2C_UNK, s32 *, s32); /* extern */
-s32 func_0043FBA0();                                /* extern */
+s32 sceSifCallRpc(M2C_UNK *, M2C_UNK, M2C_UNK, s32 *, s32); /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 func_00401348(s32 arg0);                        /* static */
 s32 func_00402AB0(s32 arg0);                        /* static */
 void func_004037C0(s32 arg0);                       /* static */
-s32 func_004056A8(s32 arg0);                        /* static */
+s32 scePad2DeleteSocket(s32 arg0);                        /* static */
 void func_00407E90(M2C_UNK *arg1, s64 arg2, s64 arg3); /* static */
-void func_0040D6B8(void *arg0, M2C_UNK *arg1);      /* static */
+void _sceMpegError(void *arg0, M2C_UNK *arg1);      /* static */
 extern s32 D_0069E2C0;
 extern s32 D_0069E330;
 extern s32 D_0069E348;
@@ -81,6 +81,6 @@ extern M2C_UNK D_FFFFFF;
 extern M2C_UNK func_00401950;
 
 s32 func_004093A8(void *arg0) {
-    func_004126F0(M2C_FIELD(arg0, s32 *, 0x40) + 0x68);
+    sceIpuRestartDMA(M2C_FIELD(arg0, s32 *, 0x40) + 0x68);
     return 1;
 }

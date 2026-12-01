@@ -54,10 +54,10 @@ M2C_UNK func_003E61B8();                    /* extern */
 M2C_UNK func_0041A3B0();                  /* extern */
 M2C_UNK **func_0041B800();                   /* extern */
 s32 func_0041B8B0();                             /* extern */
-M2C_UNK func_0042BE90();   /* extern */
-M2C_UNK func_0042C190();                 /* extern */
-M2C_UNK func_0042C5A8();              /* extern */
-M2C_UNK func_0042D300();      /* extern */
+M2C_UNK sprintf();   /* extern */
+M2C_UNK strcat();                 /* extern */
+M2C_UNK strcpy();              /* extern */
+M2C_UNK strncpy();      /* extern */
 M2C_UNK func_0048C0C0();               /* extern */
 M2C_UNK func_004D998C();         /* extern */
 M2C_UNK func_004DAB4C();             /* extern */
@@ -138,7 +138,7 @@ Cannot find branch target func_0021AFB8
 
 void *func_002357E0(void *arg0, s32 arg1) {
     u8 sp[0x20];
-    func_0042BE90(sp, &D_006E8B30, arg1);
+    sprintf(sp, &D_006E8B30, arg1);
     func_0035AB88(arg0, sp);
     return arg0;
 }

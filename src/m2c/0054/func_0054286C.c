@@ -36,7 +36,7 @@ M2C_UNK func_0038D4FC(M2C_UNK **);                  /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
 M2C_UNK func_0041A3D8(M2C_UNK *);                   /* extern */
 s32 func_0041B800(M2C_UNK);                         /* extern */
-s32 func_0042C44C(void *, s32);                     /* extern */
+s32 strcmp(void *, s32);                     /* extern */
 M2C_UNK func_00441F40(s32);                         /* extern */
 void *func_0044E280(M2C_UNK);                       /* extern */
 M2C_UNK func_0049C148(void **);                     /* extern */
@@ -103,7 +103,7 @@ void *func_0054286C(void *arg0, s32 arg1) {
     var_s0 = M2C_FIELD(arg0, void **, 0x140);
 loop_1:
     if (var_s0 != NULL) {
-        if (func_0042C44C(var_s0, arg1) != 0) {
+        if (strcmp(var_s0, arg1) != 0) {
             var_s0 = M2C_FIELD(var_s0, void **, 0x74);
             goto loop_1;
         }

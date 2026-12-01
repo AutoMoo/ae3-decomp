@@ -31,7 +31,7 @@ M2C_UNK func_0038D4FC(void *);                      /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
 M2C_UNK **func_0041B800(M2C_UNK);                   /* extern */
 M2C_UNK func_0042BDA0(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
-s32 func_0042C44C(s32, M2C_UNK *);                  /* extern */
+s32 strcmp(s32, M2C_UNK *);                  /* extern */
 void *func_0044E280(M2C_UNK);                       /* extern */
 void *func_0044E420(M2C_UNK);                       /* extern */
 M2C_UNK func_0049C148(void *);                      /* extern */
@@ -99,11 +99,11 @@ Cannot find branch target func_004DD010
 */
 
 void func_004DA134(void *arg0, s32 arg1) {
-    if (func_0042C44C(arg1, &D_006DFC30) == 0) {
+    if (strcmp(arg1, &D_006DFC30) == 0) {
         func_004DA294(arg0);
         return;
     }
-    if (func_0042C44C(arg1, &D_006DFC20) == 0) {
+    if (strcmp(arg1, &D_006DFC20) == 0) {
         M2C_FIELD(arg0, s32 *, 0x414) = (s32) (M2C_FIELD(arg0, s32 *, 0x414) + 1);
     }
 }

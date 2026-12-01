@@ -25,7 +25,7 @@ M2C_UNK func_003BDD98(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_003BDDB0(void *);                      /* extern */
 M2C_UNK func_003BDF30(s32, void *);                 /* extern */
 M2C_UNK func_003BDF40(s32, void *);                 /* extern */
-M2C_UNK func_0042B320(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK memset(M2C_UNK, M2C_UNK);            /* extern */
 void func_003B88B8(void *arg0, s32 arg1, s32 arg2); /* static */
 s32 func_003B8920(void *arg0, s32 arg1);            /* static */
 extern M2C_UNK D_0062C970;

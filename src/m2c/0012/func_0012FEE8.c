@@ -53,14 +53,14 @@ M2C_UNK func_0035AB88(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_00362178(M2C_UNK *);                   /* extern */
 s32 func_0036F508(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 s32 func_003713F8(s32, void *);                     /* extern */
-M2C_UNK func_00404230(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK sceGsSyncPath(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_0041A3B0(void *);                      /* extern */
 void *func_0041B800(M2C_UNK);                       /* extern */
 M2C_UNK func_00428C70(s32, s32);                    /* extern */
-M2C_UNK func_0042BE90(M2C_UNK *, M2C_UNK *, void *); /* extern */
-M2C_UNK func_0042C190(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_0042C5A8(M2C_UNK *, M2C_UNK *);        /* extern */
-s32 func_0042CE60(M2C_UNK *);                       /* extern */
+M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, void *); /* extern */
+M2C_UNK strcat(M2C_UNK *, s32);              /* extern */
+M2C_UNK strcpy(M2C_UNK *, M2C_UNK *);        /* extern */
+s32 strlen(M2C_UNK *);                       /* extern */
 M2C_UNK func_00432630(void *, M2C_UNK, s32, s64 *); /* extern */
 M2C_UNK func_00457D4C(void *, s32);                 /* extern */
 M2C_UNK func_00461F80(void *, s32);                 /* extern */
@@ -114,6 +114,6 @@ extern M2C_UNK D_00731270;
 extern M2C_UNK func_00118FD0;
 
 M2C_UNK *func_0012FEE8(s32 arg0, void *arg1) {
-    func_0042BE90(&D_0072F3B8, &D_006C76A0, arg1);
+    sprintf(&D_0072F3B8, &D_006C76A0, arg1);
     return &D_0072F3B8;
 }

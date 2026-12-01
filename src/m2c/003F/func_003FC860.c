@@ -54,30 +54,30 @@ M2C_UNK func_00403AF0();                            /* extern */
 M2C_UNK func_00403BA8(); /* extern */
 M2C_UNK func_00403BF0();                  /* extern */
 s64 *func_00403DA0();             /* extern */
-s32 func_00421A80();                        /* extern */
+s32 __muldi3();                        /* extern */
 s64 func_00422D30();                    /* extern */
-s64 func_00424278();                             /* extern */
+s64 litodp();                             /* extern */
 s32 func_00428C48();                       /* extern */
-M2C_UNK func_0042B320(); /* extern */
-M2C_UNK func_0042B528();               /* extern */
+M2C_UNK memset(); /* extern */
+M2C_UNK printf();               /* extern */
 M2C_UNK func_0042B618();                     /* extern */
-M2C_UNK func_0042BE90();        /* extern */
-M2C_UNK func_0042C190();                  /* extern */
-s32 func_0042C44C();               /* extern */
+M2C_UNK sprintf();        /* extern */
+M2C_UNK strcat();                  /* extern */
+s32 strcmp();               /* extern */
 M2C_UNK func_004326F8(); /* extern */
 M2C_UNK func_004356E0();               /* extern */
 M2C_UNK func_004357E0();                /* extern */
 M2C_UNK func_00435E20();                     /* extern */
-M2C_UNK func_00435F70();                            /* extern */
-s64 func_00436000();                                /* extern */
+M2C_UNK VSync();                            /* extern */
+s64 VSync2();                                /* extern */
 M2C_UNK func_004365C0();                     /* extern */
 M2C_UNK func_004387C8(); /* extern */
-s32 func_00439848();     /* extern */
-M2C_UNK func_00439A28(); /* extern */
-s32 func_0043AE68();              /* extern */
-M2C_UNK func_0043B0F8();                         /* extern */
-M2C_UNK func_0043B4B0();          /* extern */
-s32 func_0043FBA0();                                /* extern */
+s32 sceSifBindRpc();     /* extern */
+M2C_UNK sceSifCallRpc(); /* extern */
+s32 sceOpen();              /* extern */
+M2C_UNK sceClose();                         /* extern */
+M2C_UNK sceRead();          /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0();                         /* extern */
 M2C_UNK func_003F7850();   /* static */
 void func_003FDCA0();             /* static */
@@ -183,7 +183,7 @@ s32 func_003FC860(s32 arg0) {
     s32 *temp_v0;
     s32 temp_s1;
 
-    temp_s1 = func_0043FBA0();
+    temp_s1 = DIntr();
     temp_v0 = func_00403410(arg0);
     if (((u32) (M2C_FIELD(temp_v0, s32 *, 0) - 3) < 2U) && (func_00403808(M2C_FIELD(temp_v0, s32 *, 0x10)) != 0)) {
         func_003F9158(M2C_FIELD(temp_v0, s32 *, 0x10), 0x80, 0, 0);

@@ -27,7 +27,7 @@ M2C_UNK func_002762BC();                /* extern */
 M2C_UNK func_0035AB88();           /* extern */
 M2C_UNK func_0041A3B0();                  /* extern */
 void *func_0041B800();                       /* extern */
-M2C_UNK func_0042BE90();   /* extern */
+M2C_UNK sprintf();   /* extern */
 M2C_UNK func_0047F048();                            /* extern */
 M2C_UNK func_0048164C();                            /* extern */
 M2C_UNK func_0048180C();                            /* extern */

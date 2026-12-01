@@ -23,18 +23,18 @@ M2C_UNK func_003753C8(s32);                         /* extern */
 M2C_UNK func_003755E0(s32);                         /* extern */
 M2C_UNK func_00376E70(void **, s32);                /* extern */
 M2C_UNK func_00378304(void **);                     /* extern */
-M2C_UNK func_00404230(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK sceGsSyncPath(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK *);                   /* extern */
 M2C_UNK func_0041A3D8(s32);                         /* extern */
 void **func_0041B800(M2C_UNK);                      /* extern */
-M2C_UNK func_0042B16C(void *, M2C_UNK *, M2C_UNK);  /* extern */
-M2C_UNK func_0042B21C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK memcpy(void *, M2C_UNK *, M2C_UNK);  /* extern */
+M2C_UNK memmove(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_0042BDA0(M2C_UNK, M2C_UNK *, s32);     /* extern */
-M2C_UNK func_0042C5A8(s32, M2C_UNK *);              /* extern */
+M2C_UNK strcpy(s32, M2C_UNK *);              /* extern */
 M2C_UNK func_00435D60(M2C_UNK);                     /* extern */
-s32 func_0043FBA0();                                /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0(s32);                         /* extern */
-M2C_UNK func_00440210(s32, M2C_UNK, void *);        /* extern */
+M2C_UNK LoadExecPS2(s32, M2C_UNK, void *);        /* extern */
 void *func_0044E280(M2C_UNK);                       /* extern */
 M2C_UNK func_005B9968(s32, s32 *, void *, s32);     /* extern */
 M2C_UNK func_005B9A50(s32, s32, M2C_UNK);           /* extern */
@@ -117,7 +117,7 @@ extern M2C_UNK D_007450B0;
 extern M2C_UNK D_10000;
 extern M2C_UNK D_1FA0000;
 extern M2C_UNK D_77390F;
-extern M2C_UNK func_0043F5F8;
+extern M2C_UNK InitTLB;
 
 void func_00370EE4(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;

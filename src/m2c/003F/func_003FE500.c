@@ -39,10 +39,10 @@ M2C_UNK func_004036E0();                         /* extern */
 M2C_UNK func_004037C0();                         /* extern */
 s32 func_00403808();                             /* extern */
 M2C_UNK func_00403BF0();             /* extern */
-M2C_UNK func_0042B320();            /* extern */
-s32 func_0042CE60();                             /* extern */
+M2C_UNK memset();            /* extern */
+s32 strlen();                             /* extern */
 M2C_UNK func_004387C8();                   /* extern */
-s32 func_0043FBA0();                                /* extern */
+s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0();                            /* extern */
 void func_003F47C0(); /* static */
 s32 *func_00400920();                            /* static */

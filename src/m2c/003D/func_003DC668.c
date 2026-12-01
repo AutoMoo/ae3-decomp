@@ -48,10 +48,10 @@ M2C_UNK func_003FC860();                            /* extern */
 s32 func_003FCA28();                                /* extern */
 M2C_UNK func_003FCAF0();      /* extern */
 s64 func_004233F8();                    /* extern */
-M2C_UNK func_0042B16C();             /* extern */
-M2C_UNK func_0042B320();        /* extern */
-M2C_UNK func_0042B528();                   /* extern */
-M2C_UNK func_00440210();      /* extern */
+M2C_UNK memcpy();             /* extern */
+M2C_UNK memset();        /* extern */
+M2C_UNK printf();                   /* extern */
+M2C_UNK LoadExecPS2();      /* extern */
 s32 func_003CD730();              /* static */
 s32 func_003CEB58(s32 *arg0, s32 (*)(s32, M2C_UNK), M2C_UNK *, M2C_UNK *); /* static */
 s32 func_003CEEB8();                      /* static */

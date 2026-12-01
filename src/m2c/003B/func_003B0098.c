@@ -17,7 +17,7 @@ M2C_UNK func_003BDD98();           /* extern */
 M2C_UNK func_003BDDB0();                      /* extern */
 M2C_UNK func_003BDF30();                 /* extern */
 M2C_UNK func_003BDF40();                 /* extern */
-M2C_UNK func_0042B320();            /* extern */
+M2C_UNK memset();            /* extern */
 extern M2C_UNK D_0069A480;
 extern M2C_UNK D_0069A490;
 extern M2C_UNK D_00720248;
