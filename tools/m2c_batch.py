@@ -68,6 +68,16 @@ def unprototype(declaration):
     return f"{m.group('ret')}{m.group('name')}();{m.group('tail')}"
 
 
+CALL_THROUGH_POINTER = re.compile(r"(?<![\w)\]])(\*+)((?!func_)[A-Za-z_]\w*)\(")
+
+
+def fix_call_precedence(definition):
+    """m2c prints a call through a function-pointer variable as `**temp_v0(args)`, which C reads as a call of
+    temp_v0 followed by dereferences; the intended `(**temp_v0)(args)` needs the brackets. Names starting with func_
+    are real functions (dereferencing their result is meant), so they are left alone."""
+    return CALL_THROUGH_POINTER.sub(lambda m: f"({m.group(1)}{m.group(2)})(", definition)
+
+
 PARAM_LIST = re.compile(r"^(?P<head>.*?\bfunc_[0-9A-F]{8})\((?P<params>.*)\) \{$")
 
 
@@ -116,7 +126,7 @@ def main():
             own = [d for d in decls if not re.search(rf"\b{name}\(", d)]
             if "--no-prototypes" in sys.argv:
                 own = [unprototype(d) for d in own]
-            (out / f"{name}.c").write_text(HEADER + "\n".join(own) + "\n\n" + fill_parameter_gaps(funcs[name]),
+            (out / f"{name}.c").write_text(HEADER + "\n".join(own) + "\n\n" + fix_call_precedence(fill_parameter_gaps(funcs[name])),
                                           encoding="utf-8", newline="\n")
             written += 1
         print(f"{min(start + chunk, len(names))}/{len(names)}: {written} drafted, {failed} not decompiled", flush=True)
