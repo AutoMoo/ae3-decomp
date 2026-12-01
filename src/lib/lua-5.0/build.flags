@@ -1,1 +1,1 @@
--O2 -G0
+-O2 -G0 -DLUA_NUMBER=float

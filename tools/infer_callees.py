@@ -56,10 +56,24 @@ def calls_in(obj_path, rom):
     # Data defined in another file (e.g. Lua's luaT_typenames, used from lapi.c): a %lo with its %hi (the `lui` of
     # the register the %lo instruction uses as its base, nearest before it) gives the address in the retail code,
     # minus the addend written in our instructions.
+    # A function's address taken the same way (e.g. Lua's lua_close passing &callallgcTM, a static function here) is
+    # located as a function: the addend is then the function's offset in our .text.
     his = [(o, i >> 8) for o, i in rels if i & 0xFF == 5]
     for lo, info in rels:
-        name, _, _, shndx, _ = symbols[info >> 8]
-        if info & 0xFF != 6 or shndx != 0 or not name or address_of(name) is not None:
+        name, _, kind, shndx, _ = symbols[info >> 8]
+        if info & 0xFF != 6:
+            continue
+        taken_function = None
+        if kind == 3 and shndx == text_index:
+            base = (word(lo) >> 21) & 0x1F
+            before = [o for o, s in his if s == info >> 8 and o < lo and (word(o) >> 16) & 0x1F == base]
+            if before:
+                offset = ((word(max(before)) & 0xFFFF) << 16) + _sext16(word(lo))
+                taken_function = next((n for n, v, sz in functions if v == offset), None)
+            if taken_function is None or address_of(taken_function) is not None:
+                continue
+            name = taken_function
+        elif shndx != 0 or not name or address_of(name) is not None:
             continue
         base = (word(lo) >> 21) & 0x1F
         before = [o for o, s in his if s == info >> 8 and o < lo and (word(o) >> 16) & 0x1F == base]
@@ -73,6 +87,9 @@ def calls_in(obj_path, rom):
         lo_place = address_of(caller[0]) + lo - caller[1]
         rw = lambda a: struct.unpack_from("<I", rom, a - TEXT_VRAM + TEXT_OFFSET)[0]
         retail = ((rw(hi_place) & 0xFFFF) << 16) + _sext16(rw(lo_place))
+        if taken_function:
+            out.append((name, retail, caller[0], "func"))
+            continue
         ours = ((word(hi) & 0xFFFF) << 16) + _sext16(word(lo))
         out.append((name, retail - ours, caller[0], "data"))
     for r_offset, r_info in rels:

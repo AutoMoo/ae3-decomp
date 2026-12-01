@@ -70,3 +70,8 @@
   040921: they differ in whether an `unsigned char` parameter is truncated again inside the function. With
   030926 for src/lib (build.compiler) 11 more library functions match and none is lost; for the game code 030926
   loses 7 and gains none. 5 more callees located, 3 of which match. 8,654 functions (34.46 %, 5.96 % of code bytes).
+- 2026-12-01: the game's Lua uses single-precision numbers: built with -DLUA_NUMBER=float, 55 more located Lua
+  functions match, tools/match_library.py finds 80 more Lua core functions (356 in all, 0x003E5480-0x003F6118),
+  and 5 more function starts the split had merged come to light. infer_callees.py also locates functions whose
+  address is taken (%hi/%lo, e.g. &callallgcTM). Lua's standard libraries still do not match. 416 library
+  functions match. 8,826 functions (35.13 %, 6.52 % of code bytes).
