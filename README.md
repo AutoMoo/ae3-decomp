@@ -4,6 +4,7 @@
 
 [![Code](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FOpen-Ape%2Fae3-decomp%2Fmain%2Fdocs%2Fprogress.json)](docs/history/progress.md)
 [![Repository check](https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml/badge.svg)](https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml)
+[![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/NeUzz78wzC)
 
 A matching decompilation of **Ape Escape 3** for PlayStation 2 (NTSC-U, `SCUS_975.01`): the game code, rebuilt
 as readable C that compiles to the same bytes as the retail executable. Part of [Open-Ape](https://github.com/Open-Ape).
@@ -46,7 +47,7 @@ Splitting, building and comparing will be added here as they start to work. Deta
 
 ## Contributing
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). All docs are listed in [docs/README.md](docs/README.md).
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). Questions and discussion: [Discord](https://discord.gg/NeUzz78wzC). All docs are listed in [docs/README.md](docs/README.md).
 Keep the build matching retail. Never commit game images, extracted game data, disassembly or proprietary compiler
 binaries.
 
