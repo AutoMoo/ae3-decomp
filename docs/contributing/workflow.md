@@ -35,10 +35,11 @@ The permuter ignores which symbol a relocation points to, so only what build.sh 
 
 ## Open-source libraries inside the game
 
-The game contains zlib 1.2.1 and Lua 5.0. For these, the original source exists, so nothing has to be
+The game contains zlib 1.2.1, Lua 5.0 and expat 1.95.8. For these, the original source exists, so nothing has to be
 reconstructed: `python3 tools/match_library.py <source dir> "-O2 -G0" "-Os -G0" ...` compiles it with each flag set
 and lists the game functions it matches. Matched libraries go into `src/lib/<name-version>/` unmodified, with a
-`build.flags` file for their flags (zlib: `-O2 -G0`), and their names into `config/symbol_addrs.txt`.
+`build.flags` file for their flags (zlib: `-O2 -G0`) and, if needed, a `build.skip` list of files that are only
+included by other files (expat's `xmltok_impl.c`), and their names into `config/symbol_addrs.txt`.
 `include/libc/` holds minimal standard headers for this (the compiler ships without any). Fields that refer to the
 library's own data tables are reported as "unresolved" until those tables are mapped to their game addresses.
 

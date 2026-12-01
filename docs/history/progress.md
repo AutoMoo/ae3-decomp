@@ -53,3 +53,6 @@
   distinguishing field unresolved) and was removed. 8,561 functions (34.09 %, 5.78 % of code bytes).
 - 2026-12-01: decomp-permuter on the next 897 near misses (2-9 words off, drafts renamed to the SDK names first):
   54 perfect scores, 47 confirmed. 8,608 functions (34.28 %, 5.82 % of code bytes).
+- 2026-12-01: the code between zlib and Lua is expat 1.95.8 (XML parser): 55 functions from its original source
+  (-O2), 3 pairs of identical functions left out as ambiguous. The two unknown neighbours are sound layers named
+  "SDPR2" and "Sg2" in their messages. 8,638 functions (34.40 %, 5.88 % of code bytes).

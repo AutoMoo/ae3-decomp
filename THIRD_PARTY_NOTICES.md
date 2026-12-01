@@ -15,3 +15,6 @@
   `src/lib/zlib-1.2.1/zlib.h`): the unmodified library sources, because the game contains this version.
 - [Lua](https://www.lua.org) 5.0 by Tecgraf, PUC-Rio (MIT license, see `src/lib/lua-5.0/COPYRIGHT`): the unmodified
   core sources, because the game contains this version.
+- [expat](https://github.com/libexpat/libexpat) 1.95.8 (MIT license, see `src/lib/expat-1.95.8/COPYING`): the
+  unmodified library sources, because the game contains this version; `expat_config.h` there is written for this
+  project.

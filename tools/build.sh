@@ -22,12 +22,14 @@ status=0; count=0
 while IFS= read -r -d '' file; do
   obj="$ROOT/build/obj/$(basename "${file%.*}").o"
   dir="$(dirname "$file")"
+  # Files listed in a folder's build.skip are only included by other files (e.g. expat's xmltok_impl.c).
+  if [ -f "$dir/build.skip" ] && tr -d '\r' < "$dir/build.skip" | grep -qx "$(basename "$file")"; then continue; fi
   # A folder can set its own flags in build.flags (e.g. src/lib/zlib-1.2.1 was built with -O2 by the original
   # developers); a folder with its own headers is staged as a whole so "local.h" includes work.
   flags="$FLAGS"; [ -f "$dir/build.flags" ] && flags="$(tr -d '\r\n' < "$dir/build.flags")"
   if ls "$dir"/*.h >/dev/null 2>&1; then
     sdir="$STAGE/d/$(printf '%s' "$dir" | md5sum | cut -c1-12)"
-    [ -d "$sdir" ] || { mkdir -p "$sdir"; cp "$dir"/*.h "$sdir/"; }
+    [ -d "$sdir" ] || { mkdir -p "$sdir"; cp "$dir"/*.h "$dir"/*.c "$sdir/"; }
   else
     sdir="$STAGE"
   fi
