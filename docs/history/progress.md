@@ -32,3 +32,5 @@
   confirmed by build.sh (30 pointed at a different global). 8,315 functions (33.19 %, 5.18 % of code bytes).
 - 2026-11-30: first pass over functions of 101-300 instructions (540): 7 m2c drafts match as written, 2 more with
   the stack buffer. 8,324 functions (33.22 %, 5.26 % of code bytes).
+- 2026-12-01: re-drafted the 7,957 remaining functions of up to 100 instructions with six m2c option sets: 39 new
+  matches (--no-andor 21, --reg-vars saved 15, --no-switches --no-andor 3). 8,363 functions (33.38 %, 5.33 %).

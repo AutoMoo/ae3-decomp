@@ -16,6 +16,13 @@
 one file per function; they still use m2c's placeholder names and types (`M2C_FIELD`, `arg0`, `temp_v0`), which are
 cleaned up by hand later.
 
+## Re-drafting with other m2c options
+
+A draft that does not match can match when m2c writes it differently. `tools/m2c_batch.py --m2c-args "OPTIONS"`
+passes options to m2c; on this game these found extra matches, in this order of usefulness: `--no-andor` (no
+`&&`/`||` detection), `--reg-vars saved` (one variable per saved register), `--no-switches --no-andor`.
+`--void` and `--no-stack-spill` found nothing new. Check each variant with `tools/build.sh` as usual.
+
 ## Near misses: decomp-permuter
 
 Drafts that compile but differ slightly can be searched with
