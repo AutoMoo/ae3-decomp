@@ -43,8 +43,22 @@ included by other files (expat's `xmltok_impl.c`), and their names into `config/
 `include/libc/` holds minimal standard headers for this (the compiler ships without any). Fields that refer to the
 library's own data tables are reported as "unresolved" until those tables are mapped to their game addresses.
 
+Unresolved fields can often be checked after all:
+
+- `tools/compare_obj.py` checks a `%hi`/`%lo` pair that points into the object's own data (a library table or string)
+  by its data: it takes the address the game's instructions point to and accepts it only if the game's bytes there
+  equal the object's bytes at the same offset.
+- `python3 tools/infer_callees.py build/obj/<library objects>.o --write` locates functions that matched code calls:
+  the game's own `jal` (or tail-call `j`) at that place gives the callee's address. A callee is accepted only if all
+  its call sites agree and the address is a function start. It is added to `config/symbol_addrs.txt` marked
+  `located-only`: its address is known, but its code does not have to match; `tools/build.sh` reports such a
+  function as "not matched yet (located only)" and counts it only if it matches. Run it again after each build until
+  it locates nothing new.
+
+As of 2026-12-01 this located 100 library functions and left 49 unresolved fields in 18 matched functions.
+
 A match of a very small library function whose only distinguishing field is unresolved (for example a 24-byte
 function that just calls a static helper) can be a coincidence: zlib's `gzopen` matched Lua's `expr` that way and was
-removed. Keep library matches only inside that library's block of the executable. As of 2026-12-01, 98 matched
-functions contain unresolved fields; 5 of them are 32 bytes or smaller (`f_call`, `luaX_error`, `expr`, `zError`,
-`zcalloc`) and are kept because each lies inside its library's block next to fully checked functions.
+removed. Keep library matches only inside that library's block of the executable. Of the five small library matches
+that were kept on that basis, `f_call`, `luaX_error` and `expr` are now fully checked (their callees were located);
+`zError` and `zcalloc` read through tables of pointers, which cannot be compared byte for byte yet.

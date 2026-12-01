@@ -28,6 +28,16 @@ def named_addresses():
     return _names
 
 
+def located_only():
+    """Names whose address is known but whose code is not expected to match yet (`located-only` in
+    config/symbol_addrs.txt): their call sites can be checked, and they count as matched only if they match."""
+    path = ROOT / "config" / "symbol_addrs.txt"
+    if not path.exists():
+        return set()
+    return {m.group(1) for line in path.read_text(encoding="utf-8").splitlines()
+            for m in [ENTRY.match(line)] if m and line.rstrip().endswith("located-only")}
+
+
 def address_of(name):
     """Address of a symbol name, or None if it is not known."""
     m = ADDRESS_NAME.match(name)

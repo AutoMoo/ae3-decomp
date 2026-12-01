@@ -58,3 +58,6 @@
   "SDPR2" and "Sg2" in their messages. 8,638 functions (34.40 %, 5.88 % of code bytes).
 - 2026-12-01: 14 Sg2 sound-engine functions named from the function names their asserts pass (Sg2MemInit,
   Sg2MemAlloc, Sg2MemFree, the Sg2Slot* searches, ...). No change in matches (8,638).
+- 2026-12-01: unresolved fields in library matches: checked by their data where they point into the library's own
+  tables, and 100 called library functions located from the game's call instructions (tools/infer_callees.py,
+  marked located-only). From about 300 unresolved fields in 98 functions to 49 in 18. 8,640 functions.
