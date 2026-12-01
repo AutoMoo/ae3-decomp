@@ -179,7 +179,7 @@ Decompilation failure in function func_003F7850:
 Cannot find branch target func_003F7850
 */
 
-s32 func_003F75E8(void *arg0) {
+s32 Sg2ExStAdpcmPlay(void *arg0) {
     s32 var_s1;
 
     var_s1 = 0;

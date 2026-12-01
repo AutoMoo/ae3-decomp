@@ -23,7 +23,7 @@ code is understood.
 The game runs part of its logic in Lua 5.0 scripts: the Lua core is linked in, while Lua's own standard libraries
 (`src/lib` of the Lua release) did not match, so the game most likely uses its own bindings. It also parses XML with
 expat. The sound layers "SDPR2" and "Sg2" name many of their functions in their own debug messages (`Sg2MemInit`,
-`Sg2ExStAdpcmPlay`, ...), which will help name them.
+`Sg2ExStAdpcmPlay`, ...), which will help name them; 14 Sg2 functions are named that way so far.
 
 ## How the names were found
 

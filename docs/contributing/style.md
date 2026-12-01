@@ -12,3 +12,7 @@
   whether it is called `func_XXXXXXXX` or has a real name.
 - Calls to C library functions the compiler knows as built-ins (`memcpy`, `strcpy`, ...) can compile differently once
   they carry the real name; where that breaks a match, the address name is kept.
+- Names from debug messages: the Sg2 sound engine passes the current function's name to its assert macro. A function
+  that refers to exactly one such name string, used by no other function, gets that name (14 so far, marked in
+  `config/symbol_addrs.txt`). Names do not change the compiled bytes, so the build cannot confirm them: name a
+  function this way only when the evidence is one-to-one.

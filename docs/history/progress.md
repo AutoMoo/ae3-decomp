@@ -56,3 +56,5 @@
 - 2026-12-01: the code between zlib and Lua is expat 1.95.8 (XML parser): 55 functions from its original source
   (-O2), 3 pairs of identical functions left out as ambiguous. The two unknown neighbours are sound layers named
   "SDPR2" and "Sg2" in their messages. 8,638 functions (34.40 %, 5.88 % of code bytes).
+- 2026-12-01: 14 Sg2 sound-engine functions named from the function names their asserts pass (Sg2MemInit,
+  Sg2MemAlloc, Sg2MemFree, the Sg2Slot* searches, ...). No change in matches (8,638).

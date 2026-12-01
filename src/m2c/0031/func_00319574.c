@@ -34,7 +34,7 @@ s32 func_0036EDAC(M2C_UNK, M2C_UNK *, M2C_UNK *);   /* extern */
 M2C_UNK func_0036EDE8(s32);                         /* extern */
 M2C_UNK func_00370718(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_00370810(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_003F75E8(s32);                         /* extern */
+M2C_UNK Sg2ExStAdpcmPlay(s32);                         /* extern */
 M2C_UNK sceMpegGetPicture(s32);                         /* extern */
 M2C_UNK sceMpegGetPictureRAW8(s32);                         /* extern */
 M2C_UNK func_0041A3B0(s32 *);                       /* extern */
@@ -122,7 +122,7 @@ s32 func_00319574(void *arg0) {
     var_v0 = 0;
     if (M2C_FIELD(arg0, s32 *, 8) == 3) {
         if (M2C_FIELD(arg0, u8 *, 0x60) != 0) {
-            func_003F75E8(M2C_FIELD(arg0, s32 *, 0x24));
+            Sg2ExStAdpcmPlay(M2C_FIELD(arg0, s32 *, 0x24));
         }
         var_v0 = 1;
         M2C_FIELD(arg0, s32 *, 8) = 4;

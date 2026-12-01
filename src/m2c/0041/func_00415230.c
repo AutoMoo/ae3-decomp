@@ -6,7 +6,7 @@ M2C_UNK func_003F6250();          /* extern */
 M2C_UNK func_003FBCE8();  /* extern */
 M2C_UNK func_00403338();                         /* extern */
 M2C_UNK func_004037C0();                         /* extern */
-M2C_UNK func_00403930();                         /* extern */
+M2C_UNK Sg2MemFree();                         /* extern */
 M2C_UNK func_004061D0();                    /* extern */
 s32 func_004071A8();                                /* extern */
 s32 func_00407268();                                /* extern */

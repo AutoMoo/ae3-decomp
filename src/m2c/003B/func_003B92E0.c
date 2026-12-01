@@ -33,7 +33,7 @@ M2C_UNK func_003FC6F8();                            /* extern */
 M2C_UNK func_003FC7B0(s32);                         /* extern */
 M2C_UNK func_003FC860();                            /* extern */
 s32 func_003FCA28();                                /* extern */
-M2C_UNK func_003FCAF0(s32, s32, s32, M2C_UNK);      /* extern */
+M2C_UNK Sg2SepSetParam(s32, s32, s32, M2C_UNK);      /* extern */
 M2C_UNK fflush(s32);                         /* extern */
 M2C_UNK printf(void *);                      /* extern */
 M2C_UNK func_004326F8(void *, s32, s64 *);          /* extern */

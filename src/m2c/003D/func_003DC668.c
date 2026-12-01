@@ -40,13 +40,13 @@ s32 func_003E4948();                                /* extern */
 s32 func_003E4C80();            /* extern */
 M2C_UNK func_003E52E8();     /* extern */
 s32 func_003FC3B0();                             /* extern */
-s32 func_003FC3C8();                             /* extern */
+s32 Sg2SepSetForceDsp();                             /* extern */
 M2C_UNK func_003FC658();                            /* extern */
 M2C_UNK func_003FC6F8();                            /* extern */
 M2C_UNK func_003FC7B0();                         /* extern */
 M2C_UNK func_003FC860();                            /* extern */
 s32 func_003FCA28();                                /* extern */
-M2C_UNK func_003FCAF0();      /* extern */
+M2C_UNK Sg2SepSetParam();      /* extern */
 s64 func_004233F8();                    /* extern */
 M2C_UNK memcpy();             /* extern */
 M2C_UNK memset();        /* extern */

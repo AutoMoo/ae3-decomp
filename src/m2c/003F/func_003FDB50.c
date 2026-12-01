@@ -12,7 +12,7 @@ M2C_UNK func_003FAB98(s32);                         /* extern */
 M2C_UNK func_003FB818();                            /* extern */
 M2C_UNK func_003FBC70();                            /* extern */
 M2C_UNK func_003FBCE8(M2C_UNK, M2C_UNK, s32, s32);  /* extern */
-M2C_UNK func_003FC3C8();                            /* extern */
+M2C_UNK Sg2SepSetForceDsp();                            /* extern */
 M2C_UNK func_003FDD20(s32);                         /* extern */
 M2C_UNK func_003FF3D0(s32, s32);                    /* extern */
 s32 func_004007C8(s32);                             /* extern */
@@ -78,7 +78,7 @@ extern M2C_UNK D_0074E280;
 extern s32 D_0074E350;
 extern M2C_UNK func_003F8B98;
 
-s32 func_003FDB50(void) {
+s32 Sg2SlotSearchPriority(void) {
     func_00403B00(&D_00727888, 0xDD, &D_007278B0, &D_0072C4E8);
     return -1;
 }

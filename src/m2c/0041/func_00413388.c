@@ -11,7 +11,7 @@ M2C_UNK func_00401438(s32);                         /* extern */
 M2C_UNK func_00402FF8(s32);                         /* extern */
 M2C_UNK func_00403338(s32);                         /* extern */
 s32 func_00403808(s32);                             /* extern */
-M2C_UNK func_00403930(s32);                         /* extern */
+M2C_UNK Sg2MemFree(s32);                         /* extern */
 M2C_UNK func_004061D0(s32, s32);                    /* extern */
 s32 func_004071A8();                                /* extern */
 s32 func_00407268();                                /* extern */

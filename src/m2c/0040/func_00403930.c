@@ -179,7 +179,7 @@ Decompilation failure in function func_003F7850:
 Cannot find branch target func_003F7850
 */
 
-void func_00403930(s32 arg0) {
+void Sg2MemFree(s32 arg0) {
     s32 temp_s1;
 
     func_004030E8();

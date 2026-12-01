@@ -12,7 +12,7 @@ M2C_UNK func_003FAB98(s32);                         /* extern */
 M2C_UNK func_003FB818();                            /* extern */
 M2C_UNK func_003FBC70();                            /* extern */
 M2C_UNK func_003FBCE8(M2C_UNK, M2C_UNK, s32, s32);  /* extern */
-M2C_UNK func_003FC3C8();                            /* extern */
+M2C_UNK Sg2SepSetForceDsp();                            /* extern */
 M2C_UNK func_003FDD20(s32);                         /* extern */
 M2C_UNK func_003FF3D0(s32, s32);                    /* extern */
 s32 func_004007C8(s32);                             /* extern */

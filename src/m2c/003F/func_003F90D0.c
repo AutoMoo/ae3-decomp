@@ -19,7 +19,7 @@ M2C_UNK func_003F7BA8();                      /* extern */
 M2C_UNK func_003FAB98();                         /* extern */
 M2C_UNK func_003FB818();                            /* extern */
 M2C_UNK func_003FBC70();                            /* extern */
-M2C_UNK func_003FC3C8();                            /* extern */
+M2C_UNK Sg2SepSetForceDsp();                            /* extern */
 M2C_UNK func_003FDD20();                         /* extern */
 M2C_UNK func_003FF3D0();                    /* extern */
 s32 func_004007C8();                             /* extern */
