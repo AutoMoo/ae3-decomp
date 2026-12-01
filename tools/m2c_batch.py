@@ -1,6 +1,9 @@
 """Drafts C for many functions with m2c, one file per function, for tools/build.sh to check.
 
-usage: python3 tools/m2c_batch.py <function list> <output dir> [--chunk N] [--no-prototypes]
+usage: python3 tools/m2c_batch.py <function list> <output dir> [--chunk N] [--no-prototypes] [--m2c-args "OPTS"]
+
+--m2c-args passes extra options to m2c (for example "--no-andor" or "--reg-vars saved"): a different shape of C can
+compile to different code, so re-drafting near misses with other options finds more matches.
 
 The list holds one func_XXXXXXXX per line. m2c (toolchain/m2c, target mipsee-gcc-c, --valid-syntax) decompiles
 them in chunks; each function is written to <output dir>/<name>.c together with the declarations m2c produced for
@@ -115,8 +118,9 @@ def main():
         part = [n for n in names[start:start + chunk] if n in bodies]
         asm_file = out / "_chunk.s"
         asm_file.write_text("\n".join(bodies[n] for n in part), encoding="utf-8")
+        extra = sys.argv[sys.argv.index("--m2c-args") + 1].split() if "--m2c-args" in sys.argv else []
         result = subprocess.run([sys.executable, str(M2C), "-t", "mipsee-gcc-c", "--valid-syntax",
-                                 "--globals=used", str(asm_file)], capture_output=True, text=True)
+                                 "--globals=used", *extra, str(asm_file)], capture_output=True, text=True)
         decls, funcs = split_output(result.stdout)
         for name in part:
             if name not in funcs:
