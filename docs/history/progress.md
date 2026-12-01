@@ -88,3 +88,7 @@
   LUA_MINSTACK is 40 in the game (a second marked line in src/lib/lua-5.0); 11 switch cases the split had taken
   for function starts are declared jtbl_label and counted with their function (tools/symbols.py); deflateCopy and
   deflatePrime split off. 480 library functions match. 8,883 functions (35.35 %, 6.94 % of code bytes).
+- 2026-12-01: the game's Lua counts allocated bytes: lmem.c adds each l_realloc's size change to a global int and
+  has a function returning it (marked additions; named D_0072C600 and func_003EAF48). The counter is read through
+  $gp, so Lua was built with -G4. The game's own realloc located (0x00101618). 483 library functions match.
+  8,886 functions (35.36 %, 6.95 % of code bytes).

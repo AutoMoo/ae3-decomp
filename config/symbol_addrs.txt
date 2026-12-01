@@ -514,6 +514,7 @@ func_005F90E4 = 0x005F90E4; // type:func
 func_006041AC = 0x006041AC; // type:func
 func_00625CC0 = 0x00625CC0; // type:func
 func_00625E90 = 0x00625E90; // type:func
+func_003EAF48 = 0x003EAF48; // type:func
 // zlib 1.2.1 (src/lib/zlib-1.2.1), located by tools/match_library.py from the original source.
 deflateInit_ = 0x003CF2C8; // type:func
 putShortMSB = 0x003CF9F8; // type:func
@@ -1069,3 +1070,5 @@ jtbl_label_00485DC8 = 0x00485DC8; // type:jtbl_label
 jtbl_label_00485DDC = 0x00485DDC; // type:jtbl_label
 deflateCopy = 0x003D0100; // type:func zlib-1.2.1
 deflatePrime = 0x003CF860; // type:func zlib-1.2.1
+// Located from the instructions of matched functions (tools/infer_callees.py).
+realloc = 0x00101618; // type:func located-only

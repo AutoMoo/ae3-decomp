@@ -24,8 +24,13 @@
 ** 0, x) allocates a new block (ANSI C assures that). (`os' is the old
 ** block size; some allocators may use that.)
 */
+/* ae3-decomp: the game's lmem.c counts the bytes Lua has allocated in a global int (read through $gp: Lua was
+** built with -G4) after each l_realloc, and has a function returning it, right after luaM_growaux. Their names
+** are not known; they are named after their addresses. The release's line was:
+** #define l_realloc(b,os,s)	realloc(b,s) */
+int D_0072C600;
 #ifndef l_realloc
-#define l_realloc(b,os,s)	realloc(b,s)
+#define l_realloc(b,os,s)	({ void *l_p_ = realloc(b,s); D_0072C600 += (s)-(os); l_p_; })
 #endif
 
 /*
@@ -56,6 +61,12 @@ void *luaM_growaux (lua_State *L, void *block, int *size, int size_elems,
                           cast(lu_mem, newsize)*cast(lu_mem, size_elems));
   *size = newsize;  /* update only when everything else is OK */
   return newblock;
+}
+
+
+/* ae3-decomp: added in the game (see l_realloc above) */
+int func_003EAF48 (void) {
+  return D_0072C600;
 }
 
 
