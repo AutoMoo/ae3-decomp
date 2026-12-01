@@ -13,3 +13,6 @@
 - 2026-11-30: tail-call wrappers (GCC 3.2 -Os keeps an empty frame around the jump): +141, 3,543 functions (14.14 %).
 - 2026-11-30: m2c (mipsee-gcc, --valid-syntax) drafted 9,669 of 9,727 unmatched ordinary functions of 4-30
   instructions; 2,962 matched without edits (`src/m2c/`). Total 6,505 functions (25.96 %, 3.35 % of code bytes).
+- 2026-11-30: compare_obj.py now resolves relocations like a linker (symbols are named after retail addresses):
+  8,370 relocated fields checked, 0 unresolved. It found one store-order mismatch the old masking hid
+  (`func_00159E10`), fixed. Still 6,505 functions, all OK with relocations.

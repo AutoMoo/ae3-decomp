@@ -1,30 +1,34 @@
-"""Compares functions in a compiled object file with the retail executable.
+"""Compares functions in a compiled object file with the retail executable, including relocated fields.
 
 usage: python3 tools/compare_obj.py <object.o> [function ...]
 
-Each function symbol in the object's .text named func_XXXXXXXX (the address it has in SCUS_975.01) is compared byte
-for byte with the retail code at that address. Bytes the linker fills in later (relocated fields: jump targets, the
-%hi/%lo halves of addresses, $gp offsets) cannot match before linking, so they are masked on both sides; the report
-says how many words were masked. Exit code 0 only if every compared function matches.
+Each function symbol in the object's .text named func_XXXXXXXX (the address it has in SCUS_975.01) is compared word
+for word with the retail code at that address. Relocated fields (call targets, %hi/%lo address halves, $gp offsets,
+branches to other functions) are filled in the way the linker would: symbols are named after their retail address
+(func_XXXXXXXX, D_XXXXXXXX, jtbl_XXXXXXXX), and references into the object's own .text are mapped to the retail
+address of the function they point into. Only references that cannot be placed (for example a string constant in the
+object's own .rodata) stay masked; the report counts them as "unresolved". Exit code 0 only if every compared function
+matches.
 """
 import pathlib
+import re
 import struct
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASEROM = ROOT / "baserom" / "SCUS_975.01"
 TEXT_VRAM, TEXT_OFFSET = 0x00100000, 0x1000
+GP = 0x00734070  # from .reginfo
+ADDRESS_NAME = re.compile(r"^(?:func|D|jtbl)_([0-9A-F]+)$")
 
-# MIPS relocation types -> mask of the instruction bits the linker writes.
-RELOC_MASKS = {
-    2: 0xFFFFFFFF,  # R_MIPS_32
-    4: 0x03FFFFFF,  # R_MIPS_26 (j / jal target)
-    5: 0x0000FFFF,  # R_MIPS_HI16
-    6: 0x0000FFFF,  # R_MIPS_LO16
-    7: 0x0000FFFF,  # R_MIPS_GPREL16
-    9: 0x0000FFFF,  # R_MIPS_GOT16 (not expected)
-    10: 0x0000FFFF,  # R_MIPS_PC16 (branch to a global symbol)
-}
+R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16, R_MIPS_PC16 = 2, 4, 5, 6, 7, 10
+FIELD = {R_MIPS_26: 0x03FFFFFF, R_MIPS_HI16: 0xFFFF, R_MIPS_LO16: 0xFFFF, R_MIPS_GPREL16: 0xFFFF,
+         R_MIPS_PC16: 0xFFFF, R_MIPS_32: 0xFFFFFFFF}
+
+
+def sext16(value):
+    value &= 0xFFFF
+    return value - 0x10000 if value & 0x8000 else value
 
 
 def sections(data):
@@ -32,12 +36,8 @@ def sections(data):
     shentsize, shnum, shstrndx = struct.unpack_from("<HHH", data, 0x2E)
     raw = [struct.unpack_from("<IIIIIIIIII", data, shoff + i * shentsize) for i in range(shnum)]
     names = raw[shstrndx][4]
-    result = []
-    for s in raw:
-        name = data[names + s[0]:data.index(b"\0", names + s[0])].decode()
-        result.append({"name": name, "type": s[1], "offset": s[4], "size": s[5], "link": s[6], "info": s[7],
-                       "entsize": s[9]})
-    return result
+    return [{"name": data[names + s[0]:data.index(b"\0", names + s[0])].decode(), "type": s[1], "offset": s[4],
+             "size": s[5], "link": s[6], "info": s[7]} for s in raw]
 
 
 def main():
@@ -49,45 +49,117 @@ def main():
     secs = sections(obj)
     text_index = next(i for i, s in enumerate(secs) if s["name"] == ".text")
     text = secs[text_index]
-    code = obj[text["offset"]:text["offset"] + text["size"]]
+    code = bytearray(obj[text["offset"]:text["offset"] + text["size"]])
 
-    masks = {}
+    symtab = next(s for s in secs if s["type"] == 2)
+    strtab = secs[symtab["link"]]
+    symbols, functions = [], []
+    for off in range(symtab["offset"], symtab["offset"] + symtab["size"], 16):
+        name_off, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", obj, off)
+        name = obj[strtab["offset"] + name_off:obj.index(b"\0", strtab["offset"] + name_off)].decode()
+        symbols.append((name, value, info & 0xF, shndx))
+        if (info & 0xF) == 2 and shndx == text_index and name.startswith("func_"):
+            functions.append((name, value, size))
+    if not functions:
+        sys.exit("no func_XXXXXXXX functions found in .text")
+
+    def text_to_retail(offset):
+        """Retail address of an offset in this object's .text (inside one of its func_XXXXXXXX), or None."""
+        for name, value, size in functions:
+            if value <= offset < value + size:
+                return int(name[5:], 16) + offset - value
+        return None
+
+    def symbol_address(index, addend):
+        """Final address of symbol `index` plus `addend`, or None if it cannot be placed."""
+        name, value, kind, shndx = symbols[index]
+        m = ADDRESS_NAME.match(name)
+        if m:
+            return int(m.group(1), 16) + addend
+        if shndx == text_index:  # section symbol or local label in our own .text
+            return text_to_retail(value + addend)
+        return None
+
+    # Fill in every relocated field the way the linker would; unresolved ones are remembered and masked.
+    unresolved = {}
+    relocs = []
     for s in secs:
         if s["type"] == 9 and s["info"] == text_index:  # SHT_REL for .text
             for off in range(s["offset"], s["offset"] + s["size"], 8):
                 r_offset, r_info = struct.unpack_from("<II", obj, off)
-                masks[r_offset] = masks.get(r_offset, 0) | RELOC_MASKS.get(r_info & 0xFF, 0xFFFFFFFF)
+                relocs.append((r_offset, r_info & 0xFF, r_info >> 8))
+    word = lambda o: struct.unpack_from("<I", code, o)[0]
+    put = lambda o, f, v: struct.pack_into("<I", code, o, (word(o) & ~FIELD[f]) | (v & FIELD[f]))
+    pending_hi = []
+    for r_offset, rtype, sym in relocs:
+        insn = word(r_offset)
+        place = text_to_retail(r_offset)
+        if rtype == R_MIPS_HI16:
+            pending_hi.append((r_offset, sym))
+            continue
+        if rtype == R_MIPS_LO16:
+            lo_addend = sext16(insn)
+            ahl = None
+            for hi_offset, hi_sym in pending_hi:
+                if hi_sym == sym:
+                    ahl = ((word(hi_offset) & 0xFFFF) << 16) + lo_addend
+                    target = symbol_address(sym, ahl)
+                    if target is None:
+                        unresolved[hi_offset] = FIELD[R_MIPS_HI16]
+                    else:
+                        put(hi_offset, R_MIPS_HI16, (target + 0x8000) >> 16)
+            pending_hi = [(o, s) for o, s in pending_hi if s != sym]
+            target = symbol_address(sym, ahl if ahl is not None else lo_addend)
+            if target is None:
+                unresolved[r_offset] = FIELD[R_MIPS_LO16]
+            else:
+                put(r_offset, R_MIPS_LO16, target)
+            continue
+        if rtype == R_MIPS_26:
+            target = symbol_address(sym, (insn & 0x03FFFFFF) << 2)
+            if target is None:
+                unresolved[r_offset] = FIELD[rtype]
+            else:
+                put(r_offset, rtype, target >> 2)
+        elif rtype == R_MIPS_GPREL16:
+            target = symbol_address(sym, sext16(insn))
+            if target is None:
+                unresolved[r_offset] = FIELD[rtype]
+            else:
+                put(r_offset, rtype, target - GP)
+        elif rtype == R_MIPS_PC16:
+            target = symbol_address(sym, sext16(insn) << 2)
+            if target is None or place is None:
+                unresolved[r_offset] = FIELD[rtype]
+            else:
+                put(r_offset, rtype, (target - (place + 4)) >> 2)
+        else:
+            unresolved[r_offset] = FIELD.get(rtype, 0xFFFFFFFF)
+    for hi_offset, _ in pending_hi:  # %hi without a matching %lo
+        unresolved[hi_offset] = FIELD[R_MIPS_HI16]
 
-    symtab = next(s for s in secs if s["type"] == 2)
-    strtab = secs[symtab["link"]]
-    functions = []
-    for off in range(symtab["offset"], symtab["offset"] + symtab["size"], 16):
-        name_off, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", obj, off)
-        name = obj[strtab["offset"] + name_off:obj.index(b"\0", strtab["offset"] + name_off)].decode()
-        if (info & 0xF) == 2 and shndx == text_index and name.startswith("func_"):
-            if not wanted or name in wanted:
-                functions.append((name, value, size))
-
-    if not functions:
-        sys.exit("no func_XXXXXXXX functions found in .text")
     all_ok = True
     for name, value, size in sorted(functions, key=lambda f: f[1]):
+        if wanted and name not in wanted:
+            continue
         vram = int(name[5:], 16)
         start = vram - TEXT_VRAM + TEXT_OFFSET
-        ours, retail = code[value:value + size], rom[start:start + size]
-        masked, diffs = 0, []
+        retail = rom[start:start + size]
+        relocated = sum(1 for o, _, _ in relocs if value <= o < value + size)
+        open_fields, diffs = 0, []
         for i in range(0, size, 4):
-            a, = struct.unpack_from("<I", ours, i)
+            a = word(value + i)
             b, = struct.unpack_from("<I", retail, i)
-            mask = masks.get(value + i, 0)
+            mask = unresolved.get(value + i, 0)
             if mask:
-                masked += 1
+                open_fields += 1
             if (a & ~mask) != (b & ~mask):
                 diffs.append(i)
         ok = not diffs
         all_ok &= ok
         detail = f"first difference at +0x{diffs[0]:X}" if diffs else "matches"
-        print(f"{name}: {size} bytes, {masked} relocated words masked: {'OK' if ok else 'DIFFERS'} ({detail})")
+        print(f"{name}: {size} bytes, {relocated} relocated fields, {open_fields} unresolved: "
+              f"{'OK' if ok else 'DIFFERS'} ({detail})")
     sys.exit(0 if all_ok else 1)
 
 

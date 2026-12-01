@@ -12,7 +12,9 @@ Status: the baserom check, the split and per-function comparison work. Linking a
    `sudo dpkg --add-architecture i386 && sudo apt install libc6:i386 libstdc++6:i386 zlib1g:i386`.
 4. `bash tools/build.sh` compiles every C/C++ file under `src/` with `-Os -G0` (override with `CFLAGS`) and runs
    `tools/compare_obj.py` on each object: every function named `func_XXXXXXXX` is compared byte for byte with
-   retail at that address. Fields the linker fills in later (call targets, address halves, `$gp` offsets) are masked
-   and counted in the report. Sources are staged in a Linux temporary directory because the 32-bit compiler cannot
+   retail at that address. Fields the linker fills in (call targets, `%hi`/`%lo` address halves, `$gp` offsets,
+   branches to other functions) are computed the way the linker would, because every symbol is named after its
+   retail address (`func_XXXXXXXX`, `D_XXXXXXXX`), and compared too; only references that cannot be placed (data in
+   the object's own sections) stay masked and are reported as "unresolved". Sources are staged in a Linux temporary directory because the 32-bit compiler cannot
    read files on Windows drives. Functions reported OK are listed in `build/matched.txt`, and the run ends with
    `tools/progress.py`: matched functions and code bytes out of everything splat found.
