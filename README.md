@@ -14,7 +14,7 @@ as readable C that compiles to the same bytes as the retail executable. Part of 
 
 ## Status
 
-Just started. The compiler is found: Sony EE GCC 3.2 with `-Os` reproduces retail code byte for byte (see
+The compiler is found: Sony EE GCC 3.2 with `-Os` reproduces retail code byte for byte (see
 [docs/build/toolchain.md](docs/build/toolchain.md)). splat finds 25,054 functions (5,396,696 bytes of code) in
 `.text`. Matched so far: 8,315 functions (33.19 % of functions, 5.18 % of code bytes), all checked byte for byte by
 `tools/build.sh`, including every call target and global address (every relocated field resolved the way the linker
