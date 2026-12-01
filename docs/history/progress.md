@@ -81,3 +81,6 @@
   lua_resume, lua_getupvalue, deflateSetDictionary, ...), zlib's inflate found, external functions whose address
   is taken located (zcfree; the game supplies its own free). 8 more Sg2 functions named from their asserts
   (sh_alloc, slot_on_se, ...). 464 library functions match. 8,867 functions (35.29 %, 6.81 % of code bytes).
+- 2026-12-01: include/libc/ctype.h follows the game's newlib-based C library: isspace() etc. are newlib's table
+  macros over _ctype_, which is located at 0x0072A3FF (its contents are exactly newlib's class bits). 5 more
+  library functions match. 8,872 functions (35.31 %, 6.89 % of code bytes).

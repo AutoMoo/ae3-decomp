@@ -40,8 +40,10 @@ reconstructed: `python3 tools/match_library.py <source dir> "-O2 -G0" "-Os -G0" 
 and lists the game functions it matches. Matched libraries go into `src/lib/<name-version>/` unmodified, with a
 `build.flags` file for their flags (zlib: `-O2 -G0`) and, if needed, a `build.skip` list of files that are only
 included by other files (expat's `xmltok_impl.c`), and their names into `config/symbol_addrs.txt`.
-`include/libc/` holds minimal standard headers for this (the compiler ships without any). Fields that refer to the
-library's own data tables are reported as "unresolved" until those tables are mapped to their game addresses.
+`include/libc/` holds minimal standard headers for this (the compiler ships without any). They follow the game's C
+library where that shows in the code: it is newlib-based, so `ctype.h` has newlib's table macros (`isspace(c)` reads
+`(_ctype_ + 1)[c]`; the table at `0x0072A3FF` has exactly newlib's values). Fields that refer to the library's own
+data tables are reported as "unresolved" until those tables are mapped to their game addresses.
 
 Unresolved fields can often be checked after all:
 

@@ -1048,3 +1048,9 @@ luaV_execute = 0x003F1C98; // type:func located-only
 zcfree = 0x003D5AA0; // type:func located-only
 // Located from the instructions of matched functions (tools/infer_callees.py).
 free = 0x001015D0; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+readname = 0x003F4C38; // type:func located-only
+read_numeral = 0x003F4D38; // type:func located-only
+read_string = 0x003F5540; // type:func located-only
+strtod = 0x0042E3A8; // type:func located-only
+_ctype_ = 0x0072A3FF; // data table, located by tools/infer_callees.py
