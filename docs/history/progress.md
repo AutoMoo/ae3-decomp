@@ -18,3 +18,5 @@
   (`func_00159E10`), fixed. Still 6,505 functions, all OK with relocations.
 - 2026-11-30: m2c_batch fills in parameters m2c leaves out (unused leading arguments kept the used ones in the
   wrong registers): +784 matches. 7,289 functions (29.09 %, 3.96 % of code bytes); 8,991 relocated fields, 0 unresolved.
+- 2026-11-30: m2c_batch --no-prototypes declares callees without parameter lists (one shared prototype per chunk
+  broke calls with fewer arguments): +666. 7,955 functions (31.75 %, 4.45 % of code bytes); 10,916 relocated fields.

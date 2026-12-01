@@ -1,6 +1,6 @@
 """Drafts C for many functions with m2c, one file per function, for tools/build.sh to check.
 
-usage: python3 tools/m2c_batch.py <function list> <output dir> [--chunk N]
+usage: python3 tools/m2c_batch.py <function list> <output dir> [--chunk N] [--no-prototypes]
 
 The list holds one func_XXXXXXXX per line. m2c (toolchain/m2c, target mipsee-gcc-c, --valid-syntax) decompiles
 them in chunks; each function is written to <output dir>/<name>.c together with the declarations m2c produced for
@@ -55,6 +55,19 @@ def split_output(text):
     return decls, funcs
 
 
+EXTERN_PROTO = re.compile(r"^(?P<ret>[^()]*?\b)(?P<name>func_[0-9A-F]{8})\((?P<params>[^()]*)\);(?P<tail>.*)$")
+
+
+def unprototype(declaration):
+    """`s32 func_X(void *, s32);` -> `s32 func_X();`. m2c derives one prototype per chunk from whichever call it saw
+    first, so another function calling func_X with fewer arguments would not compile. Without a parameter list,
+    each call passes its own arguments in their usual registers (safe here: the candidates use no floating point)."""
+    m = EXTERN_PROTO.match(declaration)
+    if not m:
+        return declaration
+    return f"{m.group('ret')}{m.group('name')}();{m.group('tail')}"
+
+
 PARAM_LIST = re.compile(r"^(?P<head>.*?\bfunc_[0-9A-F]{8})\((?P<params>.*)\) \{$")
 
 
@@ -101,6 +114,8 @@ def main():
                 continue
             # keep the declarations, minus a prototype of the function itself (m2c may guess another signature)
             own = [d for d in decls if not re.search(rf"\b{name}\(", d)]
+            if "--no-prototypes" in sys.argv:
+                own = [unprototype(d) for d in own]
             (out / f"{name}.c").write_text(HEADER + "\n".join(own) + "\n\n" + fill_parameter_gaps(funcs[name]),
                                           encoding="utf-8", newline="\n")
             written += 1
