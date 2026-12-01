@@ -30,3 +30,5 @@
   confirmed by build.sh (one had a different global). 8,273 functions (33.02 %, 5.15 % of code bytes).
 - 2026-11-30: decomp-permuter on the next 500 near misses (2-3 words off), 3 runs in parallel: 72 perfect scores, 42
   confirmed by build.sh (30 pointed at a different global). 8,315 functions (33.19 %, 5.18 % of code bytes).
+- 2026-11-30: first pass over functions of 101-300 instructions (540): 7 m2c drafts match as written, 2 more with
+  the stack buffer. 8,324 functions (33.22 %, 5.26 % of code bytes).
