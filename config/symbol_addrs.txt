@@ -1179,3 +1179,5 @@ build_model = 0x003DDC28; // type:func located-only
 getElementType = 0x003DDCC0; // type:func located-only
 // Located from the instructions of matched functions (tools/infer_callees.py).
 build_node = 0x003DDAD8; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+Arith = 0x003F1AD8; // type:func located-only

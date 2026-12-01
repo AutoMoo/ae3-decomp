@@ -102,3 +102,7 @@
   had merged expat's xmlrole.c state handlers into a few large blocks: their addresses were guessed from the
   object's layout and each kept only if it then matched (38 kept). 574 library functions match. 8,973 / 25,184
   functions (35.63 %, 7.47 % of code bytes).
+- 2026-12-01: luaV_execute (Lua's virtual machine loop, 4 KB) matches: its only difference was the order of the
+  two loads in OP_DIV; the game reads the divisor first (a marked change in lvm.c). Arith located from its call.
+  compare_obj.py --unresolved lists the open fields of each function. 575 library functions match. 8,974
+  functions (35.63 %, 7.55 % of code bytes).

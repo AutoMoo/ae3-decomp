@@ -550,7 +550,10 @@ StkId luaV_execute (lua_State *L) {
         TObject *rb = RKB(i);
         TObject *rc = RKC(i);
         if (ttisnumber(rb) && ttisnumber(rc)) {
-          setnvalue(ra, nvalue(rb) / nvalue(rc));
+          /* ae3-decomp: the game reads the divisor first (written this way, luaV_execute is identical to the
+          ** game's; the release has setnvalue(ra, nvalue(rb) / nvalue(rc));) */
+          lua_Number nc = nvalue(rc);
+          setnvalue(ra, nvalue(rb) / nc);
         }
         else
           Arith(L, ra, rb, rc, TM_DIV);

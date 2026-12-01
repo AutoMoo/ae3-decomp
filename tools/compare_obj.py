@@ -1,14 +1,14 @@
 """Compares functions in a compiled object file with the retail executable, including relocated fields.
 
-usage: python3 tools/compare_obj.py <object.o> [function ...]
+usage: python3 tools/compare_obj.py <object.o> [function ...] [--unresolved]
 
 Each function symbol in the object's .text named func_XXXXXXXX (the address it has in SCUS_975.01) is compared word
 for word with the retail code at that address. Relocated fields (call targets, %hi/%lo address halves, $gp offsets,
 branches to other functions) are filled in the way the linker would: symbols are named after their retail address
 (func_XXXXXXXX, D_XXXXXXXX, jtbl_XXXXXXXX), and references into the object's own .text are mapped to the retail
 address of the function they point into. Only references that cannot be placed (for example a string constant in the
-object's own .rodata) stay masked; the report counts them as "unresolved". Exit code 0 only if every compared function
-matches.
+object's own .rodata) stay masked; the report counts them as "unresolved" (--unresolved lists them). Exit code 0
+only if every compared function matches.
 """
 import pathlib
 import re
@@ -48,7 +48,8 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     obj = pathlib.Path(sys.argv[1]).read_bytes()
-    wanted = set(sys.argv[2:])
+    show_unresolved = "--unresolved" in sys.argv
+    wanted = set(a for a in sys.argv[2:] if a != "--unresolved")
     rom = BASEROM.read_bytes()
     secs = sections(obj)
     text_index = next(i for i, s in enumerate(secs) if s["name"] == ".text")
@@ -321,6 +322,11 @@ def main():
         detail = f"first difference at +0x{diffs[0]:X}" if diffs else "matches"
         print(f"{name}: {size} bytes, {relocated} relocated fields, {open_fields} unresolved: "
               f"{'OK' if ok else 'DIFFERS'} ({detail})")
+        if show_unresolved:
+            for o, rtype, sym in relocs:
+                if value <= o < value + size and o in unresolved:
+                    target = symbols[sym][0] or secs[symbols[sym][3]]["name"]
+                    print(f"    +0x{o - value:X}: relocation type {rtype} to {target}")
     # Named data defined in this object (config/symbol_addrs.txt gives its address, e.g. zlib's z_errmsg) must have
     # the retail contents, all of it; pointers stored in it are checked as in the %hi/%lo data check.
     for index, (name, value, kind, shndx) in enumerate(symbols):
