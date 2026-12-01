@@ -11,3 +11,5 @@
 - SDK function names: `tools/name_sdk_functions.py` identifies Sony SDK and C library functions by their code, using
   the symbol database shipped with [PS2Recomp](https://github.com/ran-j/PS2Recomp) (GPL-3.0; generated from
   sce-symbol-scanner). The database is read from a PS2Recomp checkout and is not part of this repository.
+- [zlib](https://github.com/madler/zlib) 1.2.1 by Jean-loup Gailly and Mark Adler (zlib license, notice in
+  `src/lib/zlib-1.2.1/zlib.h`): the unmodified library sources, because the game contains this version.

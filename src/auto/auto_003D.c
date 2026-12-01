@@ -8,10 +8,6 @@ void *func_003D5A48(void) {
     return D_0072C088;
 }
 
-int func_003D5A58(void) {
-    return 153;
-}
-
 int func_003D6CE0(void) {
     return 25;
 }

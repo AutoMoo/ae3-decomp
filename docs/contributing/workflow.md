@@ -32,3 +32,12 @@ and a MIPS objdump: `sudo apt install python3-toml python3-levenshtein binutils-
 `bash tools/permute_run.sh build/permjobs [seconds per function] [threads]`, then
 `python3 tools/permute_collect.py build/permjobs build/permout` and `bash tools/build.sh build/permout`.
 The permuter ignores which symbol a relocation points to, so only what build.sh reports OK counts.
+
+## Open-source libraries inside the game
+
+The game contains zlib 1.2.1 and Lua 5.0. For these, the original source exists, so nothing has to be
+reconstructed: `python3 tools/match_library.py <source dir> "-O2 -G0" "-Os -G0" ...` compiles it with each flag set
+and lists the game functions it matches. Matched libraries go into `src/lib/<name-version>/` unmodified, with a
+`build.flags` file for their flags (zlib: `-O2 -G0`), and their names into `config/symbol_addrs.txt`.
+`include/libc/` holds minimal standard headers for this (the compiler ships without any). Fields that refer to the
+library's own data tables are reported as "unresolved" until those tables are mapped to their game addresses.

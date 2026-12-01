@@ -3,7 +3,7 @@
 # (func_XXXXXXXX, or a name from config/symbol_addrs.txt) with retail.
 # Runs on Linux / WSL. usage: bash tools/build.sh [source dir, default src]
 #   EE_GCC_DIR  the EE GCC 3.2 installation (bin/, ee/bin/, lib/gcc-lib/ee/<version>/); default ~/ee-toolchains/x040921
-#   CFLAGS      default: -Os -G0 (see docs/build/toolchain.md)
+#   CFLAGS      default: -Os -G0 (see docs/build/toolchain.md); a folder may override it with a build.flags file
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="${1:-$ROOT/src}"
@@ -21,9 +21,19 @@ status=0; count=0
 : > "$ROOT/build/matched.txt"   # functions reported OK, for tools/progress.py
 while IFS= read -r -d '' file; do
   obj="$ROOT/build/obj/$(basename "${file%.*}").o"
-  staged="$STAGE/$(basename "$file")"
+  dir="$(dirname "$file")"
+  # A folder can set its own flags in build.flags (e.g. src/lib/zlib-1.2.1 was built with -O2 by the original
+  # developers); a folder with its own headers is staged as a whole so "local.h" includes work.
+  flags="$FLAGS"; [ -f "$dir/build.flags" ] && flags="$(tr -d '\r\n' < "$dir/build.flags")"
+  if ls "$dir"/*.h >/dev/null 2>&1; then
+    sdir="$STAGE/d/$(printf '%s' "$dir" | md5sum | cut -c1-12)"
+    [ -d "$sdir" ] || { mkdir -p "$sdir"; cp "$dir"/*.h "$sdir/"; }
+  else
+    sdir="$STAGE"
+  fi
+  staged="$sdir/$(basename "$file")"
   cp "$file" "$staged"
-  if ! (cd "$STAGE" && "$CC_DIR/bin/ee-gcc" -B"$LIB_DIR" -B"$CC_DIR/ee/bin/" $FLAGS -Iinclude -c -o "$staged.o" "$staged"); then
+  if ! (cd "$sdir" && "$CC_DIR/bin/ee-gcc" -B"$LIB_DIR" -B"$CC_DIR/ee/bin/" $flags -I"$STAGE/include" -I"$STAGE/include/libc" -I. -c -o "$staged.o" "$staged"); then
     echo "compile failed: $file"; status=1; continue
   fi
   cp "$staged.o" "$obj"

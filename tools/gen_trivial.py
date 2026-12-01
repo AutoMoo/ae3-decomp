@@ -142,7 +142,14 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     groups = {}
     total = 0
+    # Functions that come from real library source (src/lib, e.g. zlib) are not generated a second time.
+    library = set()
+    for path in (ROOT / "src" / "lib").rglob("*.c"):
+        library |= set(re.findall(r"^[A-Za-z][^\n;]*?\b([A-Za-z_]\w*)\([^\n;]*\)\s*\{?\s*$",
+                                  path.read_text(encoding="utf-8", errors="replace"), re.M))
     for name, insns in parse_functions():
+        if name in library:
+            continue
         code = generate(name, insns)
         if code:
             # one file per 0x10000 bytes of address space keeps files small and in address order; wrappers get

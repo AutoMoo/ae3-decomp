@@ -64,7 +64,9 @@ def main():
         if (info & 0xF) == 2 and shndx == text_index and address_of(name) is not None:
             functions.append((name, value, size))
     if not functions:
-        sys.exit("no functions with a known address found in .text")
+        # e.g. a library file none of whose functions has been located in the game yet
+        print(f"{pathlib.Path(sys.argv[1]).name}: no functions with a known address (nothing to compare)")
+        sys.exit(0)
 
     def text_to_retail(offset):
         """Retail address of an offset in this object's .text (inside one of its func_XXXXXXXX), or None."""

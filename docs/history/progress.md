@@ -45,3 +45,6 @@
   All 8,423 matches pass at full length (33.54 %, 5.33 % of code bytes).
 - 2026-12-01: src/auto regenerated from the new split (gen_trivial.py now also accepts wrappers that jump to a
   named function): 3,555 generated functions, +11 overall. 8,434 functions (33.58 %, 5.33 % of code bytes).
+- 2026-12-01: the executable contains zlib 1.2.1 and Lua 5.0 (copyright strings). tools/match_library.py located
+  34 zlib functions (built with -O2); src/lib/zlib-1.2.1 holds the original sources and they build byte-identical.
+  Plus 3 m2c matches among newly split functions. 8,467 functions (33.71 %, 5.56 % of code bytes).
