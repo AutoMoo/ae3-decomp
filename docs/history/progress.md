@@ -66,3 +66,7 @@
   (luaT_typenames, z_errmsg) located and compared in full, and two functions the split had merged
   (luaC_callGCTM, copy_block) split off (25,116 functions). No matched function has an unchecked field. 8,640
   functions (34.40 %, 5.88 % of code bytes).
+- 2026-12-01: the libraries (zlib, Lua, expat) were built with EE GCC 3.2 build 030926, the game itself with
+  040921: they differ in whether an `unsigned char` parameter is truncated again inside the function. With
+  030926 for src/lib (build.compiler) 11 more library functions match and none is lost; for the game code 030926
+  loses 7 and gains none. 5 more callees located, 3 of which match. 8,654 functions (34.46 %, 5.96 % of code bytes).

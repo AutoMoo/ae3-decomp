@@ -8,7 +8,8 @@ Status: the baserom check, the split and per-function comparison work. Linking a
    ignored by git. The first run found about 25,000 functions in `.text` and suggested about 200 file boundaries
    from jump tables in `.rodata`.
 3. Install the compiler (Linux or WSL), see [toolchain.md](toolchain.md): unpack EE GCC 3.2 to
-   `~/ee-toolchains/x040921` (or set `EE_GCC_DIR`). Under WSL on 64-bit Ubuntu it needs
+   `~/ee-toolchains/x040921` (or set `EE_GCC_DIR`), and the 030926 build next to it in `~/ee-toolchains/x030926`
+   (the libraries in `src/lib` name it in their `build.compiler` file). Under WSL on 64-bit Ubuntu it needs
    `sudo dpkg --add-architecture i386 && sudo apt install libc6:i386 libstdc++6:i386 zlib1g:i386`.
 4. `bash tools/build.sh` compiles every C/C++ file under `src/` with `-Os -G0` (override with `CFLAGS`) and runs
    `tools/compare_obj.py` on each object: every function named `func_XXXXXXXX` is compared byte for byte with

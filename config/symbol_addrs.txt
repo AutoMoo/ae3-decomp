@@ -848,3 +848,9 @@ z_errmsg = 0x00723858; // data table, located by tools/infer_callees.py
 luaT_typenames = 0x00726DD8; // data table, located by tools/infer_callees.py
 luaC_callGCTM = 0x003EAB58; // type:func located-only
 copy_block = 0x003D5968; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+gen_bitlen = 0x003D3BE0; // type:func located-only
+bi_windup = 0x003D58F0; // type:func located-only
+hash = 0x003DCE28; // type:func located-only
+freeobj = 0x003EA830; // type:func located-only
+luaM_growaux = 0x003EAE78; // type:func located-only

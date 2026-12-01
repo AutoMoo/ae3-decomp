@@ -24,11 +24,21 @@ fails on Windows drives), and need `-B<lib/gcc-lib/ee/VERSION/> -B<ee/bin/>` to 
 
 **`-Os` reproduces all three exactly** (both builds): the C++ method, the wrapper and the loop, including register
 choice (temporaries counted down from `$t7`), delay-slot filling and the multiply kept inside the loop. Working
-assumption: the game was compiled with `-Os`. Still open: which of the two builds (identical output so far), the `-G`
+assumption: the game was compiled with `-Os`. Which of the two builds: see the library paragraph below (040921 for the game). Still open: the `-G`
 small-data threshold (none of these functions touch globals).
 
 **Byte check:** `func_0021AFB8` (no calls, no globals, so no relocations) compiled with `-Os -G0 -c` gives `.text`
 bytes identical to retail, all 92, with both builds.
+
+**The libraries were built with `3.2-ee-030926`** (2026-12-01). The two builds differ in one place found so far:
+for a parameter of type `unsigned char` (for example Lua's `luaC_link(..., lu_byte tt)`), 040921 truncates it
+again inside the function (`andi a2,a2,0xff`), 030926 trusts the caller, as the library code in the game does. Built with 030926,
+zlib, Lua and expat match 226 functions against 215 with 040921, and every function that matched with 040921 still
+matches. The game's own code is the other way round: built with 030926, nothing new matches and 7 functions stop
+matching, exactly game functions that do truncate a `char` parameter again (`func_001AC6E0`, `func_001E0444`,
+`func_00266F88`, ...). So the game was compiled with 040921 (the default here) and the libraries, linked in as
+prebuilt objects, with 030926 or a compiler that behaves the same. `src/lib/*/build.compiler` names `x030926`; `tools/build.sh` looks it up next to `EE_GCC_DIR`, so both
+builds must be installed side by side in `~/ee-toolchains/`.
 
 Earlier reading, kept for the record: EE GCC 3.2 reproduces retail code exactly; the two builds give the same output so far, and the two functions
 match at different optimisation levels (different source files with different flags, or a slightly different source;

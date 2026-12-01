@@ -27,6 +27,14 @@ while IFS= read -r -d '' file; do
   # A folder can set its own flags in build.flags (e.g. src/lib/zlib-1.2.1 was built with -O2 by the original
   # developers); a folder with its own headers is staged as a whole so "local.h" includes work.
   flags="$FLAGS"; [ -f "$dir/build.flags" ] && flags="$(tr -d '\r\n' < "$dir/build.flags")"
+  # A folder can also name the compiler build in build.compiler (e.g. x030926 for the libraries), looked up next to
+  # EE_GCC_DIR (both builds sit side by side in ~/ee-toolchains).
+  cc="$CC_DIR"; lib="$LIB_DIR"
+  if [ -f "$dir/build.compiler" ]; then
+    cc="$(dirname "$CC_DIR")/$(tr -d '\r\n' < "$dir/build.compiler")"
+    lib="$(ls -d "$cc"/lib/gcc-lib/ee/*/ 2>/dev/null | head -1)"
+    [ -x "$cc/bin/ee-gcc" ] || { echo "compiler not found: $cc (named in $dir/build.compiler)"; status=1; continue; }
+  fi
   if ls "$dir"/*.h >/dev/null 2>&1; then
     sdir="$STAGE/d/$(printf '%s' "$dir" | md5sum | cut -c1-12)"
     [ -d "$sdir" ] || { mkdir -p "$sdir"; cp "$dir"/*.h "$dir"/*.c "$sdir/"; }
@@ -35,7 +43,7 @@ while IFS= read -r -d '' file; do
   fi
   staged="$sdir/$(basename "$file")"
   cp "$file" "$staged"
-  if ! (cd "$sdir" && "$CC_DIR/bin/ee-gcc" -B"$LIB_DIR" -B"$CC_DIR/ee/bin/" $flags -I"$STAGE/include" -I"$STAGE/include/libc" -I. -c -o "$staged.o" "$staged"); then
+  if ! (cd "$sdir" && "$cc/bin/ee-gcc" -B"$lib" -B"$cc/ee/bin/" $flags -I"$STAGE/include" -I"$STAGE/include/libc" -I. -c -o "$staged.o" "$staged"); then
     echo "compile failed: $file"; status=1; continue
   fi
   cp "$staged.o" "$obj"
