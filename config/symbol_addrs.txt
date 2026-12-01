@@ -1054,3 +1054,18 @@ read_numeral = 0x003F4D38; // type:func located-only
 read_string = 0x003F5540; // type:func located-only
 strtod = 0x0042E3A8; // type:func located-only
 _ctype_ = 0x0072A3FF; // data table, located by tools/infer_callees.py
+// Switch cases the split had taken for function starts (jump-table targets with no prologue that nothing calls,
+// right after the function's other cases); tools/symbols.py counts them as part of the function before them.
+jtbl_label_003E9C78 = 0x003E9C78; // type:jtbl_label
+jtbl_label_001650B8 = 0x001650B8; // type:jtbl_label
+jtbl_label_001650C4 = 0x001650C4; // type:jtbl_label
+jtbl_label_001650D0 = 0x001650D0; // type:jtbl_label
+jtbl_label_001650DC = 0x001650DC; // type:jtbl_label
+jtbl_label_0034A614 = 0x0034A614; // type:jtbl_label
+jtbl_label_0034A640 = 0x0034A640; // type:jtbl_label
+jtbl_label_003AD010 = 0x003AD010; // type:jtbl_label
+jtbl_label_003AD068 = 0x003AD068; // type:jtbl_label
+jtbl_label_00485DC8 = 0x00485DC8; // type:jtbl_label
+jtbl_label_00485DDC = 0x00485DDC; // type:jtbl_label
+deflateCopy = 0x003D0100; // type:func zlib-1.2.1
+deflatePrime = 0x003CF860; // type:func zlib-1.2.1

@@ -84,3 +84,7 @@
 - 2026-12-01: include/libc/ctype.h follows the game's newlib-based C library: isspace() etc. are newlib's table
   macros over _ctype_, which is located at 0x0072A3FF (its contents are exactly newlib's class bits). 5 more
   library functions match. 8,872 functions (35.31 %, 6.89 % of code bytes).
+- 2026-12-01: setjmp.h's jmp_buf is 13 128-bit slots (as Lua's lua_longjmp is laid out in the game); Lua's
+  LUA_MINSTACK is 40 in the game (a second marked line in src/lib/lua-5.0); 11 switch cases the split had taken
+  for function starts are declared jtbl_label and counted with their function (tools/symbols.py); deflateCopy and
+  deflatePrime split off. 480 library functions match. 8,883 functions (35.35 %, 6.94 % of code bytes).

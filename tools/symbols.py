@@ -48,6 +48,7 @@ def address_of(name):
 
 _sizes = None
 GLABEL = re.compile(r"^glabel ([A-Za-z_]\w*)\s*$")
+JTBL_BLOCK = re.compile(r"^jlabel jtbl_label_[0-9A-F]+\s*$")
 INSN = re.compile(r"^\s*/\* [0-9A-F]+ ([0-9A-F]{8}) [0-9A-F]{8} \*/")
 
 
@@ -67,19 +68,30 @@ def function_sizes():
     if _sizes is None:
         _sizes = {}
         for path in sources:
-            start, count, inside = None, 0, False
+            start, count, inside, last = None, 0, False, None
+            continuing = False
             for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
                 if GLABEL.match(line):
-                    start, count, inside = None, 0, True
+                    start, count, inside, continuing = None, 0, True, False
+                    continue
+                if JTBL_BLOCK.match(line) and last is not None:
+                    # a switch case the split cut off as a block of its own (declared `type:jtbl_label` in
+                    # config/symbol_addrs.txt): it belongs to the function before it
+                    start, inside, continuing = last, True, True
                     continue
                 m = INSN.match(line)
                 if inside and m:
-                    count += 1
+                    address = int(m.group(1), 16)
                     if start is None:
-                        start = int(m.group(1), 16)
+                        start = address
+                    if continuing:
+                        _sizes[start] = address + 4 - start
+                    else:
+                        count += 1
                 if line.startswith("endlabel"):
-                    if start is not None:
+                    if start is not None and not continuing:
                         _sizes[start] = count * 4
+                        last = start
                     inside = False
         if sources:
             cache.parent.mkdir(exist_ok=True)

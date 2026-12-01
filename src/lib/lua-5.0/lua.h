@@ -71,7 +71,9 @@ typedef int (*lua_Chunkwriter) (lua_State *L, const void* p,
 
 
 /* minimum Lua stack available to a C function */
-#define LUA_MINSTACK	20
+/* ae3-decomp: 40 in the game, not the release's 20 (its stack_init allocates 2*40+5 slots and gives the first
+** C function 40); with this line 4 more functions are identical to the game's and none is lost. */
+#define LUA_MINSTACK	40
 
 
 /*

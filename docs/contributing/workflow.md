@@ -42,7 +42,8 @@ and lists the game functions it matches. Matched libraries go into `src/lib/<nam
 included by other files (expat's `xmltok_impl.c`), and their names into `config/symbol_addrs.txt`.
 `include/libc/` holds minimal standard headers for this (the compiler ships without any). They follow the game's C
 library where that shows in the code: it is newlib-based, so `ctype.h` has newlib's table macros (`isspace(c)` reads
-`(_ctype_ + 1)[c]`; the table at `0x0072A3FF` has exactly newlib's values). Fields that refer to the library's own
+`(_ctype_ + 1)[c]`; the table at `0x0072A3FF` has exactly newlib's values). `setjmp.h`'s `jmp_buf` is 13 128-bit slots, as
+the game's code lays it out (the EE's registers are 128 bits wide). Fields that refer to the library's own
 data tables are reported as "unresolved" until those tables are mapped to their game addresses.
 
 Unresolved fields can often be checked after all:
@@ -63,11 +64,16 @@ Unresolved fields can often be checked after all:
   function as "not matched yet (located only)" and counts it only if it matches. Run it again after each build until
   it locates nothing new. If it reports "not a function start" for an address that starts with a function prologue,
   the split merged that function into the one before it: add the name there by hand and re-split.
+  The other way round also happens: a `switch` case that the split took for a function start (`jlabel func_...` in
+  the split, no prologue, nothing calls it) shortens the function it belongs to. Declare it
+  `jtbl_label_XXXXXXXX = 0xXXXXXXXX; // type:jtbl_label` in `config/symbol_addrs.txt`; `tools/symbols.py` then counts
+  it as part of the function before it. (Tables of function pointers, as in expat, also show as `jlabel func_`; those
+  are real functions.)
 - The same tool locates data defined in another file (for example Lua's `luaT_typenames`, used from `lapi.c`) from
   the game's `%hi`/`%lo` instructions. When the file that defines a named table is built, `tools/compare_obj.py`
   compares the whole table with the game ("data, N bytes: same as retail"), so a located table is checked too.
 
-As of 2026-12-01 this located 190 library functions and 3 data tables, and every field of every matched library
+As of 2026-12-01 this located 194 library functions and 4 data tables, and every field of every matched library
 function is checked.
 
 A match of a very small library function whose only distinguishing field is unresolved (for example a 24-byte

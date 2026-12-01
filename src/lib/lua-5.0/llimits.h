@@ -114,7 +114,7 @@ typedef LUA_UACNUMBER l_uacNumber;
 ** type for virtual-machine instructions
 ** must be an unsigned with (at least) 4 bytes (see details in lopcodes.h)
 */
-/* ae3-decomp: the one change from the Lua 5.0 release. In the game, Instruction is 32 bits wide (EE GCC's
+/* ae3-decomp: changed from the Lua 5.0 release (see README.md). In the game, Instruction is 32 bits wide (EE GCC's
 ** `unsigned long` is 64): with this line, 24 more functions are identical to the game's and none is lost. */
 typedef unsigned int Instruction;
 
