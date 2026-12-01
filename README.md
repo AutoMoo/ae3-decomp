@@ -47,7 +47,7 @@ binaries.
 
 ## Related projects
 
-- [reape3](https://github.com/Open-Ape/reape3): the Ape Escape 3 PC port (static recompilation), also part of Open-Ape.
+- reape3: the Ape Escape 3 PC port (static recompilation), also part of Open-Ape; not public yet.
 - Inspired by [OpenRAC](https://github.com/OpenRAC), whose Ratchet & Clank decompilation shows how a project like
   this can be organised.
 
