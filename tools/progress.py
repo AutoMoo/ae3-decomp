@@ -9,43 +9,20 @@ and the share of code bytes. Run tools/build.sh first so build/matched.txt is cu
 """
 import json
 import pathlib
-import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from symbols import address_of  # noqa: E402
-
-GLABEL = re.compile(r"^glabel ([A-Za-z_]\w*)\s*$")
-ENDLABEL = re.compile(r"^endlabel ([A-Za-z_]\w*)\s*$")
-INSN = re.compile(r"^\s*/\* [0-9A-F]+ ([0-9A-F]{8}) [0-9A-F]{8} \*/")
-
+from symbols import address_of, function_sizes  # noqa: E402
 
 def functions():
     """address -> size in bytes, from the split assembly (functions are counted by address, so a function counts
-    once whether it is called func_XXXXXXXX or has a real name)."""
-    sizes = {}
-    asm = ROOT / "asm"
-    if not asm.exists():
+    once whether it is called func_XXXXXXXX or has a real name). The same table as compare_obj.py uses
+    (tools/symbols.py: switch cases declared jtbl_label count with their function, functions in expat's handler
+    tables count as functions)."""
+    if not (ROOT / "asm").exists():
         sys.exit("asm/ not found: run `python3 -m splat split config/SCUS_975.01.yaml` first")
-    for path in sorted(asm.glob("*.s")):
-        current, count, start = None, 0, None
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-            m = GLABEL.match(line)
-            if m:
-                current, count, start = m.group(1), 0, None
-                continue
-            m = INSN.match(line)
-            if current and m:
-                count += 1
-                if start is None:
-                    start = int(m.group(1), 16)
-            m = ENDLABEL.match(line)
-            if m and current:
-                if start is not None:
-                    sizes[start] = count * 4
-                current = None
-    return sizes
+    return dict(function_sizes())
 
 
 def matched():

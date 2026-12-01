@@ -1,6 +1,7 @@
-/* expat_config.h for a little-endian MIPS target, with expat's default configure options. */
+/* expat_config.h for a little-endian MIPS target, with expat's default configure options except XML_DTD: the game's
+ * expat was built without DTD support (its parser structure is one pointer smaller, XML_N_STATES 3 instead of 4;
+ * with XML_DTD left out, 3 more functions are identical to the game's and none is lost). */
 #define BYTEORDER 1234
 #define HAVE_MEMMOVE 1
 #define XML_NS 1
-#define XML_DTD 1
 #define XML_CONTEXT_BYTES 1024

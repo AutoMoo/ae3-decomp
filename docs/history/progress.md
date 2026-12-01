@@ -92,3 +92,8 @@
   has a function returning it (marked additions; named D_0072C600 and func_003EAF48). The counter is read through
   $gp, so Lua was built with -G4. The game's own realloc located (0x00101618). 483 library functions match.
   8,886 functions (35.36 %, 6.95 % of code bytes).
+- 2026-12-01: the game's expat was built without XML_DTD (its parser structure is one pointer smaller): every
+  located expat function that differed matches, none lost; 21 more expat functions located (82 in all), 2 merged
+  starts split off. tools/symbols.py counts expat's table functions (jlabel in the split) as functions, and
+  tools/progress.py now uses that same table. 8 fields in 4 expat functions stay unresolved (see
+  docs/contributing/workflow.md). 8,902 / 25,138 functions (35.41 %, 7.04 % of code bytes).

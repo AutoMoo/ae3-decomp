@@ -1072,3 +1072,31 @@ deflateCopy = 0x003D0100; // type:func zlib-1.2.1
 deflatePrime = 0x003CF860; // type:func zlib-1.2.1
 // Located from the instructions of matched functions (tools/infer_callees.py).
 realloc = 0x00101618; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+parserCreate = 0x003D6390; // type:func located-only
+XML_ParserFree = 0x003D6B78; // type:func located-only
+reportDefault = 0x003DBA18; // type:func located-only
+setContext = 0x003DC338; // type:func located-only
+XmlUtf8Encode = 0x003E47F8; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+parserInit = 0x003D65A0; // type:func located-only
+addBinding = 0x003D9218; // type:func located-only
+dtdCreate = 0x003DC668; // type:func located-only
+dtdDestroy = 0x003DC820; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+XmlPrologStateInit = 0x003DF718; // type:func located-only
+XmlInitEncoding = 0x003E52E8; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+initUpdatePosition = 0x003E4170; // type:func located-only
+initScanProlog = 0x003E5278; // type:func located-only
+initScanContent = 0x003E52B0; // type:func located-only
+prologInitProcessor = 0x003D9AE0; // type:func located-only
+prolog0 = 0x003DDD70; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+initializeEncoding = 0x003D9738; // type:func located-only
+prologProcessor = 0x003D9B68; // type:func located-only
+initScan = 0x003E4FF8; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+doProlog = 0x003D9BE8; // type:func located-only
+// Located from the instructions of matched functions (tools/infer_callees.py).
+normal_updatePosition = 0x003E35D8; // type:func located-only

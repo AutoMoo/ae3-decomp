@@ -3,7 +3,10 @@
 The game contains expat 1.95.8, the XML parser (the version string `expat_1.95.8` and `xmlparse.c` are in the
 executable). These are the unmodified library sources from the official libexpat repository
 (github.com/libexpat/libexpat, tag `R_1_95_8`, `expat/lib`), under the MIT license (see `COPYING`), plus an
-`expat_config.h` with expat's default options for a little-endian target (written for this project).
+`expat_config.h` with expat's default options for a little-endian target (written for this project), except
+`XML_DTD`: the game's expat was built without DTD support. Its parser structure is one pointer smaller
+(`XML_N_STATES` 3, not 4), and with `XML_DTD` left out every located expat function that differed before matches
+and none is lost.
 Compiled with EE GCC 3.2 and `-O2 -G0 -DHAVE_EXPAT_CONFIG_H` (`build.flags`), the functions listed in
 `config/symbol_addrs.txt` as expat are byte-identical to the game's (found with `tools/match_library.py`, all within
 one block of the executable, checked by `tools/build.sh`). `xmltok_impl.c` and `xmltok_ns.c` are included by

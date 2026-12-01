@@ -73,8 +73,11 @@ Unresolved fields can often be checked after all:
   the game's `%hi`/`%lo` instructions. When the file that defines a named table is built, `tools/compare_obj.py`
   compares the whole table with the game ("data, N bytes: same as retail"), so a located table is checked too.
 
-As of 2026-12-01 this located 194 library functions and 4 data tables, and every field of every matched library
-function is checked.
+As of 2026-12-01 this located 216 library functions and 4 data tables. Every field of every matched function is
+checked except 8, in 4 expat functions: `parserCreate` calls the same encoding getter (`0x003E5258`, the non-namespace
+one) on both its namespace and non-namespace paths, unlike the release, so neither name can be placed there; and
+`initUpdatePosition`, `initScanProlog` and `initScanContent` point into expat's encoding structures, which hold
+pointers to functions not all located yet.
 
 A match of a very small library function whose only distinguishing field is unresolved (for example a 24-byte
 function that just calls a static helper) can be a coincidence: zlib's `gzopen` matched Lua's `expr` that way and was

@@ -47,7 +47,9 @@ def address_of(name):
 
 
 _sizes = None
-GLABEL = re.compile(r"^glabel ([A-Za-z_]\w*)\s*$")
+# A function starts at `glabel name`, or at `jlabel name` when the split also found its address in a table (expat's
+# tables of handler functions): such a block is a function too, unless it is a switch case declared jtbl_label_*.
+GLABEL = re.compile(r"^(?:glabel|jlabel) (?!jtbl_label_)([A-Za-z_]\w*)\s*$")
 JTBL_BLOCK = re.compile(r"^jlabel jtbl_label_[0-9A-F]+\s*$")
 INSN = re.compile(r"^\s*/\* [0-9A-F]+ ([0-9A-F]{8}) [0-9A-F]{8} \*/")
 
