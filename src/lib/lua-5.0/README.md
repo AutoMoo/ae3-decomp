@@ -1,0 +1,10 @@
+# Lua 5.0
+
+The game contains Lua 5.0 (its "Lua 5.0 Copyright (C) 1994-2003 Tecgraf, PUC-Rio" banner is in the executable). These
+are the unmodified core sources of the official Lua 5.0 release (lua.org, `lua-5.0.tar.gz`; `src/*.c`, `src/*.h` and
+`include/*.h` in one folder), under the MIT license (see `COPYRIGHT`). Compiled with EE GCC 3.2 and `-O2 -G0`
+(`build.flags`), the functions listed in `config/symbol_addrs.txt` as Lua are byte-identical to the game's (found with
+`tools/match_library.py`, all within one block of the executable, checked by `tools/build.sh`).
+
+Left out: `ltests.c` (internal tests) and the standard libraries in `src/lib`, which did not match the game (it most
+likely uses its own bindings instead).

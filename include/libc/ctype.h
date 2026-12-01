@@ -1,0 +1,8 @@
+/* Minimal C library header (see stddef.h). Declared as functions; if the game's C library used table-based
+ * macros instead, code calling these will not match until that is reproduced. */
+#ifndef _CTYPE_H
+#define _CTYPE_H
+int isalnum(int); int isalpha(int); int iscntrl(int); int isdigit(int); int isgraph(int); int islower(int);
+int isprint(int); int ispunct(int); int isspace(int); int isupper(int); int isxdigit(int);
+int tolower(int); int toupper(int);
+#endif

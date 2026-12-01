@@ -13,20 +13,20 @@ Measured from the split (25,114 functions) and the 466 Sony SDK functions identi
 |---|---|---|---|
 | `0x00100000`-`0x003C4A78` | 12,066 | 2.8 MB | Game code (first part); also some small helpers copied from SDK headers |
 | `0x003C4A78`-`0x003C6D9C` | 49 | 9 KB | Sony SDK: `libscf` (system settings), `libcdvd` (disc access) |
-| `0x003C6D9C`-`0x00403C10` | 1,032 | 239 KB | Partly identified: zlib 1.2.1 at about `0x003CF2C8`-`0x003ED3C0` (built with `-O2`, see `src/lib/zlib-1.2.1`); the rest not yet. Contains the only 96 functions that use small data (`$gp`, `0x003D9BE8`-`0x00403BA8`), so it was compiled separately from the game, most likely middleware or a library outside the symbol database |
+| `0x003C6D9C`-`0x00403C10` | 1,032 | 239 KB | Partly identified: zlib 1.2.1 at about `0x003CF2C8`-`0x003D62E4` and the Lua 5.0 core at `0x003E56A8`-`0x003F4988` (both built with `-O2`, see `src/lib/`); the rest not yet. Contains the only 96 functions that use small data (`$gp`, `0x003D9BE8`-`0x00403BA8`), so it was compiled separately from the game, most likely middleware or a library outside the symbol database |
 | `0x00403C10`-`0x00441ED0` | 1,243 | 246 KB | Sony SDK libraries, in link order: `libgraph`, `libpad2`, `libvib`, `libvu0`, `libdbc`, `libspu2m`, `libmpeg`, `libipu`, `libdma`, `libmc`, `libm`, `libgcc`, `libc`, `libkernl` |
 | `0x00441ED0`-`0x00628258` | 10,724 | 1.9 MB | More code after the libraries; not SDK. Most likely the rest of the game, linked as a second group |
 
 The range ends above are where identified functions end; a region boundary may move as more of the unidentified
 code is understood.
 
-The executable also contains Lua 5.0 (its copyright banner and `lua_getinfo` are in the data); where its code is
-has not been worked out yet.
+The game runs part of its logic in Lua 5.0 scripts: the Lua core is linked in, while Lua's own standard libraries
+(`src/lib` of the Lua release) did not match, so the game most likely uses its own bindings.
 
 ## How the names were found
 
 - Sony SDK and C library functions: code hash against PS2Recomp's symbol database; ambiguous names and matches under
   64 bytes are not used (see `docs/contributing/style.md`).
-- Open-source libraries the game contains (zlib 1.2.1): `tools/match_library.py` compiles the original source and
+- Open-source libraries the game contains (zlib 1.2.1, Lua 5.0): `tools/match_library.py` compiles the original source and
   finds each function in the game; the matches are built from that source in `src/lib/`.
 - Everything else keeps its address name (`func_XXXXXXXX`) until someone works out what it does.

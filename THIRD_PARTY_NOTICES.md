@@ -13,3 +13,5 @@
   sce-symbol-scanner). The database is read from a PS2Recomp checkout and is not part of this repository.
 - [zlib](https://github.com/madler/zlib) 1.2.1 by Jean-loup Gailly and Mark Adler (zlib license, notice in
   `src/lib/zlib-1.2.1/zlib.h`): the unmodified library sources, because the game contains this version.
+- [Lua](https://www.lua.org) 5.0 by Tecgraf, PUC-Rio (MIT license, see `src/lib/lua-5.0/COPYRIGHT`): the unmodified
+  core sources, because the game contains this version.

@@ -48,3 +48,6 @@
 - 2026-12-01: the executable contains zlib 1.2.1 and Lua 5.0 (copyright strings). tools/match_library.py located
   34 zlib functions (built with -O2); src/lib/zlib-1.2.1 holds the original sources and they build byte-identical.
   Plus 3 m2c matches among newly split functions. 8,467 functions (33.71 %, 5.56 % of code bytes).
+- 2026-12-01: Lua 5.0 core from its original source: 122 functions (all -O2), in one block at 0x3E56A8-0x3F4988;
+  Lua's standard libraries did not match. zlib's gzopen was a false match (same bytes as Lua's expr, its only
+  distinguishing field unresolved) and was removed. 8,561 functions (34.09 %, 5.78 % of code bytes).

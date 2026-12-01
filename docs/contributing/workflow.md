@@ -41,3 +41,9 @@ and lists the game functions it matches. Matched libraries go into `src/lib/<nam
 `build.flags` file for their flags (zlib: `-O2 -G0`), and their names into `config/symbol_addrs.txt`.
 `include/libc/` holds minimal standard headers for this (the compiler ships without any). Fields that refer to the
 library's own data tables are reported as "unresolved" until those tables are mapped to their game addresses.
+
+A match of a very small library function whose only distinguishing field is unresolved (for example a 24-byte
+function that just calls a static helper) can be a coincidence: zlib's `gzopen` matched Lua's `expr` that way and was
+removed. Keep library matches only inside that library's block of the executable. As of 2026-12-01, 98 matched
+functions contain unresolved fields; 5 of them are 32 bytes or smaller (`f_call`, `luaX_error`, `expr`, `zError`,
+`zcalloc`) and are kept because each lies inside its library's block next to fully checked functions.

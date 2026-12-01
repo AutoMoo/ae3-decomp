@@ -15,6 +15,9 @@ double strtod(const char *, char **);
 char *getenv(const char *);
 int system(const char *);
 int abs(int);
+int rand(void);
+void srand(unsigned int);
+#define RAND_MAX 2147483647
 #define EXIT_SUCCESS 0
 #define EXIT_FAILURE 1
 #endif

@@ -14,14 +14,6 @@ void *func_003E5268(void) {
     return D_00726208;
 }
 
-int func_003E6E50(char *p) {
-    return *(int *)(p + 60);
-}
-
 unsigned char func_003E6E58(char *p) {
     return *(unsigned char *)(p + 48);
-}
-
-int func_003E6E60(char *p) {
-    return *(int *)(p + 52);
 }
