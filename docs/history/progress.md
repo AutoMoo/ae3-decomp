@@ -22,3 +22,5 @@
   broke calls with fewer arguments): +666. 7,955 functions (31.75 %, 4.45 % of code bytes); 10,916 relocated fields.
 - 2026-11-30: tools/fix_stack_locals.py declares the stack buffer m2c refers to as `sp` (size read from the original
   prologue): +97. 8,052 functions (32.14 %, 4.59 % of code bytes).
+- 2026-11-30: first pass over functions of 31-100 instructions (3,011): 131 m2c drafts match as written, 34 more with
+  the stack buffer. 8,217 functions (32.80 %, 5.11 % of code bytes).
