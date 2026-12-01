@@ -65,7 +65,7 @@ Unresolved fields can often be checked after all:
   the game's `%hi`/`%lo` instructions. When the file that defines a named table is built, `tools/compare_obj.py`
   compares the whole table with the game ("data, N bytes: same as retail"), so a located table is checked too.
 
-As of 2026-12-01 this located 173 library functions and 3 data tables, and every field of every matched library
+As of 2026-12-01 this located 190 library functions and 3 data tables, and every field of every matched library
 function is checked.
 
 A match of a very small library function whose only distinguishing field is unresolved (for example a 24-byte

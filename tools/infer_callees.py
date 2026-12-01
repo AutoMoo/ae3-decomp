@@ -139,8 +139,11 @@ def main():
             continue
         target = next(iter(ts))
         if kinds[name] == "data" and target < TEXT_END:
-            print(f"{name}: 0x{target:08X} is not in the data sections, not used")
-            continue
+            if target in starts:  # an external function whose address is taken (e.g. zlib's zcfree)
+                kinds[name] = "func"
+            else:
+                print(f"{name}: 0x{target:08X} is not in the data sections, not used")
+                continue
         if kinds[name] == "func" and target not in starts:
             print(f"{name}: 0x{target:08X} is not a function start, not used")
             continue

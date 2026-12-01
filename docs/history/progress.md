@@ -75,3 +75,9 @@
   and 5 more function starts the split had merged come to light. infer_callees.py also locates functions whose
   address is taken (%hi/%lo, e.g. &callallgcTM). Lua's standard libraries still do not match. 416 library
   functions match. 8,826 functions (35.13 %, 6.52 % of code bytes).
+- 2026-12-01: Lua's Instruction type is 32 bits in the game (unsigned int instead of the release's unsigned long,
+  which is 64 bits with EE GCC): the one changed line in src/lib/lua-5.0, marked in llimits.h; 24 more Lua
+  functions match, none lost. 5 more merged functions split off (found inside longer located functions: resume,
+  lua_resume, lua_getupvalue, deflateSetDictionary, ...), zlib's inflate found, external functions whose address
+  is taken located (zcfree; the game supplies its own free). 8 more Sg2 functions named from their asserts
+  (sh_alloc, slot_on_se, ...). 464 library functions match. 8,867 functions (35.29 %, 6.81 % of code bytes).
