@@ -26,3 +26,5 @@
   the stack buffer. 8,217 functions (32.80 %, 5.11 % of code bytes).
 - 2026-11-30: m2c_batch adds the brackets m2c leaves out of calls through function-pointer variables
   (`**p(x)` -> `(**p)(x)`): +20. 8,237 functions (32.88 %, 5.13 % of code bytes).
+- 2026-11-30: decomp-permuter on the 100 closest near misses (1-2 words off), 40 s each: 37 perfect scores, 36
+  confirmed by build.sh (one had a different global). 8,273 functions (33.02 %, 5.15 % of code bytes).

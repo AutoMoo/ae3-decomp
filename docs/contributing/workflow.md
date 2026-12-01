@@ -15,3 +15,13 @@
 `bash tools/build.sh build/m2c_out` checks them all. Drafts that match go to `src/m2c/<first 4 address digits>/`,
 one file per function; they still use m2c's placeholder names and types (`M2C_FIELD`, `arg0`, `temp_v0`), which are
 cleaned up by hand later.
+
+## Near misses: decomp-permuter
+
+Drafts that compile but differ slightly can be searched with
+[decomp-permuter](https://github.com/simonlindholm/decomp-permuter) (in Linux / WSL; it needs `toml`, `Levenshtein`
+and a MIPS objdump: `sudo apt install python3-toml python3-levenshtein binutils-mips-linux-gnu`):
+`python3 tools/permute_setup.py <list> <draft dir> build/permjobs`, then
+`bash tools/permute_run.sh build/permjobs [seconds per function] [threads]`, then
+`python3 tools/permute_collect.py build/permjobs build/permout` and `bash tools/build.sh build/permout`.
+The permuter ignores which symbol a relocation points to, so only what build.sh reports OK counts.
