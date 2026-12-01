@@ -20,3 +20,5 @@
   wrong registers): +784 matches. 7,289 functions (29.09 %, 3.96 % of code bytes); 8,991 relocated fields, 0 unresolved.
 - 2026-11-30: m2c_batch --no-prototypes declares callees without parameter lists (one shared prototype per chunk
   broke calls with fewer arguments): +666. 7,955 functions (31.75 %, 4.45 % of code bytes); 10,916 relocated fields.
+- 2026-11-30: tools/fix_stack_locals.py declares the stack buffer m2c refers to as `sp` (size read from the original
+  prologue): +97. 8,052 functions (32.14 %, 4.59 % of code bytes).
