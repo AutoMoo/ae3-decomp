@@ -46,7 +46,7 @@ def canon(entry):
         return asm
     if reloc.startswith("26 "):
         return asm.split(" ")[0] + " " + reloc
-    return re.sub(r"(-?0x[0-9a-f]+|-?\d+)(?=\(|$)", "@" + reloc, asm, count=1)
+    return re.sub(r"(-?0x[0-9a-f]+|-?\d+)(?=\(|$)", "@" + reloc.replace(" ", ":"), asm, count=1)
 
 
 def main():

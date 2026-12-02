@@ -46,8 +46,8 @@ The permuter ignores which symbol a relocation points to, so only what build.sh 
 
 `bash tools/check_one.sh <file.c> --diff` compiles one file in its own temporary folder (several can run at once,
 next to tools/build.sh) and shows each differing function next to the retail code (`tools/diff_func.py`). Most m2c
-drafts that are 1-2 instructions off fail for one of a few reasons (182 of 219 such functions were fixed this way on
-2026-12-02):
+drafts that are 1-2 instructions off fail for one of a few reasons (on 2026-12-02, 1,048 of 1,136 such functions
+were fixed this way; `tools/near_scan.py` lists them from the compiled drafts):
 
 - **Calls through function pointers.** m2c types every function pointer as returning `int`. GCC loads the target
   into `v0` for a pointer that returns a value and into `t7` for one that returns `void`: retail `lw t7,N(t7);
@@ -62,11 +62,22 @@ drafts that are 1-2 instructions off fail for one of a few reasons (182 of 219 s
   {}` (a larger frame adds an unused local array: a compiled-out debug print).
 - **Operand order.** When retail adds base and index the other way round, an explicit `(u8 *)p + (i << n)` or a
   separate element-pointer temp can flip it.
+- **Other argument kinds.** `por aN,zero,aM` is a 128-bit move (the parameter is `s128`); a constant retail puts in
+  `$f12` (`mtc1 zero,$f12`) means the callee takes an `f32` there. m2c's undeclared `sp` / `sp0` is usually the
+  address of a local (`s128 v = f(); g(&v);`) or a local array of the frame's size.
+- **Store order and types.** m2c may list stores in emitted order with the targets swapped: reorder the statements.
+  Type-based aliasing also moves loads and stores: reading a field as `void *` instead of `s32` lets it move past an
+  `s32` store.
+- **Control-flow forms.** A ternary min/max can compile to a different compare than retail's `movn`
+  (`v = K; if (x < K) v = x;` instead); structured `for` loops with array indexing instead of m2c's `goto` loops; a
+  `ret` variable instead of a tail call.
 
 Still open: chained loads where retail uses two temporaries (`lw t6,8(a0); lw t7,24(t6)`) and the C reuses one
 (`t7`), about 30 functions (getters and vtable thunks around 0x003A6000 and 0x0061A000). Typed structs, temps,
-inline helpers and compiling as C++ (also as a member function) did not change the allocation. Empty functions that
-only save `ra` in a frame (e.g. `func_00100088`) are crtstuff assembly stubs.
+inline helpers and compiling as C++ (also as a member function) did not change the allocation. Also open: a
+branch-likely (`bnezl`) in retail where the C gives a plain `bnez` with the same delay-slot instruction, and single
+scheduling swaps of two independent instructions. Empty functions that only save `ra` in a frame (e.g.
+`func_00100088`) are crtstuff assembly stubs, and `func_00100388` is a kernel syscall stub (`li v1,35; syscall`).
 
 ## Open-source libraries inside the game
 

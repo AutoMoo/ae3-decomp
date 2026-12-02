@@ -118,3 +118,8 @@
   docs/contributing/workflow.md): 182 of 219 functions that were 1-2 instructions off. The most common cause, calls
   through function pointers m2c types as returning int when they return void, was then applied to every draft with
   such a call: 710 more. 10,490 functions (41.65 %, 9.23 % of code bytes).
+- 2026-12-02: tools/near_scan.py lists unmatched functions whose compiled draft has the retail size, by the number of
+  instructions that differ. Fixed by hand: 471 of 493 that were 0-1 instructions off and 395 of 424 that were 2 off
+  (new patterns in docs/contributing/workflow.md), plus 5 forwarded-argument fixes and 1 more permuter result.
+  The three-PC permuter batch (1,472 functions) found 19 perfect scores; most of its queue was matched by hand
+  first. 11,358 functions (45.10 %, 10.71 % of code bytes).
