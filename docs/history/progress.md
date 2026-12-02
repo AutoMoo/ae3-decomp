@@ -110,3 +110,7 @@
   and checked by demangling; see docs/game/cpp-classes.md). Re-drafting all unmatched game functions under 1 KB
   with four more m2c option sets: 24 new matches, the same 24 with every option set. 8,998 functions (35.73 %,
   7.55 % of code bytes).
+- 2026-12-01: `s128` defined in include/common.h: its absence had made almost every draft of the day's passes fail to
+  compile; those passes were rebuilt. m2c drafts of the 7,853 unmatched functions no pass had drafted yet: 517 new
+  matches (25 of them with the stack buffer); the rebuilt option-set passes: 65 more. decomp-permuter on 240 more
+  near misses: 20 perfect scores, 19 confirmed. 9,599 functions (38.12 %, 7.98 % of code bytes).
