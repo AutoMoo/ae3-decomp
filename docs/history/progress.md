@@ -106,3 +106,7 @@
   two loads in OP_DIV; the game reads the divisor first (a marked change in lvm.c). Arith located from its call.
   compare_obj.py --unresolved lists the open fields of each function. 575 library functions match. 8,974
   functions (35.63 %, 7.55 % of code bytes).
+- 2026-12-01: 54 game functions named from the __PRETTY_FUNCTION__ signature each passes (mangled with the EE g++
+  and checked by demangling; see docs/game/cpp-classes.md). Re-drafting all unmatched game functions under 1 KB
+  with four more m2c option sets: 24 new matches, the same 24 with every option set. 8,998 functions (35.73 %,
+  7.55 % of code bytes).

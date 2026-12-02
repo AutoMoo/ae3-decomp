@@ -1181,3 +1181,114 @@ getElementType = 0x003DDCC0; // type:func located-only
 build_node = 0x003DDAD8; // type:func located-only
 // Located from the instructions of matched functions (tools/infer_callees.py).
 Arith = 0x003F1AD8; // type:func located-only
+// Game functions named from the __PRETTY_FUNCTION__ string each passes (only signatures that exactly one function
+// references; constructors and anonymous-namespace functions left out). Mangled with the EE g++ itself and
+// checked by demangling back to the string. The readable signature is on the comment line above each entry.
+// void castKeeper::init()
+_ZN10castKeeper4initEv = 0x0011666C; // type:func
+// static void Preference::initialize()
+_ZN10Preference10initializeEv = 0x00159C40; // type:func
+// void ClutAnimation::initialize(const char*, bool, bool)
+_ZN13ClutAnimation10initializeEPKcbb = 0x0017CEB0; // type:func
+// static void enemy::System::loadAnimSequence()
+_ZN5enemy6System16loadAnimSequenceEv = 0x00189CB4; // type:func
+// void enemy::zak_srb_nrm::BaseProcess::initialize(Entity*, const simd::Octaword&, const simd::Octaword&, const simd::Vector&, const simd::Vector&, const simd::Vector&)
+_ZN5enemy11zak_srb_nrm11BaseProcess10initializeEP6EntityRKN4simd8OctawordES7_RKNS4_6VectorESA_SA_ = 0x001A7B14; // type:func
+// bool CdvdFile::initialize(const char*)
+_ZN8CdvdFile10initializeEPKc = 0x001D8BCC; // type:func
+// void FileSystem::cacheFile()
+_ZN10FileSystem9cacheFileEv = 0x001DA1E8; // type:func
+// bool FileControl_default::initializeSifCmd(int, int, int, int)
+_ZN19FileControl_default16initializeSifCmdEiiii = 0x001DD170; // type:func
+// virtual void* MemoryManagerFileBufferAllocator::alloc(int, const char*)
+_ZN32MemoryManagerFileBufferAllocator5allocEiPKc = 0x001DD674; // type:func
+// void FrontFntPkt::OnInit()
+_ZN11FrontFntPkt6OnInitEv = 0x001E26D4; // type:func
+// void NavGraph::load(const void*)
+_ZN8NavGraph4loadEPKv = 0x0021D46C; // type:func
+// void NavGraph::dispErrNavigation(simd::Vector, simd::Vector)
+_ZN8NavGraph17dispErrNavigationEN4simd6VectorES1_ = 0x0021E974; // type:func
+// void StatusMarshaler::apply()
+_ZN15StatusMarshaler5applyEv = 0x00237C90; // type:func
+// void AABBTreeImpl::resize(unsigned int)
+_ZN12AABBTreeImpl6resizeEj = 0x00239978; // type:func
+// void AnimBlender::getMotion(I3mPosture_s*, float, float, float, int)
+_ZN11AnimBlender9getMotionEP12I3mPosture_sfffi = 0x0023B0C8; // type:func
+// void AnimBlender::getMotion(I3mPosture_s*, int)
+_ZN11AnimBlender9getMotionEP12I3mPosture_si = 0x0023B278; // type:func
+// void Animator::LodHndl::reserveModelMtxArray(int)
+_ZN8Animator7LodHndl20reserveModelMtxArrayEi = 0x0023B4BC; // type:func
+// void Animator::reservePostureArray(int)
+_ZN8Animator19reservePostureArrayEi = 0x0023BF84; // type:func
+// void Animator::reserveLocalMtxArray(int)
+_ZN8Animator20reserveLocalMtxArrayEi = 0x0023C034; // type:func
+// void Animator::reserveModelMtxArray(int)
+_ZN8Animator20reserveModelMtxArrayEi = 0x0023C0E4; // type:func
+// I3mPosture_s* Animator::getPosture()
+_ZN8Animator10getPostureEv = 0x0023CB5C; // type:func
+// int Animator::checkAnim(int, int, bool)
+_ZN8Animator9checkAnimEiib = 0x0023D210; // type:func
+// void Animator::NodeSet::reserve(int)
+_ZN8Animator7NodeSet7reserveEi = 0x0023D390; // type:func
+// void Animator::NodeSet::createBasicLocalTransform()
+_ZN8Animator7NodeSet25createBasicLocalTransformEv = 0x0023D788; // type:func
+// void Animator::NodeSet::createHistory()
+_ZN8Animator7NodeSet13createHistoryEv = 0x0023D7F0; // type:func
+// void ClutBlender::initialize(const char*, bool)
+_ZN11ClutBlender10initializeEPKcb = 0x0023F9F8; // type:func
+// static void DbgDraw::initialize()
+_ZN7DbgDraw10initializeEv = 0x002477E4; // type:func
+// bool DemoStream::initialize(const char*, bool)
+_ZN10DemoStream10initializeEPKcb = 0x0024BC48; // type:func
+// void DemoStream::allocateBuffer()
+_ZN10DemoStream14allocateBufferEv = 0x0024BDC8; // type:func
+// virtual void* FileReadDefaultAllocator::doalloc(int, const char*)
+_ZN24FileReadDefaultAllocator7doallocEiPKc = 0x0024D438; // type:func
+// static void I3dManager::initialize()
+_ZN10I3dManager10initializeEv = 0x0025372C; // type:func
+// void RemoraObjectImpl::updateAnim()
+_ZN16RemoraObjectImpl10updateAnimEv = 0x0026947C; // type:func
+// void PlayStatusBackup::_restore(bool)
+_ZN16PlayStatusBackup8_restoreEb = 0x00271990; // type:func
+// static void* TexDb::createTM2(int, int, int, bool)
+_ZN5TexDb9createTM2Eiiib = 0x0028AB1C; // type:func
+// virtual void* MemoryManagerExdbAllocator::alloc(int, const char*)
+_ZN26MemoryManagerExdbAllocator5allocEiPKc = 0x002BA134; // type:func
+// bool IpicStream::initialize(const char*, bool)
+_ZN10IpicStream10initializeEPKcb = 0x003189CC; // type:func
+// void IpicStream::allocateBuffer()
+_ZN10IpicStream14allocateBufferEv = 0x00318B20; // type:func
+// bool Ipicture::initialize(int, int)
+_ZN8Ipicture10initializeEii = 0x00319880; // type:func
+// void Mpeg2Stream::initialize(const char*, int, int, bool)
+_ZN11Mpeg2Stream10initializeEPKciib = 0x00319F38; // type:func
+// static void MovieSystem::initialize()
+_ZN11MovieSystem10initializeEv = 0x0031A408; // type:func
+// void Tim2::initialize(int, int, const char*)
+_ZN4Tim210initializeEiiPKc = 0x0031AABC; // type:func
+// void Tim2::initialize2(int, int, const char*)
+_ZN4Tim211initialize2EiiPKc = 0x0031AB68; // type:func
+// static void SoundStream::init()
+_ZN11SoundStream4initEv = 0x0035D788; // type:func
+// static void SoundSys::load2spu(const char*, unsigned int)
+_ZN8SoundSys8load2spuEPKcj = 0x0035F5A0; // type:func
+// HBGM Sound::BGM__LoadByExdb(const char*, bool, bool)
+_ZN5Sound15BGM__LoadByExdbEPKcbb = 0x00360F00; // type:func
+// static void SoundBgm::reserveAllocForCostume()
+_ZN8SoundBgm22reserveAllocForCostumeEv = 0x00362854; // type:func
+// static void SoundSys::init()
+_ZN8SoundSys4initEv = 0x00363068; // type:func
+// void SpuCache::readGenieToIopCache(simd::Octaword)
+_ZN8SpuCache19readGenieToIopCacheEN4simd8OctawordE = 0x00368C94; // type:func
+// void* MemoryManager_allocate_dlmalloc(unsigned int)
+_Z31MemoryManager_allocate_dlmallocj = 0x0036EF00; // type:func
+// SHandle::kill()
+_ZN7SHandle4killEv = 0x00370568; // type:func
+// static void NpcFaceAnimManager::set(NpcFaceAnimManager::NpcType, Puppet*, int, float, int)
+_ZN18NpcFaceAnimManager3setENS_7NpcTypeEP6Puppetifi = 0x003892DC; // type:func
+// void MotNodeStruct::reserve(int)
+_ZN13MotNodeStruct7reserveEi = 0x0050F730; // type:func
+// virtual void MotStreamChunkHandler::onVisit(int, int, void*, int)
+_ZN21MotStreamChunkHandler7onVisitEiiPvi = 0x00512788; // type:func
+// void sound::ImplResource::allocHD(int)
+_ZN5sound12ImplResource7allocHDEi = 0x005B5C1C; // type:func

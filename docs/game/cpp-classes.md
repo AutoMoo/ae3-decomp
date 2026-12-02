@@ -19,3 +19,23 @@ Found 2026-12-01 by listing the strings that functions refer to (`asm/`, after a
 
 `CTask::AddTask` (at `0x001EF4CC`) and `CDeci2Connect::OnStart` (`0x00357BEC`) are each referred to by exactly one
 function, which is most likely the function of that name.
+
+## Functions named from their own signatures
+
+Many game functions pass `__PRETTY_FUNCTION__`, their full C++ signature, as a tag (to the memory or file managers,
+or to error messages): `bool CdvdFile::initialize(const char*)`, `void AnimBlender::getMotion(I3mPosture_s*, int)`,
+`virtual void* MemoryManagerFileBufferAllocator::alloc(int, const char*)`. A signature that exactly one function
+refers to names that function. 54 functions are named this way (2026-12-01) in `config/symbol_addrs.txt`, with
+their mangled names: each signature was compiled with the EE g++ itself and the resulting symbol demangled back to
+the same signature, so the mangling is the compiler's own. The readable signature is on the comment line above each
+entry. Left out:
+
+- constructors: GCC 3 emits two copies of each (complete object and base object, usually identical code), and which
+  copy is which cannot be told apart, so their signatures are always referred to by two functions;
+- functions in anonymous namespaces (`<unnamed>::...`): their mangled names contain a name derived from the
+  original file, which is not known;
+- signatures referred to by more than one function (inlined copies).
+
+The game was built without run-time type information: the only type-name strings in the executable are those of
+the C++ runtime's own classes (`__cxxabiv1::__class_type_info` and its two subclasses), so vtables carry no class
+names.
