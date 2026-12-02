@@ -16,6 +16,15 @@
 one file per function; they still use m2c's placeholder names and types (`M2C_FIELD`, `arg0`, `temp_v0`), which are
 cleaned up by hand later.
 
+Two things to check after a drafting pass (both cost matches on 2026-12-01):
+
+- **Compile failures with one shared cause.** `grep -c "compile failed" build/<pass>.log`: if most drafts fail, look
+  for a common error first. m2c declares every global its input uses; since `asm/` is one large file per segment,
+  each draft carries hundreds of `extern` lines, and one undefined type in them (`s128` for 128-bit globals, now in
+  `include/common.h`) made almost every draft fail.
+- **Functions never drafted.** Compare the list of unmatched functions with the draft folders: functions that no pass
+  ever drafted are the cheapest matches. On 2026-12-01, 7,853 unmatched functions had never been drafted.
+
 ## Re-drafting with other m2c options
 
 A draft that does not match can match when m2c writes it differently. `tools/m2c_batch.py --m2c-args "OPTIONS"`
