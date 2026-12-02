@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Compiles one source file in a private temporary folder and compares it with retail; does not touch build/obj or
+# build/matched.txt, so several can run at once (and next to tools/build.sh). Linux / WSL only.
+# usage: bash tools/check_one.sh <file.c> [--diff]
+#   --diff  also shows each differing function next to the retail code (tools/diff_func.py)
+# Uses the folder's build.flags / build.compiler like tools/build.sh. Exit code 0 only if every function matches.
+set -u
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+FILE="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"; DIFF="${2:-}"
+CC_DIR="${EE_GCC_DIR:-$HOME/ee-toolchains/x040921}"
+dir="$(dirname "$FILE")"
+flags="${CFLAGS:--Os -G0}"; [ -f "$dir/build.flags" ] && flags="$(tr -d '\r\n' < "$dir/build.flags")"
+cc="$CC_DIR"; [ -f "$dir/build.compiler" ] && cc="$(dirname "$CC_DIR")/$(tr -d '\r\n' < "$dir/build.compiler")"
+lib="$(ls -d "$cc"/lib/gcc-lib/ee/*/ 2>/dev/null | head -1)"
+# The 32-bit compiler cannot stat files on Windows drives under WSL, so everything is staged in /tmp.
+STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
+cp -r "$ROOT/include" "$STAGE/include"
+ls "$dir"/*.h >/dev/null 2>&1 && cp "$dir"/*.h "$STAGE/"
+cp "$FILE" "$STAGE/"
+src="$STAGE/$(basename "$FILE")"
+(cd "$STAGE" && "$cc/bin/ee-gcc" -B"$lib" -B"$cc/ee/bin/" $flags -I"$STAGE/include" -I"$STAGE/include/libc" -I. \
+  -c -o "$src.o" "$src") || { echo "compile failed: $1"; exit 1; }
+report="$(python3 "$ROOT/tools/compare_obj.py" "$src.o")"; status=$?
+echo "$report"
+if [ "$DIFF" = "--diff" ]; then
+  echo "$report" | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\): .*DIFFERS.*/\1/p' | while read -r name; do
+    python3 "$ROOT/tools/diff_func.py" "$src.o" "$name"
+  done
+fi
+exit $status

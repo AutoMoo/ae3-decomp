@@ -42,6 +42,32 @@ and a MIPS objdump: `sudo apt install python3-toml python3-levenshtein binutils-
 `python3 tools/permute_collect.py build/permjobs build/permout` and `bash tools/build.sh build/permout`.
 The permuter ignores which symbol a relocation points to, so only what build.sh reports OK counts.
 
+## Near misses by hand
+
+`bash tools/check_one.sh <file.c> --diff` compiles one file in its own temporary folder (several can run at once,
+next to tools/build.sh) and shows each differing function next to the retail code (`tools/diff_func.py`). Most m2c
+drafts that are 1-2 instructions off fail for one of a few reasons (182 of 219 such functions were fixed this way on
+2026-12-02):
+
+- **Calls through function pointers.** m2c types every function pointer as returning `int`. GCC loads the target
+  into `v0` for a pointer that returns a value and into `t7` for one that returns `void`: retail `lw t7,N(t7);
+  jalr t7` against `jalr v0` means the slot returns `void` (`M2C_FIELD(x, void (**)(void *), N)(x)`). Many small
+  game functions are null-checked virtual calls of this shape (`if (p->m) p->m->vt[3](p->m)`).
+- **Dropped parameters.** A wrapper that forwards its own arguments leaves those registers untouched, so m2c drops
+  them: retail `li a1,8` against `li a0,8` means `f(a0) { g(a0, 8); }`. The EE passes arguments 5-8 in `t0`-`t3`;
+  a `li t0,N` only retail has, or m2c's "unset register $t0", means a 5th argument.
+- **Scaled twice.** m2c writes byte offsets on typed pointers (`p + 0x10` on an `s32 *`, `p += 4` in a walk), which C
+  scales again: use `p[i]`, `p += 1` or a `(u8 *)` cast.
+- **Empty varargs functions.** A function that only stores `a1`-`a3` / `t0`-`t3` into a frame is `void f(s32 a0, ...)
+  {}` (a larger frame adds an unused local array: a compiled-out debug print).
+- **Operand order.** When retail adds base and index the other way round, an explicit `(u8 *)p + (i << n)` or a
+  separate element-pointer temp can flip it.
+
+Still open: chained loads where retail uses two temporaries (`lw t6,8(a0); lw t7,24(t6)`) and the C reuses one
+(`t7`), about 30 functions (getters and vtable thunks around 0x003A6000 and 0x0061A000). Typed structs, temps,
+inline helpers and compiling as C++ (also as a member function) did not change the allocation. Empty functions that
+only save `ra` in a frame (e.g. `func_00100088`) are crtstuff assembly stubs.
+
 ## Open-source libraries inside the game
 
 The game contains zlib 1.2.1, Lua 5.0 and expat 1.95.8. For these, the original source exists, so nothing has to be

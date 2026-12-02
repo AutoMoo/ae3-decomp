@@ -114,3 +114,7 @@
   compile; those passes were rebuilt. m2c drafts of the 7,853 unmatched functions no pass had drafted yet: 517 new
   matches (25 of them with the stack buffer); the rebuilt option-set passes: 65 more. decomp-permuter on 240 more
   near misses: 20 perfect scores, 19 confirmed. 9,599 functions (38.12 %, 7.98 % of code bytes).
+- 2026-12-02: near misses fixed by hand (tools/check_one.sh, tools/diff_func.py; patterns in
+  docs/contributing/workflow.md): 182 of 219 functions that were 1-2 instructions off. The most common cause, calls
+  through function pointers m2c types as returning int when they return void, was then applied to every draft with
+  such a call: 710 more. 10,490 functions (41.65 %, 9.23 % of code bytes).
