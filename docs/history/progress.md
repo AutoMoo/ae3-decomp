@@ -123,3 +123,5 @@
   (new patterns in docs/contributing/workflow.md), plus 5 forwarded-argument fixes and 1 more permuter result.
   The three-PC permuter batch (1,472 functions) found 19 perfect scores; most of its queue was matched by hand
   first. 11,358 functions (45.10 %, 10.71 % of code bytes).
+- 2026-12-02: near misses 3-4 instructions off, fixed by hand: 361 of 436 (struct returns through a hidden pointer,
+  store-order permutations, structured loops). 11,719 functions (46.53 %, 11.27 % of code bytes).
