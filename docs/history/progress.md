@@ -127,3 +127,5 @@
   store-order permutations, structured loops). 11,719 functions (46.53 %, 11.27 % of code bytes).
 - 2026-12-02: near misses 5-8 instructions off, fixed by hand: 255 of 329. 11,973 functions (47.54 %, 11.76 % of
   code bytes).
+- 2026-12-02: first near misses 9+ instructions off, fixed by hand on the main PC and the MSI laptop: 23.
+  11,996 functions (47.63 %, 11.83 % of code bytes).
