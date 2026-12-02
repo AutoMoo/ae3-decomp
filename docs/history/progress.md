@@ -125,3 +125,5 @@
   first. 11,358 functions (45.10 %, 10.71 % of code bytes).
 - 2026-12-02: near misses 3-4 instructions off, fixed by hand: 361 of 436 (struct returns through a hidden pointer,
   store-order permutations, structured loops). 11,719 functions (46.53 %, 11.27 % of code bytes).
+- 2026-12-02: near misses 5-8 instructions off, fixed by hand: 255 of 329. 11,973 functions (47.54 %, 11.76 % of
+  code bytes).
