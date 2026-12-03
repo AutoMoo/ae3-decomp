@@ -57,35 +57,43 @@ def main():
     by_vt = {}
     for n, (vt, base) in found.items():
         by_vt.setdefault(vt, []).append(n)
-    # one copy: D1 and D2 at the same address; two copies (retail kept both): D2 first, then D1, as g++ emits them
-    d1, d2 = {}, {}
+    # one copy: D1 and D2 at the same address; two copies (retail kept both): D2 first, then D1, as g++ emits them.
+    # A destructor defined inline in a header is emitted in every file that uses it, so one vtable can have many
+    # copies across the executable: each copy (a D2/D1 pair 0x24 bytes apart, or a single one) gets its own
+    # placeholder class C_<vtable>_<address>, all pointing at the same vtable.
+    clusters = []  # (vtable, class name, [names])
     for vt, names in by_vt.items():
         names.sort(key=address_of)
-        if len(names) > 2:
+        if len(names) <= 2:
+            clusters.append((vt, f"C_{vt:08X}", names))
             continue
-        d2[vt], d1[vt] = address_of(names[0]), address_of(names[-1])
-    by_dtor = {}
-    for vt in d1:
-        by_dtor.setdefault(d2[vt], vt)
-    cls_of = lambda vt: f"C_{vt:08X}"
-    base_cls = lambda a: cls_of(by_dtor[a]) if a in by_dtor else f"B_{a:08X}"
+        group = [names[0]]
+        for n in names[1:]:
+            if address_of(n) - address_of(group[-1]) == 0x24 and len(group) == 1:
+                group.append(n)
+            else:
+                clusters.append((vt, f"C_{vt:08X}_{address_of(group[0]):08X}", group))
+                group = [n]
+        clusters.append((vt, f"C_{vt:08X}_{address_of(group[0]):08X}", group))
+    by_dtor = {address_of(names[0]): c for vt, c, names in clusters}
+    base_cls = lambda a: by_dtor.get(a, f"B_{a:08X}")
     symbols, files = {}, 0
-    for vt in sorted(d1, key=lambda v: d2[v]):
-        name = by_vt[vt][0]
+    for vt, c, names in sorted(clusters, key=lambda x: address_of(x[2][0])):
+        name = names[0]
         base = found[name][1]
-        if any(found[n][1] != base for n in by_vt[vt]):
+        if any(found[n][1] != base for n in names):
             continue
-        c, b = cls_of(vt), base_cls(base)
-        copies = " and ".join(by_vt[vt])
+        b = base_cls(base)
+        copies = " and ".join(names)
         text = (f"// {copies}: destructor of the class whose vtable is at 0x{vt:08X}"
-                f"{' (base-object and complete-object copies)' if len(by_vt[vt]) == 2 else ''}\n"
+                f"{' (base-object and complete-object copies)' if len(names) == 2 else ''}\n"
                 f"// (placeholder class names; see tools/cpp_dtors.py)\n"
                 f"struct {b} {{ virtual void key(); virtual ~{b}(); }};\n"
                 f"struct {c} : {b} {{ virtual void key(); virtual ~{c}(); }};\n"
                 f"{c}::~{c}() {{}}\n")
-        path = ROOT / "src" / "cpp" / f"{d2[vt] >> 16:04X}" / f"{name}.cpp"
-        symbols[mangled(c, "D1")] = (d1[vt], "func")
-        symbols[mangled(c, "D2")] = (d2[vt], "func")
+        path = ROOT / "src" / "cpp" / f"{address_of(name) >> 16:04X}" / f"{name}.cpp"
+        symbols[mangled(c, "D1")] = (address_of(names[-1]), "func")
+        symbols[mangled(c, "D2")] = (address_of(names[0]), "func")
         symbols[f"_ZTV{len(c)}{c}"] = (vt, "data")
         if base not in by_dtor:
             symbols[mangled(b, "D2")] = (base, "func")

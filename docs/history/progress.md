@@ -168,3 +168,6 @@
 - 2026-12-03: 128-bit vector packing (ppacw) through the EE builtins; one-call wrappers that keep `jal` (callee
   returns u8); more sibling groups. SDPR2 looks built with another compiler. 13,801 functions (52.81 %, 15.75 % of
   code bytes).
+- 2026-12-03: destructors defined inline in headers (one copy per source file that uses them; each copy gets its
+  own placeholder class), 128-bit compares (pceqw/ppach through EE builtins and a small asm), libstdc++ _Rb_tree::clear,
+  and their groups. 13,925 functions (53.28 %, 15.86 % of code bytes).
