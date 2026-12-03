@@ -175,3 +175,6 @@
   14,027 functions (53.67 %, 15.98 % of code bytes).
 - 2026-12-03: index-based and sentinel linked lists, std::for_each with a deleting functor, more sibling groups;
   EE VU0 builtins found (-mvu0-use-vf1-vf31). 14,080 functions (53.88 %, 16.12 % of code bytes).
+- 2026-12-03: VU0 macro code (EE GCC's VU0 builtins with -mvu0-use-vf1-vf31, src/vu0/; hand-written blocks and libvu0
+  routines as inline asm) and 128-bit compares: 26 of 32 small functions tried match. Recipes in
+  docs/contributing/vu0_and_128bit.md. 14,106 functions (53.98 %, 16.16 % of code bytes).

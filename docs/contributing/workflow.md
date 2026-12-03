@@ -100,6 +100,7 @@ were fixed this way; `tools/near_scan.py` lists them from the compiled drafts):
 - **Vector packing (`ppacw`).** Retail building a 4-float vector in a 128-bit register with `ppacw` comes from
   `__builtin_mips5900_ppacw` on `typedef int v4si __attribute__((vector_size(16)))` (floats need
   `__asm__("ppacw %0,%1,%2" ...)` for the inner packs); see `func_00153C7C`.
+- **VU0 and 128-bit code** has its own page: [vu0_and_128bit.md](vu0_and_128bit.md).
 - **128-bit compares.** The compiler rejects `==` on 128-bit types; retail's `pceqw` / `ppach $zero` / `nor` comes
   from `__builtin_mips5900_pceqw` plus a small asm for the pack and flag (see `func_0018D02C`, `func_001835E8`).
 - **VU0 macro instructions.** With `-mvu0-use-vf1-vf31` in a folder's build.flags, EE GCC 040921 offers VU0
