@@ -41,6 +41,17 @@ build/shape_out that reuse their C with the names and constants swapped. Check e
 `tools/check_one.sh` (it compares relocation targets too) and keep only those that match. Run it again after new
 matches land: each new match can serve as a template for more.
 
+## C++: destructors
+
+The game is partly C++. A class's destructor stores the class's vtable pointer and calls the base class's
+destructor with `jal`, then returns normally; g++ never makes that call a tail jump inside a destructor, so C cannot
+give the same code (it emits `j`). `python3 tools/cpp_dtors.py --write` writes such destructors as C++ under
+src/cpp/ (one file per class) and their names to config/cpp_symbols.txt. Class names are placeholders made from the
+vtable address (`C_006A5C50`) or, when the base class's vtable is not known, from its destructor's address
+(`B_0036C308`). g++ emits a base-object (D2) and a complete-object (D1) destructor with the same code: where retail
+kept one copy both names point at it, where it kept two the first is D2. The deleting destructors (D0) are matched as
+C. config/cpp_symbols*.txt is read only by the comparison tools, never by splat, so these names do not rename asm/.
+
 ## Near misses: decomp-permuter
 
 Drafts that compile but differ slightly can be searched with
@@ -80,6 +91,15 @@ were fixed this way; `tools/near_scan.py` lists them from the compiled drafts):
 - **Control-flow forms.** A ternary min/max can compile to a different compare than retail's `movn`
   (`v = K; if (x < K) v = x;` instead); structured `for` loops with array indexing instead of m2c's `goto` loops; a
   `ret` variable instead of a tail call.
+- **Argument order around a call.** Retail `move a0,sN; jal f; move a1,v0` where the C gives the reverse: declare
+  `f` as returning a value (`s32`), even when the result is ignored.
+- **Virtual calls through a static inline wrapper.** `static inline s32 call(Obj *o, ...) { return
+  o->vtbl->fn(o, ...); }` puts the vtable in `t6` as retail does; the same call written directly gives `t7`.
+- **Function-local statics.** Guard byte, initialisation, guard = 1: a `*(volatile s8 *)&guard = 1` store keeps
+  retail's order. Independent stores of equal priority come out last-written-first, so write them in reverse.
+- **C++.** Pointer-to-member calls (the virtual flag in the low bit of the delta) and libstdc++ templates such as
+  `std::vector::_M_insert_aux` appear; they match as C++ with minimal copies of the STL pieces (no STL headers ship
+  with the toolchain; placement `operator new` must be declared `throw()`). See `src/cpp/`.
 
 Solved: chained loads where retail uses two temporaries (`lw t6,8(a0); lw t7,24(t6)`) and our C reused one
 (`t7`) came from code built with `-O2`, not `-Os` (around 0x003A6000 and 0x0061A000; see `src/m2c_o2/`). If a

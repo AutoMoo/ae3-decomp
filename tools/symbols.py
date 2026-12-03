@@ -15,16 +15,17 @@ _names = None
 
 
 def named_addresses():
-    """{name: address} from config/symbol_addrs.txt."""
+    """{name: address} from config/symbol_addrs.txt, plus config/cpp_symbols*.txt: C++ names (vtables, destructors)
+    that only the comparison tools need. splat reads symbol_addrs.txt alone, so those names never rename asm/."""
     global _names
     if _names is None:
         _names = {}
-        path = ROOT / "config" / "symbol_addrs.txt"
-        if path.exists():
-            for line in path.read_text(encoding="utf-8").splitlines():
-                m = ENTRY.match(line)
-                if m:
-                    _names[m.group(1)] = int(m.group(2), 16)
+        for path in [ROOT / "config" / "symbol_addrs.txt"] + sorted((ROOT / "config").glob("cpp_symbols*.txt")):
+            if path.exists():
+                for line in path.read_text(encoding="utf-8").splitlines():
+                    m = ENTRY.match(line)
+                    if m:
+                        _names.setdefault(m.group(1), int(m.group(2), 16))
     return _names
 
 

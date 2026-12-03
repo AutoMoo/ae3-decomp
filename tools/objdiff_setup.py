@@ -58,7 +58,7 @@ def main():
     matched_file = ROOT / "build" / "matched.txt"
     matched = {address_of(n) for n in matched_file.read_text().split()} if matched_file.exists() else set()
     by_addr = {address_of(n): n for n in funcs if address_of(n) is not None}
-    units, covered, failed = [], set(), 0
+    units, covered, failed, renamed = [], set(), 0, {}
     # only files git tracks, so a report describes the commit and not uncommitted work in the folder
     tracked = subprocess.run(["git", "ls-files", "src"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     for src in sorted(ROOT / f for f in tracked.splitlines() if f.endswith((".c", ".cpp"))):
@@ -69,14 +69,16 @@ def main():
         for name in defined_functions(base):
             a = address_of(name)
             asm_name = by_addr.get(a) if a is not None else None
-            if asm_name and asm_name not in covered:
+            if asm_name and asm_name not in covered and asm_name not in names:
                 names.append(asm_name)
+                renamed[asm_name] = name  # objdiff pairs functions by name: give the retail copy ours (C++ names)
         if not names:
             continue
         rel = src.relative_to(ROOT / "src").with_suffix("")
         s = OUT / "target" / f"{rel.as_posix()}.s"
         s.parent.mkdir(parents=True, exist_ok=True)
-        s.write_text(HEADER + "".join(funcs[n][1] for n in names), encoding="utf-8", newline="\n")
+        s.write_text(HEADER + "".join(re.sub(rf"\b{n}\b", renamed[n], funcs[n][1]) for n in names),
+                     encoding="utf-8", newline="\n")
         if not assemble(s, s.with_suffix(".o")):
             failed += 1
             continue

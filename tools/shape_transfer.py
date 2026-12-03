@@ -92,7 +92,7 @@ def top_level_functions(text):
 def source_index():
     """{function name: (file, flags folder)} for every function defined under src/."""
     index = {}
-    for src in sorted((ROOT / "src").rglob("*.c")):
+    for src in sorted((ROOT / "src").rglob("*.c")) + sorted((ROOT / "src").rglob("*.cpp")):
         d = src.parent
         if (d / "build.compiler").exists():
             continue
@@ -122,6 +122,17 @@ def draft(template_name, src, new_name, sym_map, imm_map):
     target = next((f for f in funcs if f[0] == template_name), None)
     if target is None:
         return None
+    if src.suffix == ".cpp":
+        # C++ files keep their classes and helper templates: only the target function is renamed and rewritten
+        body = text[target[1]:target[2]]
+        new_body = replace_words(body, {template_name: new_name, **sym_map})
+        for old, new in imm_map.items():
+            new_body = re.sub(rf"(?<![\w.]){re.escape(str(old))}(?![\w.])", str(new), new_body)
+        outside = (text[:target[1]] + text[target[2]:]).splitlines()
+        decls = [replace_words(l, {o: n}) for o, n in sym_map.items() for l in outside
+                 if re.search(r"\b" + re.escape(o) + r"\b", l) and l.rstrip().endswith(";") and "{" not in l
+                 and not l[:1].isspace()]
+        return text[:target[1]] + "\n" + "\n".join(decls) + "\n" + new_body + text[target[2]:]
     # keep everything that is not another function's body
     parts, pos = [], 0
     for name, s, e in funcs:
@@ -186,7 +197,7 @@ def main():
             d.mkdir(parents=True, exist_ok=True)
             if flags == "-O2 -G0":
                 (d / "build.flags").write_text(flags + "\n")
-            (d / f"{n}.c").write_text(text, encoding="utf-8", newline="\n")
+            (d / f"{n}{src.suffix}").write_text(text, encoding="utf-8", newline="\n")
             written += 1
     print(f"{written} drafts written to {out} ({no_source} templates had no source file found)")
 

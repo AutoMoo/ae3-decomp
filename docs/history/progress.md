@@ -157,3 +157,8 @@
 - 2026-12-03: decomp-permuter on near misses that had never run with correct targets: 33 matches. A shape-transfer
   fix (drop the template file's own declarations of the swapped-in symbols) gave 3 more. 12,899 functions
   (49.36 %, 13.32 % of code bytes).
+- 2026-12-03: the game is partly C++. 277 complete-object destructors written as C++ (tools/cpp_dtors.py, placeholder
+  class names, names for the comparison tools in config/cpp_symbols.txt). Groups of unmatched functions with one
+  instruction shape (tools/shape_transfer.py now also copies C++): one function per large group matched by hand, then
+  copied to the rest of its group (360 functions, among them libstdc++ std::vector::_M_insert_aux). objdiff target
+  objects use the C++ names. 13,539 functions (51.81 %, 14.88 % of code bytes).
