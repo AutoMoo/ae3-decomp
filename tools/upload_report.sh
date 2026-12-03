@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CLI="${OBJDIFF_CLI:-$HOME/tools/objdiff-cli}"
 TOKEN_FILE="${BYTEMATCH_TOKEN_FILE:-$HOME/.bytematch_token}"
-VERSION="${BYTEMATCH_VERSION:-us}"
+VERSION="${BYTEMATCH_VERSION:-SCUS_975.01}"
 cd "$ROOT"
 [ -s "$TOKEN_FILE" ] || { echo "no upload token in $TOKEN_FILE"; exit 2; }
 commit="$(git rev-parse HEAD)"
@@ -16,9 +16,11 @@ if ! git branch -r --contains "$commit" | grep -q "origin/main"; then
 fi
 python3 tools/objdiff_setup.py
 "$CLI" report generate -p . -o build/report.json
+msg="$(git log -1 --format=%s | python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.stdin.read().strip()))')"
+when="$(git log -1 --format=%cI | python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.stdin.read().strip()))')"
 code=$(curl -sS -o build/upload_response.txt -w '%{http_code}' -X POST \
   -H "Authorization: Bearer $(tr -d '\r\n' < "$TOKEN_FILE")" -H "Content-Type: application/json" \
   --data-binary @build/report.json \
-  "https://bytematch.dev/api/v1/projects/Open-Ape/ae3-decomp/reports?version=$VERSION&commit=$commit")
+  "https://bytematch.dev/api/v1/projects/Open-Ape/ae3-decomp/reports?version=$VERSION&commit=$commit&commit_message=$msg&commit_timestamp=$when")
 echo "HTTP $code: $(head -c 300 build/upload_response.txt)"
 [ "${code:0:1}" = "2" ]

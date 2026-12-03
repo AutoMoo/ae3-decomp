@@ -55,6 +55,8 @@ def defined_functions(obj):
 
 def main():
     funcs = asm_functions()
+    matched_file = ROOT / "build" / "matched.txt"
+    matched = {address_of(n) for n in matched_file.read_text().split()} if matched_file.exists() else set()
     by_addr = {address_of(n): n for n in funcs if address_of(n) is not None}
     units, covered, failed = [], set(), 0
     for src in sorted((ROOT / "src").rglob("*.c")) + sorted((ROOT / "src").rglob("*.cpp")):
@@ -78,7 +80,7 @@ def main():
             continue
         covered.update(names)
         units.append({"name": rel.as_posix(), "target_path": s.with_suffix(".o").relative_to(ROOT).as_posix(),
-                      "base_path": base.relative_to(ROOT).as_posix(), "metadata": {"complete": True}})
+                      "base_path": base.relative_to(ROOT).as_posix(), "metadata": {"complete": all(address_of(n) in matched for n in names), "source_path": src.relative_to(ROOT).as_posix()}})
     rest = {}
     for name, (stem, body) in funcs.items():
         if name not in covered:
