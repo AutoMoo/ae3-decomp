@@ -9,6 +9,7 @@ The list holds one func_XXXXXXXX per line. m2c (toolchain/m2c, target mipsee-gcc
 them in chunks; each function is written to <output dir>/<name>.c together with the declarations m2c produced for
 its chunk. These are drafts: tools/build.sh compiles them and only functions reported OK count as matched.
 """
+import os
 import pathlib
 import re
 import subprocess
@@ -114,14 +115,26 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     bodies = asm_bodies(set(names))
     written = failed = 0
-    for start in range(0, len(names), chunk):
-        part = [n for n in names[start:start + chunk] if n in bodies]
-        asm_file = out / "_chunk.s"
+    # one input file per process, so several runs can share an output folder
+    asm_file = out / f"_chunk_{os.getpid()}.s"
+    extra = sys.argv[sys.argv.index("--m2c-args") + 1].split() if "--m2c-args" in sys.argv else []
+
+    def run_m2c(part):
         asm_file.write_text("\n".join(bodies[n] for n in part), encoding="utf-8")
-        extra = sys.argv[sys.argv.index("--m2c-args") + 1].split() if "--m2c-args" in sys.argv else []
         result = subprocess.run([sys.executable, str(M2C), "-t", "mipsee-gcc-c", "--valid-syntax",
                                  "--globals=used", *extra, str(asm_file)], capture_output=True, text=True)
-        decls, funcs = split_output(result.stdout)
+        return split_output(result.stdout)
+
+    for start in range(0, len(names), chunk):
+        part = [n for n in names[start:start + chunk] if n in bodies]
+        decls, funcs = run_m2c(part)
+        if part and not funcs:
+            # m2c gave up on the whole chunk (one function it cannot handle stops the run): retry one by one
+            for name in part:
+                d, f = run_m2c([name])
+                if name in f:
+                    funcs[name] = f[name]
+                    decls = decls + [x for x in d if x not in decls]
         for name in part:
             if name not in funcs:
                 failed += 1
@@ -134,7 +147,7 @@ def main():
                                           encoding="utf-8", newline="\n")
             written += 1
         print(f"{min(start + chunk, len(names))}/{len(names)}: {written} drafted, {failed} not decompiled", flush=True)
-    (out / "_chunk.s").unlink(missing_ok=True)
+    asm_file.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

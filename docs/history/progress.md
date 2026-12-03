@@ -131,3 +131,6 @@
   11,996 functions (47.63 %, 11.83 % of code bytes).
 - 2026-12-02: near misses 9+ instructions off, fixed by hand and re-verified: 211. 12,207 functions (48.47 %,
   12.41 % of code bytes).
+- 2026-12-02: first large functions (400-2,000 bytes) fixed by hand: 9 constructors and setup functions.
+  tools/m2c_batch.py: one temporary input per process (parallel runs into one folder overwrote each other) and a
+  one-by-one retry when m2c gives up on a whole chunk. 12,216 functions (48.51 %, 12.50 % of code bytes).
