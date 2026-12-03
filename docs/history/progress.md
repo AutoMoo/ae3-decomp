@@ -145,3 +145,7 @@
 - 2026-12-03: the -O2 ranges drafted again with three m2c option sets (9 matches), and the 524 functions no pass had
   drafted (a chunk bug in tools/m2c_batch.py, fixed on 12-02, had dropped them): 8 matches. 7 leftover copies of
   library functions (zlib, Lua) removed. 12,314 functions (48.90 %, 12.64 % of code bytes).
+- 2026-12-03: 950 function starts that splat had merged into the previous function, found by comparing with reape3's
+  function table and kept only where the executable confirms them (each address sits in a vtable next to pointers
+  to known functions; 1,020 unconfirmed ones were left out). The split now has 26,134 functions; drafting the
+  separated pieces gave 280 matches. 12,594 functions (48.19 % of the larger total, 12.81 % of code bytes).
