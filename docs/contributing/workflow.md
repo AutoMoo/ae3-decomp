@@ -97,13 +97,21 @@ were fixed this way; `tools/near_scan.py` lists them from the compiled drafts):
   o->vtbl->fn(o, ...); }` puts the vtable in `t6` as retail does; the same call written directly gives `t7`.
 - **Function-local statics.** Guard byte, initialisation, guard = 1: a `*(volatile s8 *)&guard = 1` store keeps
   retail's order. Independent stores of equal priority come out last-written-first, so write them in reverse.
+- **Vector packing (`ppacw`).** Retail building a 4-float vector in a 128-bit register with `ppacw` comes from
+  `__builtin_mips5900_ppacw` on `typedef int v4si __attribute__((vector_size(16)))` (floats need
+  `__asm__("ppacw %0,%1,%2" ...)` for the inner packs); see `func_00153C7C`.
+- **Tail calls that retail does not take.** A one-call wrapper with `jal` + epilogue in retail where the C gives `j`:
+  declare the callee as returning a narrower type (`u8`) and `return callee();` from an `s32` function.
 - **C++.** Pointer-to-member calls (the virtual flag in the low bit of the delta) and libstdc++ templates such as
   `std::vector::_M_insert_aux` appear; they match as C++ with minimal copies of the STL pieces (no STL headers ship
   with the toolchain; placement `operator new` must be declared `throw()`). See `src/cpp/`.
 
 Solved: chained loads where retail uses two temporaries (`lw t6,8(a0); lw t7,24(t6)`) and our C reused one
 (`t7`) came from code built with `-O2`, not `-Os` (around 0x003A6000 and 0x0061A000; see `src/m2c_o2/`). If a
-near miss shows that pattern, try `CFLAGS="-O2 -G0" bash tools/check_one.sh <file.c>`. Also open: a
+near miss shows that pattern, try `CFLAGS="-O2 -G0" bash tools/check_one.sh <file.c>`. SDPR2 (0x003C6D9C-0x003CF2C8)
+looks built with another compiler: retail allocates temporaries from v0/v1 upwards and multiplies by constants
+with shift/add sequences (`*44` as sll/addu/sll/subu/sll), which neither EE GCC 3.2 build does with any -O level
+(both allocate from t7/t6 downwards and use the 3-operand `mult`). Also open: a
 branch-likely (`bnezl`) in retail where the C gives a plain `bnez` with the same delay-slot instruction, and single
 scheduling swaps of two independent instructions. Empty functions that only save `ra` in a frame (e.g.
 `func_00100088`) are crtstuff assembly stubs, and `func_00100388` is a kernel syscall stub (`li v1,35; syscall`).

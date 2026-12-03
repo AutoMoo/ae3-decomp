@@ -162,3 +162,6 @@
   instruction shape (tools/shape_transfer.py now also copies C++): one function per large group matched by hand, then
   copied to the rest of its group (360 functions, among them libstdc++ std::vector::_M_insert_aux). objdiff target
   objects use the C++ names. 13,539 functions (51.81 %, 14.88 % of code bytes).
+- 2026-12-03: more shape groups: libstdc++ std::_Rb_tree (map<string, ...>) and std::deque functions, calls
+  through pointers to members; where siblings differ in a struct size or vtable slot, a small generator per group.
+  13,702 functions (52.43 %, 15.53 % of code bytes).
