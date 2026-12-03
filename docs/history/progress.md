@@ -142,3 +142,6 @@
 - 2026-12-02: every unmatched draft compiled again with `-O2`: 44 new matches, clustered in a few address ranges (Sg2 and
   modules around 0x003A6000, 0x00415000 and 0x0061A000; `src/m2c_o2/`). This also explains the `t6`/`t7` register
   difference that no `-Os` source shape could fix. With 21 earlier hand fixes that also match with `-O2` (65 in all): 12,298 functions (48.83 %, 12.64 % of code bytes).
+- 2026-12-03: the -O2 ranges drafted again with three m2c option sets (9 matches), and the 524 functions no pass had
+  drafted (a chunk bug in tools/m2c_batch.py, fixed on 12-02, had dropped them): 8 matches. 7 leftover copies of
+  library functions (zlib, Lua) removed. 12,314 functions (48.90 %, 12.64 % of code bytes).
