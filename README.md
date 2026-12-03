@@ -14,8 +14,9 @@ as readable C that compiles to the same bytes as the retail executable. Part of 
 
 ## Status
 
-The compiler is found: Sony EE GCC 3.2 with `-Os` reproduces retail code byte for byte (see
-[docs/build/toolchain.md](docs/build/toolchain.md)). splat finds 25,184 functions (5,399,520 bytes of code) in
+The compiler is found: Sony EE GCC 3.2 with `-Os` reproduces the game's code byte for byte (see
+[docs/build/toolchain.md](docs/build/toolchain.md)); some parts were built with `-O2` instead (the Sg2 sound engine,
+the C library and SDK code, and a few other modules: `src/lib/sg2/`, `src/m2c_o2/`). splat finds 25,184 functions (5,399,520 bytes of code) in
 `.text`. Matched so far: 12,314 functions (48.90 % of functions, 12.64 % of code bytes), all checked byte for byte and at full length by
 `tools/build.sh`, including every call target and global address (every relocated field resolved the way the linker
 would and compared with retail, except 8 fields in 4 expat functions, see
