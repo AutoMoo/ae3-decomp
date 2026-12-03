@@ -137,3 +137,16 @@ function that just calls a static helper) can be a coincidence: zlib's `gzopen` 
 removed. Keep library matches only inside that library's block of the executable. Of the five small library matches
 that were kept on that basis, `f_call`, `luaX_error` and `expr` are now fully checked (their callees were located);
 `zError` and `zcalloc` read through tables of pointers, which cannot be compared byte for byte yet.
+
+## objdiff
+
+[objdiff](https://github.com/encounter/objdiff) shows a function next to the retail code and updates as you edit,
+and makes the progress reports that trackers such as ByteMatch and decomp.dev read. After `bash tools/build.sh`,
+`python3 tools/objdiff_setup.py` (Linux / WSL) writes `objdiff.json` and one retail "target" object per source file
+(the functions that file defines, from `asm/`; functions without source yet go into `nonmatching/` units), with our
+compiled objects as the "base". Open the project folder in the objdiff app, or make a report with
+`objdiff-cli report generate -p . -o build/report.json`. Its numbers agree with `tools/progress.py`.
+
+Retail assembly is assembled with `-mabi=o64`: it keeps the register names `splat` writes and assembles the EE's
+64-bit `ld`/`sd` as single instructions (the default 32-bit mode turns them into two-instruction macros, which made
+some decomp-permuter targets wrong before 2026-12-03).

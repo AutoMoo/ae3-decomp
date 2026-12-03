@@ -25,7 +25,7 @@ for job in "$JOBS"/func_*/; do
   name="$(basename "$job")"
   work="$(mktemp -d)"
   cp -r "$job"/. "$work/"
-  if ! (cd "$work" && mips-linux-gnu-as -march=r5900 -EL -G0 -no-pad-sections -o target.o target.s) 2>"$work/as.log"; then
+  if ! (cd "$work" && mips-linux-gnu-as -march=r5900 -mabi=o64 -EL -G0 -no-pad-sections -o target.o target.s) 2>"$work/as.log"; then
     echo "$name: target did not assemble ($(head -1 "$work/as.log"))"; rm -rf "$work"; continue
   fi
   chmod +x "$work/compile.sh"
