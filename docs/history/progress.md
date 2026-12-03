@@ -149,3 +149,8 @@
   function table and kept only where the executable confirms them (each address sits in a vtable next to pointers
   to known functions; 1,020 unconfirmed ones were left out). The split now has 26,134 functions; drafting the
   separated pieces gave 280 matches. 12,594 functions (48.19 % of the larger total, 12.81 % of code bytes).
+- 2026-12-03: decomp-permuter targets assembled with the right ABI (-mabi=o64; before, ld/sd became two-instruction
+  macros and most non-leaf targets were wrong), and the earlier near misses run again: 39 matches, 8 of them after
+  small hand fixes (byte offsets scaled twice). tools/shape_transfer.py reuses the C of a matched function with the
+  same instruction shape for unmatched ones (symbols and constants swapped, every draft checked): 230 matches.
+  Progress reports go to ByteMatch (tools/upload_report.sh). 12,863 functions (49.22 %, 13.25 % of code bytes).

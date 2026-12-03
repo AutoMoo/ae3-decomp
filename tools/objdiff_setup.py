@@ -59,7 +59,9 @@ def main():
     matched = {address_of(n) for n in matched_file.read_text().split()} if matched_file.exists() else set()
     by_addr = {address_of(n): n for n in funcs if address_of(n) is not None}
     units, covered, failed = [], set(), 0
-    for src in sorted((ROOT / "src").rglob("*.c")) + sorted((ROOT / "src").rglob("*.cpp")):
+    # only files git tracks, so a report describes the commit and not uncommitted work in the folder
+    tracked = subprocess.run(["git", "ls-files", "src"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    for src in sorted(ROOT / f for f in tracked.splitlines() if f.endswith((".c", ".cpp"))):
         base = ROOT / "build" / "obj" / f"{src.stem}.o"
         if not base.exists():
             continue

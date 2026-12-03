@@ -32,6 +32,15 @@ passes options to m2c; on this game these found extra matches, in this order of 
 `&&`/`||` detection), `--reg-vars saved` (one variable per saved register), `--no-switches --no-andor`.
 `--void` and `--no-stack-spill` found nothing new. Check each variant with `tools/build.sh` as usual.
 
+## Copying the C of a function with the same shape
+
+Many functions repeat one pattern and differ only in the symbols they use and a few constants (table getters, thunks,
+small wrappers). `python3 tools/shape_transfer.py` finds, for each unmatched function, matched functions whose
+instructions are identical once symbols, call targets and immediates are set aside, and writes drafts to
+build/shape_out that reuse their C with the names and constants swapped. Check every draft with
+`tools/check_one.sh` (it compares relocation targets too) and keep only those that match. Run it again after new
+matches land: each new match can serve as a template for more.
+
 ## Near misses: decomp-permuter
 
 Drafts that compile but differ slightly can be searched with

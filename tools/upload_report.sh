@@ -16,11 +16,12 @@ if ! git branch -r --contains "$commit" | grep -q "origin/main"; then
 fi
 python3 tools/objdiff_setup.py
 "$CLI" report generate -p . -o build/report.json
+gzip -9 -c build/report.json > build/report.json.gz  # the uncompressed report is too large for the server
 msg="$(git log -1 --format=%s | python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.stdin.read().strip()))')"
 when="$(git log -1 --format=%cI | python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.stdin.read().strip()))')"
 code=$(curl -sS -o build/upload_response.txt -w '%{http_code}' -X POST \
   -H "Authorization: Bearer $(tr -d '\r\n' < "$TOKEN_FILE")" -H "Content-Type: application/json" \
-  --data-binary @build/report.json \
+  -H "Content-Encoding: gzip" --data-binary @build/report.json.gz \
   "https://bytematch.dev/api/v1/projects/Open-Ape/ae3-decomp/reports?version=$VERSION&commit=$commit&commit_message=$msg&commit_timestamp=$when")
 echo "HTTP $code: $(head -c 300 build/upload_response.txt)"
 [ "${code:0:1}" = "2" ]
