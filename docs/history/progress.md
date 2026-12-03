@@ -154,3 +154,6 @@
   small hand fixes (byte offsets scaled twice). tools/shape_transfer.py reuses the C of a matched function with the
   same instruction shape for unmatched ones (symbols and constants swapped, every draft checked): 230 matches.
   Progress reports go to ByteMatch (tools/upload_report.sh). 12,863 functions (49.22 %, 13.25 % of code bytes).
+- 2026-12-03: decomp-permuter on near misses that had never run with correct targets: 33 matches. A shape-transfer
+  fix (drop the template file's own declarations of the swapped-in symbols) gave 3 more. 12,899 functions
+  (49.36 %, 13.32 % of code bytes).

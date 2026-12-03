@@ -139,6 +139,12 @@ def draft(template_name, src, new_name, sym_map, imm_map):
             if re.search(rf"\b{re.escape(old)}\b", line) and line.rstrip().endswith(";") and "(" not in line.split(old)[0][-1:]:
                 decls.append(replace_words(line, {old: new}))
                 break
+    # drop declarations the template file already had for the new symbols (another function there may have declared
+    # them with other parameters); the copied declarations above replace them
+    new_names = set(sym_map.values())
+    header = "\n".join(l for l in header.splitlines()
+                       if not (l.rstrip().endswith(";") and "{" not in l and not l.startswith((" ", "\t"))
+                               and any(re.search(rf"\b{re.escape(n)}\b", l) for n in new_names)))
     body = replace_words(body, {template_name: new_name, **sym_map})
     for old, new in imm_map.items():
         forms = {str(old), hex(old), hex(old).upper().replace("0X", "0x")}
