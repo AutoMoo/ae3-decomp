@@ -129,3 +129,5 @@
   code bytes).
 - 2026-12-02: first near misses 9+ instructions off, fixed by hand on the main PC and the MSI laptop: 23.
   11,996 functions (47.63 %, 11.83 % of code bytes).
+- 2026-12-02: near misses 9+ instructions off, fixed by ChatGPT/Codex on three PCs (each PC compiling and checking
+  its own share), every result re-verified here: 211. 12,207 functions (48.47 %, 12.41 % of code bytes).
