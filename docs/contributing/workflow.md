@@ -72,9 +72,9 @@ were fixed this way; `tools/near_scan.py` lists them from the compiled drafts):
   (`v = K; if (x < K) v = x;` instead); structured `for` loops with array indexing instead of m2c's `goto` loops; a
   `ret` variable instead of a tail call.
 
-Still open: chained loads where retail uses two temporaries (`lw t6,8(a0); lw t7,24(t6)`) and the C reuses one
-(`t7`), about 30 functions (getters and vtable thunks around 0x003A6000 and 0x0061A000). Typed structs, temps,
-inline helpers and compiling as C++ (also as a member function) did not change the allocation. Also open: a
+Solved: chained loads where retail uses two temporaries (`lw t6,8(a0); lw t7,24(t6)`) and our C reused one
+(`t7`) came from code built with `-O2`, not `-Os` (around 0x003A6000 and 0x0061A000; see `src/m2c_o2/`). If a
+near miss shows that pattern, try `CFLAGS="-O2 -G0" bash tools/check_one.sh <file.c>`. Also open: a
 branch-likely (`bnezl`) in retail where the C gives a plain `bnez` with the same delay-slot instruction, and single
 scheduling swaps of two independent instructions. Empty functions that only save `ra` in a frame (e.g.
 `func_00100088`) are crtstuff assembly stubs, and `func_00100388` is a kernel syscall stub (`li v1,35; syscall`).

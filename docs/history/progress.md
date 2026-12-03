@@ -139,3 +139,6 @@
   far match either way): `src/lib/sg2/` with its own build.flags, 2 functions.
 - 2026-12-02: Sg2 functions drafted again and checked with `-O2`, plus decomp-permuter on the closest ones: 10 more in
   `src/lib/sg2/`. 12,233 functions (48.57 %, 12.56 % of code bytes).
+- 2026-12-02: every unmatched draft compiled again with `-O2`: 44 new matches, clustered in a few address ranges (Sg2 and
+  modules around 0x003A6000, 0x00415000 and 0x0061A000; `src/m2c_o2/`). This also explains the `t6`/`t7` register
+  difference that no `-Os` source shape could fix. With 21 earlier hand fixes that also match with `-O2` (65 in all): 12,298 functions (48.83 %, 12.64 % of code bytes).
