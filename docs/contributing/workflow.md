@@ -100,6 +100,14 @@ were fixed this way; `tools/near_scan.py` lists them from the compiled drafts):
 - **Vector packing (`ppacw`).** Retail building a 4-float vector in a 128-bit register with `ppacw` comes from
   `__builtin_mips5900_ppacw` on `typedef int v4si __attribute__((vector_size(16)))` (floats need
   `__asm__("ppacw %0,%1,%2" ...)` for the inner packs); see `func_00153C7C`.
+- **128-bit compares.** The compiler rejects `==` on 128-bit types; retail's `pceqw` / `ppach $zero` / `nor` comes
+  from `__builtin_mips5900_pceqw` plus a small asm for the pack and flag (see `func_0018D02C`, `func_001835E8`).
+- **VU0 macro instructions.** With `-mvu0-use-vf1-vf31` in a folder's build.flags, EE GCC 040921 offers VU0
+  builtins (`__builtin_mips5900_vadd`/`vsub`/`vmul` with a field mask, `vaddbc`/`vmulbc`, `vmulf`, ...; masks x=1, y=2,
+  z=4, w=8; `register v4sf z asm("vf0")` for vf0) that the scheduler can move like retail's (notes in
+  build history: `func_0016F64C` is one register swap away).
+- **Virtual calls whose result is ignored.** `lw t7,N(t7); jalr t7` in retail where the C gives `v0`: declare that
+  virtual `void`.
 - **Tail calls that retail does not take.** A one-call wrapper with `jal` + epilogue in retail where the C gives `j`:
   declare the callee as returning a narrower type (`u8`) and `return callee();` from an `s32` function.
 - **C++.** Pointer-to-member calls (the virtual flag in the low bit of the delta) and libstdc++ templates such as

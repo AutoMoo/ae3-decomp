@@ -173,3 +173,5 @@
   and their groups. 13,925 functions (53.28 %, 15.86 % of code bytes).
 - 2026-12-03: libstdc++ std::map::operator[], one-call wrappers and deleting destructors in sibling groups.
   14,027 functions (53.67 %, 15.98 % of code bytes).
+- 2026-12-03: index-based and sentinel linked lists, std::for_each with a deleting functor, more sibling groups;
+  EE VU0 builtins found (-mvu0-use-vf1-vf31). 14,080 functions (53.88 %, 16.12 % of code bytes).
