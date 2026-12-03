@@ -137,3 +137,5 @@
 - 2026-12-02: 5 more large functions fixed by hand. 12,221 functions (48.53 %, 12.54 % of code bytes).
 - 2026-12-02: the Sg2 sound engine was built with `-O2` (two of its functions match only that way; all 95 matched so
   far match either way): `src/lib/sg2/` with its own build.flags, 2 functions.
+- 2026-12-02: Sg2 functions drafted again and checked with `-O2`, plus decomp-permuter on the closest ones: 10 more in
+  `src/lib/sg2/`. 12,233 functions (48.57 %, 12.56 % of code bytes).
