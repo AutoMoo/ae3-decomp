@@ -165,3 +165,6 @@
 - 2026-12-03: more shape groups: libstdc++ std::_Rb_tree (map<string, ...>) and std::deque functions, calls
   through pointers to members; where siblings differ in a struct size or vtable slot, a small generator per group.
   13,702 functions (52.43 %, 15.53 % of code bytes).
+- 2026-12-03: 128-bit vector packing (ppacw) through the EE builtins; one-call wrappers that keep `jal` (callee
+  returns u8); more sibling groups. SDPR2 looks built with another compiler. 13,801 functions (52.81 %, 15.75 % of
+  code bytes).
