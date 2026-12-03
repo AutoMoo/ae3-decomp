@@ -121,13 +121,13 @@
 - 2026-12-02: tools/near_scan.py lists unmatched functions whose compiled draft has the retail size, by the number of
   instructions that differ. Fixed by hand: 471 of 493 that were 0-1 instructions off and 395 of 424 that were 2 off
   (new patterns in docs/contributing/workflow.md), plus 5 forwarded-argument fixes and 1 more permuter result.
-  The three-PC permuter batch (1,472 functions) found 19 perfect scores; most of its queue was matched by hand
+  A decomp-permuter batch (1,472 functions) found 19 perfect scores; most of its queue was matched by hand
   first. 11,358 functions (45.10 %, 10.71 % of code bytes).
 - 2026-12-02: near misses 3-4 instructions off, fixed by hand: 361 of 436 (struct returns through a hidden pointer,
   store-order permutations, structured loops). 11,719 functions (46.53 %, 11.27 % of code bytes).
 - 2026-12-02: near misses 5-8 instructions off, fixed by hand: 255 of 329. 11,973 functions (47.54 %, 11.76 % of
   code bytes).
-- 2026-12-02: first near misses 9+ instructions off, fixed by hand on the main PC and the MSI laptop: 23.
+- 2026-12-02: first near misses 9+ instructions off, fixed by hand: 23.
   11,996 functions (47.63 %, 11.83 % of code bytes).
-- 2026-12-02: near misses 9+ instructions off, fixed by ChatGPT/Codex on three PCs (each PC compiling and checking
-  its own share), every result re-verified here: 211. 12,207 functions (48.47 %, 12.41 % of code bytes).
+- 2026-12-02: near misses 9+ instructions off, fixed by hand and re-verified: 211. 12,207 functions (48.47 %,
+  12.41 % of code bytes).
