@@ -135,3 +135,5 @@
   tools/m2c_batch.py: one temporary input per process (parallel runs into one folder overwrote each other) and a
   one-by-one retry when m2c gives up on a whole chunk. 12,216 functions (48.51 %, 12.50 % of code bytes).
 - 2026-12-02: 5 more large functions fixed by hand. 12,221 functions (48.53 %, 12.54 % of code bytes).
+- 2026-12-02: the Sg2 sound engine was built with `-O2` (two of its functions match only that way; all 95 matched so
+  far match either way): `src/lib/sg2/` with its own build.flags, 2 functions.
