@@ -10,6 +10,10 @@
 A matching decompilation of **Ape Escape 3** for PlayStation 2 (NTSC-U, `SCUS_975.01`): the game code, rebuilt
 as readable C that compiles to the same bytes as the retail executable. Part of [Open-Ape](https://github.com/Open-Ape).
 
+The decompilation is the base for a planned native PC port, in the style of OpenGOAL and OpenRAC: the game's own
+code compiled for PC with its own renderer, no emulation. [reape3](https://github.com/Open-Ape/reape3), an
+experimental recompilation, is used alongside it as a research tool.
+
 > **Warning.** This repository contains no game data, executables, disc images or proprietary toolchains. You need
 > your own copy of the game. Read [LEGAL.md](LEGAL.md) before contributing.
 
