@@ -5,6 +5,10 @@ code is organised. They are leads, not names for specific functions yet: most of
 (as debug or allocation tags), and a C++ function can only be named properly once its parameter types are known
 (GCC's encoded "mangled" names include them).
 
+Matched C++ code uses placeholder class names until real ones are known: `C_<vtable address>` and
+`B_<destructor address>` (src/cpp/, config/cpp_symbols.txt). Standard library code (std::vector, std::map with
+std::string keys, std::deque) is matched from minimal copies of GCC 3.2's libstdc++.
+
 Found 2026-12-01 by listing the strings that functions refer to (`asm/`, after a split):
 
 | Area | Names in strings |
