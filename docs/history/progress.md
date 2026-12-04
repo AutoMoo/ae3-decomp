@@ -178,3 +178,5 @@
 - 2026-12-03: VU0 macro code (EE GCC's VU0 builtins with -mvu0-use-vf1-vf31, src/vu0/; hand-written blocks and libvu0
   routines as inline asm) and 128-bit compares: 26 of 32 small functions tried match. Recipes in
   docs/contributing/vu0_and_128bit.md. 14,106 functions (53.98 %, 16.16 % of code bytes).
+- 2026-12-04: a fresh m2c pass over all unmatched functions with today's symbols (44 direct matches) and
+  decomp-permuter on its closest drafts (64 more). 14,214 functions (54.39 %, 16.34 % of code bytes).
