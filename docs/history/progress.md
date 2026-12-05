@@ -180,3 +180,5 @@
   docs/contributing/vu0_and_128bit.md. 14,106 functions (53.98 %, 16.16 % of code bytes).
 - 2026-12-04: a fresh m2c pass over all unmatched functions with today's symbols (44 direct matches) and
   decomp-permuter on its closest drafts (64 more). 14,214 functions (54.39 %, 16.34 % of code bytes).
+- 2026-12-04: decomp-permuter on the closest remaining drafts, with long runs for the boot chain: 12 matches.
+  14,226 functions.
