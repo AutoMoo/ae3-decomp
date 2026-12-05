@@ -185,3 +185,4 @@
 - 2026-12-05: long decomp-permuter runs on the closest drafts: 16 matches. 14,242 functions.
 - 2026-12-05: m2c with three other option sets over all unmatched functions, and decomp-permuter on the closest
   new drafts: 46 matches.
+- 2026-12-05: tools/shape_transfer.py again with the new matches as templates: 15 matches.
