@@ -182,3 +182,4 @@
   decomp-permuter on its closest drafts (64 more). 14,214 functions (54.39 %, 16.34 % of code bytes).
 - 2026-12-04: decomp-permuter on the closest remaining drafts, with long runs for the boot chain: 12 matches.
   14,226 functions.
+- 2026-12-05: long decomp-permuter runs on the closest drafts: 16 matches. 14,242 functions.
