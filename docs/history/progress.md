@@ -187,3 +187,5 @@
   new drafts: 46 matches.
 - 2026-12-05: tools/shape_transfer.py again with the new matches as templates: 15 matches.
 - 2026-12-05: decomp-permuter on the further-off drafts of the option re-drafts: 3 matches.
+- 2026-12-05: boot-chain functions matched by hand (8, among them libstdc++ map and vector helpers), then shape
+  transfer from them (4).
