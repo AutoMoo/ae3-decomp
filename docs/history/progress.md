@@ -192,3 +192,4 @@
 - 2026-12-06: 396 + 481 function starts that splat had merged into their neighbours added (an inner label, or no
   label at all, after an unconditional jump, opening its own stack frame) and the executable split again; drafts of
   the separated functions.
+- 2026-12-06: drafts of the functions the second split separated: 66 matches.
