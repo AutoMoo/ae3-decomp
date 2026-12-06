@@ -1,0 +1,8 @@
+#include "common.h"
+extern u8 D_0072D418[];
+u8 func_0036D5A8(void *p);
+
+s32 func_00247364(void)
+{
+    return func_0036D5A8(D_0072D418);
+}
