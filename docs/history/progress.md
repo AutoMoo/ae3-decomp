@@ -189,3 +189,6 @@
 - 2026-12-05: decomp-permuter on the further-off drafts of the option re-drafts: 3 matches.
 - 2026-12-05: boot-chain functions matched by hand (8, among them libstdc++ map and vector helpers), then shape
   transfer from them (4).
+- 2026-12-06: 396 + 481 function starts that splat had merged into their neighbours added (an inner label, or no
+  label at all, after an unconditional jump, opening its own stack frame) and the executable split again; drafts of
+  the separated functions.
