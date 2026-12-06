@@ -1,0 +1,41 @@
+// delete p, p a std::deque<T> with a non-trivial T (GCC 3.2 libstdc++ shape, placeholder names).
+// func_004C8C08 = deque iterator copy ctor (out of line), func_004C8C80 = __destroy_aux(first, last, __false_type),
+// func_004C742C = ~_Deque_base, _ZdlPv (0x0041A3B0) = operator delete.
+template <class T> struct _Deque_iterator;
+struct Elem { int a, b; };
+struct __false_type {};
+extern "C" {
+void func_004C8C08(_Deque_iterator<Elem> *d, const _Deque_iterator<Elem> *s) throw();
+void func_004C8C80(_Deque_iterator<Elem> first, _Deque_iterator<Elem> last, __false_type) throw();
+void func_004C742C(void *base) throw();
+}
+
+template <class T>
+struct _Deque_iterator {
+    T *_M_cur; T *_M_first; T *_M_last; T **_M_node;
+    _Deque_iterator() {}
+    _Deque_iterator(const _Deque_iterator &o) { func_004C8C08(this, &o); }
+};
+
+inline void _Destroy(_Deque_iterator<Elem> __first, _Deque_iterator<Elem> __last)
+{
+    func_004C8C80(__first, __last, __false_type());
+}
+
+template <class T>
+struct _Deque_base {
+    T **_M_map; int _M_map_size; _Deque_iterator<T> _M_start; _Deque_iterator<T> _M_finish;
+    ~_Deque_base() { func_004C742C(this); }
+};
+template <class T>
+struct deque : _Deque_base<T> {
+    ~deque() { _Destroy(this->_M_start, this->_M_finish); }
+};
+struct Owner { deque<Elem> *d; };
+
+
+
+extern "C" void func_001E1DCC(Owner *o)
+{
+    delete o->d;
+}
