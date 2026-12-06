@@ -947,3 +947,6 @@ _ZTV10C_006B1550 = 0x006B1550; // type:data
 _ZN10C_006B1550C1Ev = 0x00572A8C; // type:func
 _ZN10C_006B1550D1Ev = 0x005729BC; // type:func
 _ZN4listIP10O_0015F580E5eraseE14_List_iteratorIS1_RS1_PS1_E = 0x0049D00C; // type:func
+
+// Names found while matching boot-chain functions, round 5 (2026-12-06)
+_ZTV10C_006B1550 = 0x006B1550; // type:data
