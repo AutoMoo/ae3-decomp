@@ -928,3 +928,22 @@ _ZdlPv = 0x0041A3B0; // type:func
 _ZdaPv = 0x0041A3D8; // type:func
 _ZN10S_004CE0FCD2Ev = 0x004CE0FC; // type:func
 _ZTV10B_001661EC = 0x006A5EB0; // type:data
+
+// Names found while matching boot-chain functions, round 4 (2026-12-06)
+// func_0015AFB4: function-local statics (placeholder class names)
+_ZN3MgrC1Ev = 0x0049A688; // type:func
+_ZGVZN3Mgr8instanceEvE1s = 0x0072C7A0; // type:data
+_ZZN3Mgr8instanceEvE1s = 0x00771798; // type:data
+_ZGVZN3Obj8instanceEvE1s = 0x0072C7D0; // type:data
+_ZZN3Obj8instanceEvE1s = 0x00771B88; // type:data
+// _ZN19FileControl_default16initializeSifCmdEiiii: function-local static (placeholder class name)
+_ZGVZN8SifParam8instanceEvE1s = 0x0072C7D8; // type:data
+_ZZN8SifParam8instanceEvE1s = 0x00771CC0; // type:data
+_ZN6MatrixC1Ev = 0x00441F40; // type:func
+_ZN10C_00208CBCD1Ev = 0x00208CBC; // type:func
+_ZN10C_006ADAD8C1Ev = 0x004D9FC8; // type:func
+_ZTV10C_006AF9C0 = 0x006AF9C0; // type:data
+_ZTV10C_006B1550 = 0x006B1550; // type:data
+_ZN10C_006B1550C1Ev = 0x00572A8C; // type:func
+_ZN10C_006B1550D1Ev = 0x005729BC; // type:func
+_ZN4listIP10O_0015F580E5eraseE14_List_iteratorIS1_RS1_PS1_E = 0x0049D00C; // type:func
