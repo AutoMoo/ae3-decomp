@@ -40,6 +40,16 @@ matching, exactly game functions that do truncate a `char` parameter again (`fun
 prebuilt objects, with 030926 or a compiler that behaves the same. `src/lib/*/build.compiler` names `x030926`; `tools/build.sh` looks it up next to `EE_GCC_DIR`, so both
 builds must be installed side by side in `~/ee-toolchains/`.
 
+**The sound layer "SDPR2" (`0x003C6D9C`-`0x003CF2C8`) was built with EE GCC 2.96** (`2.96-ee-001003-1`, decomp.me
+archive `ee-gcc2.96.tar.xz`) at `-O2 -G0` (2026-12-06). Its code never fills the delay slot of a `jal` (always
+`jal; nop`), which no 3.2 build does, and keeps constants such as `1` in saved registers across calls. GCC 2.96
+reproduces `func_003C6DA0` exactly, `jal; nop` pairs and register choice included, where 2.9-991111 and both 3.2
+builds do not. Install it next to the others as `~/ee-toolchains/x2.96` (`src/lib/sdpr2/build.compiler` names it); it
+is a 32-bit Linux program like the 3.2 builds. The library's debug messages ("SDPR2 LimitRange (Under) !! %d") come
+from a range check that is inlined at every use, see `src/lib/sdpr2/README.md`.
+The Sony SDK libraries look built the same way: m2c drafts of the 629 unmatched SDK functions matched 13 times with
+2.96 at `-O2 -G0` and once with either 3.2 build (`src/lib/sdk/`).
+
 Earlier reading, kept for the record: EE GCC 3.2 reproduces retail code exactly; the two builds give the same output so far, and the two functions
 match at different optimisation levels (different source files with different flags, or a slightly different source;
 low addresses may be SDK library code). More, larger functions are needed.

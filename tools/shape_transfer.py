@@ -94,11 +94,7 @@ def source_index():
     index = {}
     for src in sorted((ROOT / "src").rglob("*.c")) + sorted((ROOT / "src").rglob("*.cpp")):
         d = src.parent
-        if (d / "build.compiler").exists():
-            continue
         flags = (d / "build.flags").read_text().strip() if (d / "build.flags").exists() else "-Os -G0"
-        if flags not in ("-Os -G0", "-O2 -G0"):
-            continue
         text = src.read_text(encoding="utf-8", errors="replace")
         for name, _, _ in top_level_functions(text):
             index.setdefault(name, (src, flags))
@@ -193,10 +189,20 @@ def main():
             text = draft(t, src, n, sym_map, imm_map)
             if text is None:
                 continue
-            d = out / ("o2" if flags == "-O2 -G0" else "os") / t
+            plain = not (src.parent / "build.compiler").exists()
+            if plain and flags == "-Os -G0":
+                d = out / "os" / t
+            elif plain and flags == "-O2 -G0":
+                d = out / "o2" / t
+            else:
+                # any other module flag set (VU0, Sg2 -G8, no-divide-check, library compiler): keep the template's
+                # build.flags / build.compiler and remember its folder so the placer uses the same kind of folder
+                d = out / "other" / t
             d.mkdir(parents=True, exist_ok=True)
-            if flags == "-O2 -G0":
-                (d / "build.flags").write_text(flags + "\n")
+            for extra in ("build.flags", "build.compiler"):
+                if (src.parent / extra).exists():
+                    (d / extra).write_text((src.parent / extra).read_text())
+            (d / "origin.txt").write_text(src.parent.relative_to(ROOT).as_posix() + "\n")
             (d / f"{n}{src.suffix}").write_text(text, encoding="utf-8", newline="\n")
             written += 1
     print(f"{written} drafts written to {out} ({no_source} templates had no source file found)")
