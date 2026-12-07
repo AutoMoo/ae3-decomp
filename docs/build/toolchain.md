@@ -50,6 +50,14 @@ from a range check that is inlined at every use, see `src/lib/sdpr2/README.md`.
 The Sony SDK libraries look built the same way: m2c drafts of the 629 unmatched SDK functions matched 13 times with
 2.96 at `-O2 -G0` and once with either 3.2 build (`src/lib/sdk/`).
 
+**Part of the Sony runtime was built with the older EE GCC 2.9-991111** (`2.9-ee-991111`, decomp.me archive
+`ee-gcc2.9-991111`) at `-O2 -G0` (2026-12-07): libkernl, libcdvd, libgraph, libdma, libpad2, libmc, the SIF/RPC
+wrappers, tty/deci2 and the SDK's libc pieces. Its code saves registers in 16-byte slots and fills `jal` delay
+slots, where 2.96 uses 8-byte slots and never fills them, and it keeps a compare with `0xffffffff` as
+`lui 0xffff; ori 0xffff` where 2.96 emits `li -1`. Install it as `~/ee-toolchains/x2.9-991111`
+(`src/lib/sdk/991111/build.compiler` names it). Some newlib and libgcc routines match with 030926 at `-O2 -G0`
+instead (`src/lib/libc/`).
+
 Earlier reading, kept for the record: EE GCC 3.2 reproduces retail code exactly; the two builds give the same output so far, and the two functions
 match at different optimisation levels (different source files with different flags, or a slightly different source;
 low addresses may be SDK library code). More, larger functions are needed.

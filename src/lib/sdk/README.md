@@ -8,3 +8,5 @@ They were built with EE GCC 2.96 (`2.96-ee-001003-1`) at `-O2 -G0` (`build.compi
 sound layer (`src/lib/sdpr2/`): m2c drafts of the 629 unmatched SDK functions matched 13 times with 2.96 and once with
 either EE GCC 3.2 build (2026-12-06). Hand-written assembly (kernel syscall stubs, some libdma/libgraph helpers) stays
 in `asm/`.
+
+Part of the runtime matches only with the older EE GCC 2.9-991111; those functions are in `991111/`.
