@@ -31,6 +31,18 @@ broadcast fields are encoded x=1, y=2, z=4, w=8. vf0 is `register v4sf z asm("vf
 - To find a builtin's signature, call it with wrong arguments and read the "incompatible type for argument N" errors.
   The names are listed by `grep -ao '[a-z_0-9]*5900_[a-z0-9_]*'` on the compiler's `cc1`.
 
+**Lane of a vector as a float (GetX/GetY/GetZ).** Retail has about 2,700 `sll rd,rs,0` instructions, mostly
+`sll t7,a0,0` followed by `mtc1 t7,$f0`: the game's own one-line inline-asm helper that takes the low word of a
+128-bit value. No compiler setting produces `sll rd,rs,0` from C (casts give `dsll32`/`dsra32`, unions go through
+the stack, `vgetf` moves the register directly), so write the helper as retail had it (see
+`src/vu0/0010/func_001062DC.c`):
+
+    static inline f32 GetX(v4sf v) { f32 f; __asm__("sll %0,%1,0" : "=r"(f) : "r"(v)); return f; }
+
+For other lanes, rotate the lane into the low word first as retail does (`prot3w` for y, `pcpyud` for z), with the
+builtins, then the same `sll`. Other small helpers that retail repeats verbatim are also accepted as inline asm: the
+`ppacw` pack, `pmaxw`/`pminw` clamps, and the square root `mtc1; nop; nop; sqrt.s` (14 places, fixed `$f1`).
+
 Other patterns seen: a float constant read through `lui; addiu %lo(D_...); lwc1` is a float literal in .rodata, so
 write the literal; if retail moves a float to VU0 only after a later call, update the float parameter in place
 (`scale *= f()`) instead of a new local; an unused 16-byte frame is a dead local `v4sf tmp[1]`; `min.s` comes from

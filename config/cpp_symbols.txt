@@ -969,3 +969,7 @@ _ZTVSt15ostringstream_c = 0x006B7C50; // type:data
 _ZTVSt5ios_tIcE = 0x006B7D10; // type:data
 _ZTVSt11streambuf_tIcE = 0x006B7D20; // type:data
 _ZTVSt11stringbuf_tIcE = 0x006B7C78; // type:data
+_ZN10B_004CE3E0C1Ev = 0x004CE3E0; // type:func
+__JCR_LIST__ = 0x006B7F90; // type:data
+_ZN15_Deque_iteratorI4ElemEC1ERKS1_ = 0x004C8C08; // type:func
+_ZN15_Deque_iteratorI1TEpLEi = 0x004C6F18; // type:func
