@@ -1,4 +1,4 @@
-# SDPR2 sound layer (0x003C6D9C-0x003CF140)
+# SDPR2 sound layer (0x003C6D9C-0x003CEF80)
 
 A sound/driver layer that names itself "SDPR2" in its debug messages ("SDPR2 LimitRange (Under) !! %d",
 "SDPR2 RoundRange (Over) !! %d", ...). No public source is known.
@@ -13,6 +13,6 @@ and debug output is on (`func_003C6F78() == 1`), it prints the "Under"/"Over" me
 unchanged (`func_003C6DA0.c`). Written as a `static inline` function with the bounds as parameters, it reproduces the
 retail code exactly, including the constant kept in a saved register; written with the constants in place it does not.
 
-The layer ends before `0x003CF140`: the functions from there to `0x003CF2C8` (a `LoadExecPS2` wrapper, a decimal
-parser, a bit unpacker) allocate temporaries from `t7` downwards and fill `jal` delay slots, so they are EE GCC 3.2
-code at `-O2` and live in `src/m2c_o2/003C/`.
+The layer ends before `0x003CEF80`: the functions from there to `0x003CF2C8` (a boot-argument parser that reads a file
+from the disc, a `LoadExecPS2` wrapper, a decimal parser, a bit unpacker) allocate temporaries from `t7` downwards
+and fill `jal` delay slots, so they are EE GCC 3.2 code at `-O2` and live in `src/m2c_o2/003C/`.
