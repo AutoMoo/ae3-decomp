@@ -40,7 +40,7 @@ matching, exactly game functions that do truncate a `char` parameter again (`fun
 prebuilt objects, with 030926 or a compiler that behaves the same. `src/lib/*/build.compiler` names `x030926`; `tools/build.sh` looks it up next to `EE_GCC_DIR`, so both
 builds must be installed side by side in `~/ee-toolchains/`.
 
-**The sound layer "SDPR2" (`0x003C6D9C`-`0x003CF2C8`) was built with EE GCC 2.96** (`2.96-ee-001003-1`, decomp.me
+**The sound layer "SDPR2" (`0x003C6D9C`-`0x003CEF80`) was built with EE GCC 2.96** (`2.96-ee-001003-1`, decomp.me
 archive `ee-gcc2.96.tar.xz`) at `-O2 -G0` (2026-12-06). Its code never fills the delay slot of a `jal` (always
 `jal; nop`), which no 3.2 build does, and keeps constants such as `1` in saved registers across calls. GCC 2.96
 reproduces `func_003C6DA0` exactly, `jal; nop` pairs and register choice included, where 2.9-991111 and both 3.2

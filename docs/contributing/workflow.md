@@ -117,7 +117,7 @@ were fixed this way; `tools/near_scan.py` lists them from the compiled drafts):
 
 Solved: chained loads where retail uses two temporaries (`lw t6,8(a0); lw t7,24(t6)`) and our C reused one
 (`t7`) came from code built with `-O2`, not `-Os` (around 0x003A6000 and 0x0061A000; see `src/m2c_o2/`). If a
-near miss shows that pattern, try `CFLAGS="-O2 -G0" bash tools/check_one.sh <file.c>`. SDPR2 (0x003C6D9C-0x003CF2C8)
+near miss shows that pattern, try `CFLAGS="-O2 -G0" bash tools/check_one.sh <file.c>`. SDPR2 (0x003C6D9C-0x003CEF80)
 was built with another compiler, EE GCC 2.96 at `-O2 -G0` (solved 2026-12-06, `src/lib/sdpr2/`): retail allocates
 temporaries from v0/v1 upwards, multiplies by constants with shift/add sequences (`*44` as sll/addu/sll/subu/sll)
 and leaves every `jal` delay slot as `nop`, which neither EE GCC 3.2 build does with any -O level (both allocate from

@@ -6,7 +6,8 @@ For each function, <jobs dir>/<name>/ gets what decomp-permuter (github.com/simo
   base.c       the draft (with include/ copied next to it, so it compiles on its own)
   target.s     the retail function from asm/, with the splat macros it needs
   target.o     built from target.s by tools/permute_run.sh (it needs the EE assembler, so it runs in Linux / WSL)
-  compile.sh   EE GCC 3.2 -Os -G0, the settings that reproduce retail code
+  compile.sh   EE GCC 3.2 -Os -G0, the settings that reproduce retail code, or the compiler and flags named by
+               build.compiler / build.flags in the draft folder (as tools/check_one.sh reads them)
   settings.toml
 The permuter only searches for source changes; whatever it finds is still checked by tools/build.sh like any draft.
 """
@@ -22,9 +23,11 @@ COMPILE_SH = """#!/usr/bin/env bash
 # usage: compile.sh input.c -o output.o  (called by decomp-permuter)
 set -e
 CC_DIR="${EE_GCC_DIR:-$HOME/ee-toolchains/x040921}"
+COMPILER="@COMPILER@"
+[ -n "$COMPILER" ] && CC_DIR="$(dirname "$CC_DIR")/$COMPILER"
 LIB_DIR="$(ls -d "$CC_DIR"/lib/gcc-lib/ee/*/ | head -1)"
 cd "$(dirname "$0")"
-"$CC_DIR/bin/ee-gcc" -B"$LIB_DIR" -B"$CC_DIR/ee/bin/" -Os -G0 -Iinclude -c "$1" -o "$3"
+"$CC_DIR/bin/ee-gcc" -B"$LIB_DIR" -B"$CC_DIR/ee/bin/" @FLAGS@ -Iinclude -Iinclude/libc -c "$1" -o "$3"
 """
 
 
@@ -63,7 +66,11 @@ def main():
         (job / "target.s").write_text(
             '.include "include/macro.inc"\n.set noat\n.set noreorder\n.section .text\n' + asm[name],
             encoding="utf-8", newline="\n")
-        (job / "compile.sh").write_text(COMPILE_SH, encoding="utf-8", newline="\n")
+        # the draft folder's build.flags / build.compiler, as tools/check_one.sh reads them
+        flags = (drafts / "build.flags").read_text().strip() if (drafts / "build.flags").exists() else "-Os -G0"
+        compiler = (drafts / "build.compiler").read_text().strip() if (drafts / "build.compiler").exists() else ""
+        (job / "compile.sh").write_text(COMPILE_SH.replace("@FLAGS@", flags).replace("@COMPILER@", compiler),
+                                        encoding="utf-8", newline="\n")
         (job / "settings.toml").write_text(
             f'func_name = "{name}"\ncompiler_type = "gcc"\nobjdump_command = "mips-linux-gnu-objdump -drz -m mips:5900"\n',
             encoding="utf-8", newline="\n")
