@@ -465,6 +465,12 @@ sceSifAddRebootNotifyHandler = 0x00441C18; // type:func size:0xB8 libkernl (SDK,
 sceSifRemoveRebootNotifyHandler = 0x00441CD0; // type:func size:0x54 libkernl (SDK, by code hash)
 sceSifExecNotifyHandler = 0x00441D28; // type:func size:0xA8 libkernl (SDK, by code hash)
 __fixunsdfdi = 0x00441DD0; // type:func size:0x100 libgcc (SDK, by code hash)
+// libgcc (src/lib/libgcc-3.2), located from the link map of a complete relink of the executable.
+fptoui = 0x00423B08; // type:func libgcc-3.2
+dpadd = 0x00423DC8; // type:func libgcc-3.2
+dpmul = 0x00423E88; // type:func libgcc-3.2
+__make_dp = 0x004243C8; // type:func libgcc-3.2
+__make_fp = 0x00428778; // type:func libgcc-3.2
 // Function starts splat had merged into the previous function (found because a matching function was shorter than splat's).
 func_00169D64 = 0x00169D64; // type:func
 func_0016B450 = 0x0016B450; // type:func

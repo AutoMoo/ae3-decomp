@@ -37,7 +37,8 @@ while IFS= read -r -d '' file; do
   fi
   if ls "$dir"/*.h >/dev/null 2>&1; then
     sdir="$STAGE/d/$(printf '%s' "$dir" | md5sum | cut -c1-12)"
-    [ -d "$sdir" ] || { mkdir -p "$sdir"; cp "$dir"/*.h "$dir"/*.c "$sdir/"; }
+    # *.def: files a header includes, such as GCC's machmode.def (src/lib/libgcc-3.2)
+    [ -d "$sdir" ] || { mkdir -p "$sdir"; cp "$dir"/*.h "$dir"/*.c "$sdir/"; cp "$dir"/*.def "$sdir/" 2>/dev/null || true; }
   else
     sdir="$STAGE"
   fi
